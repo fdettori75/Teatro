@@ -1,0 +1,47 @@
+[
+  {
+    "id": "sancarlo-anna-karenina-2026",
+    "title": "Anna Karenina",
+    "subtitle": "Stagione Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2026-12-18T21:00:00Z",
+    "bookingURL": "[https://www.teatrosancarlofoligno.it/](https://www.teatrosancarlofoligno.it/)"
+  },
+  {
+    "id": "lyrick-salemme-2026",
+    "title": "...e fuori nevica!",
+    "subtitle": "Stagione Teatrale 2026 / 2027",
+    "source": "Teatro Lyrick",
+    "venueName": "Teatro Lyrick — Assisi",
+    "date": "2026-11-27T21:15:00Z",
+    "bookingURL": "[https://www.teatrolyrick.com/](https://www.teatrolyrick.com/)"
+  },
+  {
+    "id": "clarici-prossimamente-2026",
+    "title": "Programmazione Sale Clarici",
+    "subtitle": "Politeama e Supercinema",
+    "source": "Politeama Clarici",
+    "venueName": "Politeama Clarici — Foligno",
+    "date": "2026-12-03T17:30:00Z",
+    "bookingURL": "[https://www.cinemaclarici.it/](https://www.cinemaclarici.it/)"
+  },
+  {
+    "id": "bevagna-torti-2026",
+    "title": "Stagione Teatrale 26/27",
+    "subtitle": "Teatro Francesco Torti",
+    "source": "Teatro di Bevagna",
+    "venueName": "Teatro Francesco Torti — Bevagna",
+    "date": "2027-02-07T18:00:00Z",
+    "bookingURL": "[https://teatrotortibevagna.it/](https://teatrotortibevagna.it/)"
+  },
+  {
+    "id": "tsu-bubaro-2026",
+    "title": "Bùbaro dei Bùbari",
+    "subtitle": "Circuito Teatro Stabile dell'Umbria",
+    "source": "Teatro Stabile dell'Umbria",
+    "venueName": "Circuito TSU — Umbria",
+    "date": "2026-12-01T21:00:00Z",
+    "bookingURL": "[https://teatrostabile.umbria.it/calendario/](https://teatrostabile.umbria.it/calendario/)"
+  }
+]
