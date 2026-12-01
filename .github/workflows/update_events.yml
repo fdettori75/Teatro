@@ -24,7 +24,7 @@ jobs:
         run: pip install requests beautifulsoup4
 
       - name: Run scraper
-        run: python scraper.py
+        run: python scripts/scrape_events.py
 
       - name: Commit updated events.json
         run: |
