@@ -26,7 +26,7 @@ SOURCES = [
         "source": "Teatro Politeama Clarici",
         "city": "Foligno",
         "venueName": "Teatro Politeama Clarici — Foligno",
-        "url": "https://www.cinemaclarici.it/",
+        "url": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/",
     },
     {
         "source": "Teatro di Bevagna",
