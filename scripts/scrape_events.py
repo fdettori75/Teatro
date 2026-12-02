@@ -188,6 +188,24 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
             except ValueError:
                 candidate_dt = None
 
+    # 4. Formato tipo "gennaio | 22, 23 ore 21:00" (mese prima del giorno)
+    if candidate_dt is None:
+        m_month_first = re.search(
+            r"\b(gennaio|gen|febbraio|feb|marzo|mar|aprile|apr|maggio|mag|giugno|giu|luglio|lug|agosto|ago|settembre|sett|set|ottobre|ott|novembre|nov|dicembre|dic)\b[^0-9]{0,15}\b(\d{1,2})\b",
+            text,
+        )
+        if m_month_first:
+            mese = MESI_IT[m_month_first.group(1)]
+            g = int(m_month_first.group(2))
+            anno = now_utc.year if mese >= now_utc.month else now_utc.year + 1
+            try:
+                dt = datetime(anno, mese, g, 21, 0, 0, tzinfo=timezone.utc)
+                if dt < start_of_today:
+                    dt = datetime(anno + 1, mese, g, 21, 0, 0, tzinfo=timezone.utc)
+                candidate_dt = dt
+            except ValueError:
+                candidate_dt = None
+                
     if candidate_dt is None or candidate_dt < start_of_today:
         return None
 
