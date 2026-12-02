@@ -15,7 +15,7 @@
     "source": "Teatro San Carlo",
     "venueName": "Teatro San Carlo — Foligno",
     "date": "2026-12-06T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
     "id": "f47119c5ca",
@@ -33,7 +33,7 @@
     "source": "Teatro San Carlo",
     "venueName": "Teatro San Carlo — Foligno",
     "date": "2026-12-10T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
     "id": "ed4d658c49",
@@ -42,34 +42,34 @@
     "source": "Teatro San Carlo",
     "venueName": "Teatro San Carlo — Foligno",
     "date": "2026-12-11T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
-    "id": "53890a55aa",
-    "title": "Teatro",
+    "id": "5580e21548",
+    "title": "Francesco – Il Cantico",
     "subtitle": "Aggiornato da Teatro San Carlo",
     "source": "Teatro San Carlo",
     "venueName": "Teatro San Carlo — Foligno",
     "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
-    "id": "0b75f83fe5",
-    "title": "ProTe[ M ]us",
+    "id": "3357d90389",
+    "title": "La Chanson Ivre",
     "subtitle": "Aggiornato da Teatro San Carlo",
     "source": "Teatro San Carlo",
     "venueName": "Teatro San Carlo — Foligno",
     "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
-    "id": "e37eb08a8a",
-    "title": "Una storia da vivere, impossibile da raccontare",
+    "id": "501997fc01",
+    "title": "Charles Baudelaire",
     "subtitle": "Aggiornato da Teatro San Carlo",
     "source": "Teatro San Carlo",
     "venueName": "Teatro San Carlo — Foligno",
     "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
     "id": "4779ad2f0e",
@@ -879,7 +879,7 @@
     "source": "Teatro San Carlo",
     "venueName": "Teatro San Carlo — Foligno",
     "date": "2026-12-18T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
     "id": "e0f4dd9876",
@@ -897,7 +897,7 @@
     "source": "Teatro San Carlo",
     "venueName": "Teatro San Carlo — Foligno",
     "date": "2026-12-26T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
     "id": "c11f9eba2a",
@@ -933,7 +933,7 @@
     "source": "Teatro San Carlo",
     "venueName": "Teatro San Carlo — Foligno",
     "date": "2027-01-10T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
     "id": "68bf3178f8",
@@ -972,6 +972,15 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
+    "id": "52b4f72dfc",
+    "title": "Assassinio per Due",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2027-01-29T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
+  },
+  {
     "id": "88df5f4837",
     "title": "Sfidati di me",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -979,6 +988,15 @@
     "venueName": "Teatro Lyrick — Assisi",
     "date": "2027-02-11T21:00:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
+    "id": "125637a0a9",
+    "title": "Eliogabalo! Una storia romana",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2027-02-12T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
     "id": "07edc5f2db",
@@ -990,6 +1008,15 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
+    "id": "3c5839e9b7",
+    "title": "Masterclass per direttori di coro con Concerto Finale",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2027-02-21T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
+  },
+  {
     "id": "983b98a735",
     "title": "Viaggio al centro della Fisica",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -997,6 +1024,24 @@
     "venueName": "Teatro Lyrick — Assisi",
     "date": "2027-02-26T21:00:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
+    "id": "6d96f92e59",
+    "title": "Le metamorfosi del Surrealismo",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2027-02-28T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
+  },
+  {
+    "id": "84d4719a54",
+    "title": "Voci e riflessi della chanson francese",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2027-03-05T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
     "id": "ae8b338c7b",
@@ -1015,6 +1060,15 @@
     "venueName": "Teatro Lyrick — Assisi",
     "date": "2027-03-09T21:00:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
+    "id": "4d9381b160",
+    "title": "Trappola per Topi",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2027-03-12T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
     "id": "44da7028e9",
@@ -1053,6 +1107,15 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
+    "id": "8478bddb26",
+    "title": "La tappezzeria di Bayeux",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2027-04-03T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
+  },
+  {
     "id": "154662205e",
     "title": "Capitol'ho",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -1089,6 +1152,33 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
+    "id": "3474bd72f9",
+    "title": "Rachmaninov – Viaggio nei Paesaggi dell’Anima",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2027-05-02T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
+  },
+  {
+    "id": "49a9259559",
+    "title": "Albert Camus",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2027-05-09T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
+  },
+  {
+    "id": "cc8ede5254",
+    "title": "ProTe[M]us",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2027-05-21T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
+  },
+  {
     "id": "81834863de",
     "title": "dal 27",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -1114,6 +1204,24 @@
     "venueName": "Teatro Lyrick — Assisi",
     "date": "2027-07-31T21:00:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
+    "id": "5585453574",
+    "title": "Lumos Maxima – Il Mistero della Luce",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2027-10-18T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
+  },
+  {
+    "id": "88d63f7663",
+    "title": "Chiara e Francesco – Prima dell’Alba",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2027-10-21T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
     "id": "e55bc9b15a",
@@ -1150,6 +1258,24 @@
     "venueName": "Teatro Lyrick — Assisi",
     "date": "2027-11-13T21:00:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
+    "id": "3d75eb2db7",
+    "title": "Non c’è Francia senza Grandeur",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2027-11-17T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
+  },
+  {
+    "id": "2e725c56e9",
+    "title": "Bianco e Nero – Marta e Il Lago dei Cigni",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2027-11-21T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
     "id": "44be7c1bc6",
