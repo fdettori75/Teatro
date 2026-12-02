@@ -1,5 +1,6 @@
 import hashlib
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -7,6 +8,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 OUTPUT_PATH = Path("events.json")
+
 SOURCES = [
     {
         "source": "Teatro San Carlo",
@@ -21,9 +23,9 @@ SOURCES = [
         "url": "https://www.teatrolyrick.com/",
     },
     {
-        "source": "Politeama Clarici",
+        "source": "Teatro Politeama Clarici",
         "city": "Foligno",
-        "venueName": "Politeama Clarici — Foligno",
+        "venueName": "Teatro Politeama Clarici — Foligno",
         "url": "https://www.cinemaclarici.it/",
     },
     {
@@ -33,10 +35,16 @@ SOURCES = [
         "url": "https://teatrotortibevagna.it/",
     },
     {
-        "source": "Teatro Stabile dell'Umbria",
-        "city": "Umbria",
-        "venueName": "Circuito TSU — Umbria",
-        "url": "https://teatrostabile.umbria.it/calendario/",
+        "source": "Teatro Morlacchi",
+        "city": "Perugia",
+        "venueName": "Teatro Morlacchi — Perugia",
+        "url": "https://teatrostabile.umbria.it/teatro/teatro-morlacchi/",
+    },
+    {
+        "source": "Teatro Bertolt Brecht",
+        "city": "Perugia",
+        "venueName": "Teatro Bertolt Brecht — Perugia",
+        "url": "https://www.teatrobrecht.it/",
     },
 ]
 
@@ -48,82 +56,174 @@ FALLBACK_EVENTS = [
         "source": "Teatro San Carlo",
         "venueName": "Teatro San Carlo — Foligno",
         "date": "2026-12-18T21:00:00Z",
-        "bookingURL": "[https://www.teatrosancarlofoligno.it/](https://www.teatrosancarlofoligno.it/)",
-    },
-    {
-        "id": "lyrick-salemme-2026",
-        "title": "...e fuori nevica!",
-        "subtitle": "Stagione Teatrale 2026 / 2027",
-        "source": "Teatro Lyrick",
-        "venueName": "Teatro Lyrick — Assisi",
-        "date": "2026-11-27T21:15:00Z",
-        "bookingURL": "[https://www.teatrolyrick.com/](https://www.teatrolyrick.com/)",
+        "bookingURL": "https://www.teatrosancarlofoligno.it/",
     },
     {
         "id": "clarici-prossimamente-2026",
         "title": "Programmazione Sale Clarici",
-        "subtitle": "Politeama e Supercinema",
-        "source": "Politeama Clarici",
-        "venueName": "Politeama Clarici — Foligno",
-        "date": "2026-12-03T17:30:00Z",
-        "bookingURL": "[https://www.cinemaclarici.it/](https://www.cinemaclarici.it/)",
+        "subtitle": "Teatro Politeama Clarici",
+        "source": "Teatro Politeama Clarici",
+        "venueName": "Teatro Politeama Clarici — Foligno",
+        "date": "2026-12-10T21:00:00Z",
+        "bookingURL": "https://www.cinemaclarici.it/",
     },
     {
-        "id": "bevagna-torti-2026",
+        "id": "bevagna-torti-2027",
         "title": "Stagione Teatrale 26/27",
         "subtitle": "Teatro Francesco Torti",
         "source": "Teatro di Bevagna",
         "venueName": "Teatro Francesco Torti — Bevagna",
         "date": "2027-02-07T18:00:00Z",
-        "bookingURL": "[https://teatrotortibevagna.it/](https://teatrotortibevagna.it/)",
+        "bookingURL": "https://teatrotortibevagna.it/",
     },
     {
-        "id": "tsu-bubaro-2026",
-        "title": "Bùbaro dei Bùbari",
-        "subtitle": "Circuito Teatro Stabile dell'Umbria",
-        "source": "Teatro Stabile dell'Umbria",
-        "venueName": "Circuito TSU — Umbria",
-        "date": "2026-12-01T21:00:00Z",
-        "bookingURL": "[https://teatrostabile.umbria.it/calendario/](https://teatrostabile.umbria.it/calendario/)",
+        "id": "morlacchi-stagione-2026",
+        "title": "Stagione Teatrale Morlacchi",
+        "subtitle": "Teatro Morlacchi",
+        "source": "Teatro Morlacchi",
+        "venueName": "Teatro Morlacchi — Perugia",
+        "date": "2026-12-15T21:00:00Z",
+        "bookingURL": "https://teatrostabile.umbria.it/teatro/teatro-morlacchi/",
+    },
+    {
+        "id": "brecht-stagione-2026",
+        "title": "Stagione Teatrale Bertolt Brecht",
+        "subtitle": "Teatro Bertolt Brecht",
+        "source": "Teatro Bertolt Brecht",
+        "venueName": "Teatro Bertolt Brecht — Perugia",
+        "date": "2026-12-12T21:00:00Z",
+        "bookingURL": "https://www.teatrobrecht.it/",
     },
 ]
 
+MESI_IT = {
+    "gen": 1, "gennaio": 1,
+    "feb": 2, "febbraio": 2,
+    "mar": 3, "marzo": 3,
+    "apr": 4, "aprile": 4,
+    "mag": 5, "maggio": 5,
+    "giu": 6, "giugno": 6,
+    "lug": 7, "luglio": 7,
+    "ago": 8, "agosto": 8,
+    "set": 9, "sett": 9, "settembre": 9,
+    "ott": 10, "ottobre": 10,
+    "nov": 11, "novembre": 11,
+    "dic": 12, "dicembre": 12,
+}
 
-def make_id(source_name: str, title: str) -> str:
-    digest = hashlib.sha1(f"{source_name}:{title}".encode("utf-8")).hexdigest()[:10]
-    return f"{digest}"
+
+def make_id(source_name: str, title: str, iso_date: str) -> str:
+    digest = hashlib.sha1(f"{source_name}:{title}:{iso_date}".encode("utf-8")).hexdigest()[:10]
+    return digest
 
 
-def parse_candidates_from_html(html: str, src: dict) -> list[dict]:
+def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
+    text = " ".join(context_text.lower().split())
+    start_of_today = now_utc.replace(hour=0, minute=0, second=0, microsecond=0)
+    candidate_dt: datetime | None = None
+
+    # 1. Formato gg/mm/aaaa o gg-mm-aaaa
+    m_num = re.search(r"\b(\d{1,2})[/-](\d{1,2})[/-](\d{4})\b", text)
+    if m_num:
+        g, m, a = int(m_num.group(1)), int(m_num.group(2)), int(m_num.group(3))
+        try:
+            candidate_dt = datetime(a, m, g, 21, 0, 0, tzinfo=timezone.utc)
+        except ValueError:
+            candidate_dt = None
+
+    # 2. Formato testuale in italiano, es. "18 dicembre 2026" o "18 dic"
+    if candidate_dt is None:
+        m_it = re.search(
+            r"\b(\d{1,2})\s+(gennaio|gen|febbraio|feb|marzo|mar|aprile|apr|maggio|mag|giugno|giu|luglio|lug|agosto|ago|settembre|sett|set|ottobre|ott|novembre|nov|dicembre|dic)(?:\s+(\d{4}))?\b",
+            text,
+        )
+        if m_it:
+            g = int(m_it.group(1))
+            mese = MESI_IT[m_it.group(2)]
+            if m_it.group(3):
+                anno = int(m_it.group(3))
+            else:
+                anno = now_utc.year if mese >= now_utc.month else now_utc.year + 1
+            try:
+                candidate_dt = datetime(anno, mese, g, 21, 0, 0, tzinfo=timezone.utc)
+            except ValueError:
+                candidate_dt = None
+
+    if candidate_dt is None:
+        return None
+
+    # Se l'anno non era esplicitato ed è risultato già passato, prova l'anno successivo
+    if candidate_dt < start_of_today:
+        try:
+            next_year_dt = candidate_dt.replace(year=candidate_dt.year + 1)
+            if next_year_dt >= start_of_today:
+                candidate_dt = next_year_dt
+            else:
+                return None
+        except ValueError:
+            return None
+
+    return candidate_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def get_context_text(heading) -> str:
+    parts = [heading.get_text(" ", strip=True)]
+    container = heading.find_parent(["article", "li", "div", "section"])
+    if container:
+        parts.append(container.get_text(" ", strip=True))
+    return " ".join(parts)
+
+
+def parse_candidates_from_html(html: str, src: dict, now_utc: datetime) -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
-    found = []
-    seen_titles = set()
+    found: list[dict] = []
+    seen_keys: set[tuple[str, str]] = set()
 
     for heading in soup.find_all(["h1", "h2", "h3", "h4"]):
-        text = " ".join(heading.get_text(" ", strip=True).split())
-        if len(text) < 4 or len(text) > 90:
+        title = " ".join(heading.get_text(" ", strip=True).split())
+        if len(title) < 4 or len(title) > 90:
             continue
-        lower = text.lower()
-        if any(skip in lower for skip in ["cookie", "privacy", "menu", "contatti", "biglietteria", "cerca"]):
+
+        lower_title = title.lower()
+        if any(
+            skip in lower_title
+            for skip in [
+                "cookie",
+                "privacy",
+                "menu",
+                "contatti",
+                "biglietteria",
+                "cerca",
+                "newsletter",
+                "stagione",
+                "chi siamo",
+            ]
+        ):
             continue
-        if text in seen_titles:
+
+        context = get_context_text(heading)
+        iso_date = extract_future_iso_date(context, now_utc)
+        if not iso_date:
             continue
-        seen_titles.add(text)
+
+        key = (title, iso_date)
+        if key in seen_keys:
+            continue
+        seen_keys.add(key)
 
         found.append(
             {
-                "id": make_id(src["source"], text),
-                "title": text,
+                "id": make_id(src["source"], title, iso_date),
+                "title": title,
                 "subtitle": f"Aggiornato da {src['source']}",
                 "source": src["source"],
                 "venueName": src["venueName"],
-                "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT21:00:00Z"),
+                "date": iso_date,
                 "bookingURL": src["url"],
             }
         )
-        if len(found) >= 8:
-            break
 
+    found.sort(key=lambda item: item["date"])
     return found
 
 
@@ -139,13 +239,18 @@ def load_existing_events() -> list[dict]:
 
 
 def main() -> None:
+    now_utc = datetime.now(timezone.utc)
     existing = load_existing_events()
     by_source_existing: dict[str, list[dict]] = {}
     for item in existing:
-        by_source_existing.setdefault(item.get("source", ""), []).append(item)
+        if isinstance(item, dict) and item.get("source"):
+            by_source_existing.setdefault(item["source"], []).append(item)
 
     headers = {
-        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        "User-Agent": (
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        )
     }
     collected: list[dict] = []
 
@@ -154,16 +259,27 @@ def main() -> None:
             parsed: list[dict] = []
             try:
                 resp = client.get(src["url"])
-                if resp.status_code == 200:
-                    parsed = parse_candidates_from_html(resp.text, src)
-            except Exception:
+                resp.raise_for_status()
+                parsed = parse_candidates_from_html(resp.text, src, now_utc)
+                print(f"[OK] {src['source']}: {len(parsed)} eventi futuri estratti")
+            except Exception as exc:
+                print(f"[WARN] {src['source']} errore ({src['url']}): {exc}")
                 parsed = []
 
             if parsed:
                 collected.extend(parsed)
             else:
-                collected.extend(by_source_existing.get(src["source"], []))
+                # Riutilizza eventuali eventi futuri già salvati per quella fonte
+                kept_existing = [
+                    ev for ev in by_source_existing.get(src["source"], [])
+                    if str(ev.get("date", "")) >= now_utc.strftime("%Y-%m-%dT00:00:00Z")
+                ]
+                collected.extend(kept_existing)
 
+    if not collected:
+        collected = FALLBACK_EVENTS
+
+    collected.sort(key=lambda item: str(item.get("date", "")))
 
     OUTPUT_PATH.write_text(
         json.dumps(collected, ensure_ascii=False, indent=2) + "\n",
@@ -174,4 +290,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-    
