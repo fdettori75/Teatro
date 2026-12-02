@@ -7,37 +7,36 @@ import httpx
 from bs4 import BeautifulSoup
 
 OUTPUT_PATH = Path("events.json")
-
 SOURCES = [
     {
         "source": "Teatro San Carlo",
         "city": "Foligno",
         "venueName": "Teatro San Carlo — Foligno",
-        "url": "[https://www.teatrosancarlofoligno.it/](https://www.teatrosancarlofoligno.it/)",
+        "url": "https://www.teatrosancarlofoligno.it/",
     },
     {
         "source": "Teatro Lyrick",
         "city": "Assisi",
         "venueName": "Teatro Lyrick — Assisi",
-        "url": "[https://www.teatrolyrick.com/](https://www.teatrolyrick.com/)",
+        "url": "https://www.teatrolyrick.com/",
     },
     {
         "source": "Politeama Clarici",
         "city": "Foligno",
         "venueName": "Politeama Clarici — Foligno",
-        "url": "[https://www.cinemaclarici.it/](https://www.cinemaclarici.it/)",
+        "url": "https://www.cinemaclarici.it/",
     },
     {
         "source": "Teatro di Bevagna",
         "city": "Bevagna",
         "venueName": "Teatro Francesco Torti — Bevagna",
-        "url": "[https://teatrotortibevagna.it/](https://teatrotortibevagna.it/)",
+        "url": "https://teatrotortibevagna.it/",
     },
     {
         "source": "Teatro Stabile dell'Umbria",
         "city": "Umbria",
         "venueName": "Circuito TSU — Umbria",
-        "url": "[https://teatrostabile.umbria.it/calendario/](https://teatrostabile.umbria.it/calendario/)",
+        "url": "https://teatrostabile.umbria.it/calendario/",
     },
 ]
 
@@ -132,11 +131,11 @@ def load_existing_events() -> list[dict]:
     if OUTPUT_PATH.exists():
         try:
             data = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
-            if isinstance(data, list) and data:
+            if isinstance(data, list):
                 return data
         except Exception:
             pass
-    return FALLBACK_EVENTS
+    return []
 
 
 def main() -> None:
@@ -165,8 +164,6 @@ def main() -> None:
             else:
                 collected.extend(by_source_existing.get(src["source"], []))
 
-    if not collected:
-        collected = FALLBACK_EVENTS
 
     OUTPUT_PATH.write_text(
         json.dumps(collected, ensure_ascii=False, indent=2) + "\n",
