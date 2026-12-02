@@ -259,9 +259,27 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
         "a breve in vendita", "biglietti online", "dove le storie prendono vita",
         "vivi la magia del teatro", "un luogo dove l'arte", "un luogo dove l’arte",
         "vuoi rimanere aggiornato", "biglietti in vendita sui circuiti",
+        "prossimi spettacoli", "giochi spettacolo", "photo gallery",
+        "la platea del teatro", "eventi passati", "editoriale",
+        "accessibilità", "accessibilita", "centro coreografico nazionale",
+        "la veronal", "vicoquartomazzini",
         "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
         "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre",
     ]
+
+    credit_prefixes = (
+        "di ",
+        "da ",
+        "con ",
+        "di e con ",
+        "tratto da ",
+        "liberamente tratto ",
+        "dal romanzo ",
+        "drammaturgia ",
+        "ideazione ",
+        "regia ",
+        "testo di ",
+    )
 
     default_url = page_url or (src.get("urls")[0] if src.get("urls") else src.get("url", ""))
 
@@ -291,6 +309,7 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
         lower_title = " ".join(title.lower().split())
         if (
             lower_title.startswith(("in ", "ore "))
+            or lower_title.startswith(credit_prefixes)
             or lower_title.endswith((" in", " di", " del", " della", " con", " per"))
         ):
             continue
@@ -348,13 +367,15 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
                 if src["source"] == "Teatro Caio Melisso":
                     continue
 
+        # Deduplica solo all'interno dello STESSO teatro (`resolved_source`),
+        # così lo stesso spettacolo in due teatri diversi viene preservato.
         norm_title = re.sub(r"[^a-z0-9]+", "", lower_title)
         title_key = (resolved_source, norm_title)
         if title_key in seen_titles:
             continue
         seen_titles.add(title_key)
 
-        key = (title, iso_date)
+        key = (resolved_source, title, iso_date)
         if key in seen_keys:
             continue
         seen_keys.add(key)
@@ -373,7 +394,6 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
 
     found.sort(key=lambda item: item["date"])
     return found
-
 
 def load_existing_events() -> list[dict]:
     if OUTPUT_PATH.exists():
