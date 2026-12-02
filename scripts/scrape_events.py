@@ -122,8 +122,8 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     start_of_today = now_utc.replace(hour=0, minute=0, second=0, microsecond=0)
     candidate_dt: datetime | None = None
 
-    # 1. Formato gg/mm/aaaa o gg-mm-aaaa
-    m_num = re.search(r"\b(\d{1,2})[/-](\d{1,2})[/-](\d{4})\b", text)
+    # 1. Formato gg/mm/aaaa o gg-mm-aaaa o gg.mm.aaaa
+    m_num = re.search(r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b", text)
     if m_num:
         g, m, a = int(m_num.group(1)), int(m_num.group(2)), int(m_num.group(3))
         try:
@@ -131,7 +131,18 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
         except ValueError:
             candidate_dt = None
 
-    # 2. Formato testuale in italiano, es. "18 dicembre 2026" o "18 dic"
+    # 2. Formato breve gg.mm o gg/mm (es. "09.04" o "29.04")
+    if candidate_dt is None:
+        m_short = re.search(r"\b(\d{1,2})[./](\d{1,2})\b", text)
+        if m_short:
+            g, m = int(m_short.group(1)), int(m_short.group(2))
+            anno = now_utc.year if m >= now_utc.month else now_utc.year + 1
+            try:
+                candidate_dt = datetime(anno, m, g, 21, 0, 0, tzinfo=timezone.utc)
+            except ValueError:
+                candidate_dt = None
+
+    # 3. Formato testuale in italiano, es. "18 dicembre 2026" o "18 dic"
     if candidate_dt is None:
         m_it = re.search(
             r"\b(\d{1,2})\s+(gennaio|gen|febbraio|feb|marzo|mar|aprile|apr|maggio|mag|giugno|giu|luglio|lug|agosto|ago|settembre|sett|set|ottobre|ott|novembre|nov|dicembre|dic)(?:\s+(\d{4}))?\b",
@@ -152,7 +163,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     if candidate_dt is None:
         return None
 
-    # Se l'anno non era esplicitato ed è risultato già passato, prova l'anno successivo
     if candidate_dt < start_of_today:
         try:
             next_year_dt = candidate_dt.replace(year=candidate_dt.year + 1)
