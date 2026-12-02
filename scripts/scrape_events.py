@@ -238,6 +238,7 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
     soup = BeautifulSoup(html, "html.parser")
     found: list[dict] = []
     seen_keys: set[tuple[str, str]] = set()
+    seen_titles: set[tuple[str, str]] = set()
     seen_nodes: set[tuple[int, str]] = set()
 
     skip_words = [
@@ -252,20 +253,22 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
         "oggi", "botteghino", "orari", "indirizzo", "info:", "iscriviti",
         "facebook", "instagram", "youtube", "sketch", "ticketone", "ticket italia",
         "foligno", "assisi", "perugia", "spoleto", "bevagna",
-        "prosa", "musical", "32 spettacoli", "tutti da vivere",
+        "prosa", "musical", "ballad opera", "prima della prima",
+        "occasioni culturali", "fuori abbonamento", "ribaltamenti",
+        "contro la gravità", "32 spettacoli", "tutti da vivere",
         "a breve in vendita", "biglietti online", "dove le storie prendono vita",
         "vivi la magia del teatro", "un luogo dove l'arte", "un luogo dove l’arte",
         "vuoi rimanere aggiornato", "biglietti in vendita sui circuiti",
+        "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
+        "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre",
     ]
 
     default_url = page_url or (src.get("urls")[0] if src.get("urls") else src.get("url", ""))
 
-    for el in soup.find_all(["h1", "h2", "h3", "h4", "a", "p", "strong"]):
-        # Escludi header, nav e footer
+    for el in soup.find_all(["h1", "h2", "h3", "h4", "a", "strong"]):
         if el.find_parent(["header", "nav", "footer"]):
             continue
 
-        # Se è un link, salta email, telefoni e link esterni/social
         if el.name == "a":
             href = (el.get("href") or "").strip().lower()
             if href.startswith(("mailto:", "tel:", "#")) or any(
@@ -273,29 +276,23 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
             ):
                 continue
 
-        # Evita di riprocessare un elemento se è già dentro un heading o link già considerato
-        if el.name in ("p", "strong") and el.find_parent(["h1", "h2", "h3", "h4", "a"]):
+        if el.name == "strong" and el.find_parent(["h1", "h2", "h3", "h4", "a"]):
             continue
 
         title = " ".join(el.get_text(" ", strip=True).split())
         title = re.sub(r"-\s+", "", title).strip()
 
-        # Lunghezza e formato base
         if len(title) < 5 or len(title) > 85:
             continue
 
-        # Salta email, telefoni, soli numeri/anni o date/orari puri tipo "5 DICEMBRE ore 21.15"
         if "@" in title or "+39" in title or re.fullmatch(r"[\d\s./:-]+", title):
             continue
-        if re.fullmatch(
-            r"\d{1,2}\s+(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)(\s+ore\s+[\d:.]+)?",
-            title.lower(),
-        ):
-            continue
 
-        # Salta frammenti troncati tipo "Filippo Bisciglia in" o "in THIS IS WHAT YOU ARE"
-        lower_title = title.lower()
-        if lower_title.endswith((" in", " di", " del", " della", " con", " per")) or lower_title.startswith("in "):
+        lower_title = " ".join(title.lower().split())
+        if (
+            lower_title.startswith(("in ", "ore "))
+            or lower_title.endswith((" in", " di", " del", " della", " con", " per"))
+        ):
             continue
 
         if any(word in lower_title for word in skip_words):
@@ -309,16 +306,14 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
         context = get_context_text(el)
         iso_date = extract_future_iso_date(context, now_utc)
         if not iso_date:
-            iso_date = (
-                (now_utc + timedelta(days=14))
-                .replace(hour=21, minute=0, second=0, microsecond=0)
-                .strftime("%Y-%m-%dT%H:%M:%SZ")
-            )
-
-        key = (title, iso_date)
-        if key in seen_keys:
-            continue
-        seen_keys.add(key)
+            if el.name in ("h1", "h2", "h3", "h4"):
+                iso_date = (
+                    (now_utc + timedelta(days=14))
+                    .replace(hour=21, minute=0, second=0, microsecond=0)
+                    .strftime("%Y-%m-%dT%H:%M:%SZ")
+                )
+            else:
+                continue
 
         resolved_source = src["source"]
         resolved_venue = src["venueName"]
@@ -352,6 +347,17 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
             else:
                 if src["source"] == "Teatro Caio Melisso":
                     continue
+
+        norm_title = re.sub(r"[^a-z0-9]+", "", lower_title)
+        title_key = (resolved_source, norm_title)
+        if title_key in seen_titles:
+            continue
+        seen_titles.add(title_key)
+
+        key = (title, iso_date)
+        if key in seen_keys:
+            continue
+        seen_keys.add(key)
 
         found.append(
             {
