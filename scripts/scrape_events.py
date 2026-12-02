@@ -246,38 +246,38 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime) -> list[
             "il programma", "produzioni", "calendario", "teatri",
         ]
 
-        candidates = []
-        seen_nodes = set()
+    candidates = []
+    seen_nodes = set()
 
-        for el in soup.find_all(["h1", "h2", "h3", "h4", "a", "p", "strong"]):
-            # Evita di riprocessare un elemento se è già dentro un heading o link già considerato
-            if el.name in ("p", "strong") and el.find_parent(["h1", "h2", "h3", "h4", "a"]):
-                continue
+    for el in soup.find_all(["h1", "h2", "h3", "h4", "a", "p", "strong"]):
+        # Evita di riprocessare un elemento se è già dentro un heading o link già considerato
+        if el.name in ("p", "strong") and el.find_parent(["h1", "h2", "h3", "h4", "a"]):
+            continue
 
-            title = " ".join(el.get_text(" ", strip=True).split())
-            # Ripulisce eventuali sillabe spezzate a fine riga tipo "fra- ncesco" -> "francesco"
-            title = re.sub(r"-\s+", "", title)
+        title = " ".join(el.get_text(" ", strip=True).split())
+        # Ripulisce eventuali sillabe spezzate a fine riga tipo "fra- ncesco" -> "francesco"
+        title = re.sub(r"-\s+", "", title)
 
-            if len(title) < 4 or len(title) > 95:
-                continue
+        if len(title) < 4 or len(title) > 95:
+            continue
 
-            lower_title = title.lower()
-            if any(word in lower_title for word in skip_words):
-                continue
+        lower_title = title.lower()
+        if any(word in lower_title for word in skip_words):
+            continue
 
-            # Evita duplicati dello stesso testo nello stesso giro
-            node_key = (id(el.parent), lower_title)
-            if node_key in seen_nodes:
-                continue
-            seen_nodes.add(node_key)
+        # Evita duplicati dello stesso testo nello stesso giro
+        node_key = (id(el.parent), lower_title)
+        if node_key in seen_nodes:
+            continue
+        seen_nodes.add(node_key)
 
-            context = get_context_text(el)
-            iso_date = extract_future_iso_date(context, now_utc)
-            if not iso_date:
-                # Per gli spettacoli in stagione senza data futura esplicita sulla card,
-                # assegna una data futura di fallback così non vengono persi
-                iso_date = (now_utc + timedelta(days=14)).replace(
-                    hour=21, minute=0, second=0, microsecond=0
+        context = get_context_text(el)
+        iso_date = extract_future_iso_date(context, now_utc)
+        if not iso_date:
+            # Per gli spettacoli in stagione senza data futura esplicita sulla card,
+# assegna una data futura di fallback così non vengono persi
+            iso_date = (now_utc + timedelta(days=14)).replace(
+                hour=21, minute=0, second=0, microsecond=0
                 ).strftime("%Y-%m-%dT%H:%M:%SZ")
 
             key = (title, iso_date)
