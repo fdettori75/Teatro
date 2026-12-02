@@ -144,21 +144,29 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     m_num = re.search(r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b", text)
     if m_num:
         g, m, a = int(m_num.group(1)), int(m_num.group(2)), int(m_num.group(3))
-        try:
-            candidate_dt = datetime(a, m, g, 21, 0, 0, tzinfo=timezone.utc)
-        except ValueError:
-            candidate_dt = None
-
-    # 2. Formato breve gg.mm o gg/mm (es. "09.04" o "29.04")
-    if candidate_dt is None:
-        m_short = re.search(r"\b(\d{1,2})[./](\d{1,2})\b", text)
-        if m_short:
-            g, m = int(m_short.group(1)), int(m_short.group(2))
-            anno = now_utc.year if m >= now_utc.month else now_utc.year + 1
+        if 1 <= m <= 12:
             try:
-                candidate_dt = datetime(anno, m, g, 21, 0, 0, tzinfo=timezone.utc)
+                candidate_dt = datetime(a, m, g, 21, 0, 0, tzinfo=timezone.utc)
             except ValueError:
                 candidate_dt = None
+
+    # 2. Formato breve gg.mm o gg/mm (es. "09.12"), evitando stagioni tipo "26-27" o "26/27"
+    if candidate_dt is None:
+        for m_short in re.finditer(r"\b(\d{1,2})[./](\d{1,2})\b", text):
+            g, m = int(m_short.group(1)), int(m_short.group(2))
+            if not (1 <= m <= 12 and 1 <= g <= 31):
+                continue
+            # Evita codici stagione tipo 26-27 / 26/27 / 25-26
+            if g in (25, 26, 27) and m in (26, 27, 28):
+                continue
+            anno = now_utc.year if m >= now_utc.month else now_utc.year + 1
+            try:
+                dt = datetime(anno, m, g, 21, 0, 0, tzinfo=timezone.utc)
+                if dt >= start_of_today:
+                    candidate_dt = dt
+                    break
+            except ValueError:
+                continue
 
     # 3. Formato testuale in italiano, es. "18 dicembre 2026" o "18 dic"
     if candidate_dt is None:
@@ -174,33 +182,38 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
             else:
                 anno = now_utc.year if mese >= now_utc.month else now_utc.year + 1
             try:
-                candidate_dt = datetime(anno, mese, g, 21, 0, 0, tzinfo=timezone.utc)
+                dt = datetime(anno, mese, g, 21, 0, 0, tzinfo=timezone.utc)
+                if dt >= start_of_today:
+                    candidate_dt = dt
             except ValueError:
                 candidate_dt = None
 
-    if candidate_dt is None:
+    if candidate_dt is None or candidate_dt < start_of_today:
         return None
-
-    if candidate_dt < start_of_today:
-        try:
-            next_year_dt = candidate_dt.replace(year=candidate_dt.year + 1)
-            if next_year_dt >= start_of_today:
-                candidate_dt = next_year_dt
-            else:
-                return None
-        except ValueError:
-            return None
 
     return candidate_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def get_context_text(heading) -> str:
     parts = [heading.get_text(" ", strip=True)]
+
+    for sib in (heading.find_previous_sibling(), heading.find_next_sibling()):
+        if sib and hasattr(sib, "get_text"):
+            txt = sib.get_text(" ", strip=True)
+            if txt and len(txt) < 250:
+                parts.append(txt)
+
     container = heading.find_parent(["article", "li", "div", "section"])
     if container:
-        parts.append(container.get_text(" ", strip=True))
-    return " ".join(parts)
+        c_txt = container.get_text(" ", strip=True)
+        if len(c_txt) < 600:
+            parts.append(c_txt)
+        else:
+            parent = container.find_parent(["article", "li", "div"])
+            if parent and len(parent.get_text(" ", strip=True)) < 600:
+                parts.append(parent.get_text(" ", strip=True))
 
+    return " ".join(parts)
 
 def parse_candidates_from_html(html: str, src: dict, now_utc: datetime) -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
