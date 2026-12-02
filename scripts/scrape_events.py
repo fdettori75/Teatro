@@ -256,6 +256,21 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime) -> list[
             else:
                 if src["source"] == "Auditorium San Domenico":
                     continue
+
+        elif "spoleto" in src.get("url", ""):
+            combined_text = f"{title} {context}".lower()
+            has_menotti = "menotti" in combined_text
+            has_melisso = "melisso" in combined_text or "fendi" in combined_text
+
+            if has_menotti and not has_melisso:
+                resolved_source = "Teatro Nuovo Gian Carlo Menotti"
+                resolved_venue = "Teatro Nuovo Gian Carlo Menotti — Spoleto"
+            elif has_melisso and not has_menotti:
+                resolved_source = "Teatro Caio Melisso"
+                resolved_venue = "Teatro Caio Melisso – Carla Fendi — Spoleto"
+            else:
+                if src["source"] == "Teatro Caio Melisso":
+                    continue
         found.append(
             {
                 "id": make_id(src["source"], title, iso_date),
