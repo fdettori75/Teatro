@@ -266,18 +266,31 @@ def main() -> None:
 
     with httpx.Client(timeout=15.0, follow_redirects=True, headers=headers) as client:
         for src in SOURCES:
-            parsed: list[dict] = []
-            try:
-                resp = client.get(src["url"])
-                resp.raise_for_status()
-                parsed = parse_candidates_from_html(resp.text, src, now_utc)
-                print(f"[OK] {src['source']}: {len(parsed)} eventi futuri estratti")
-            except Exception as exc:
-                print(f"[WARN] {src['source']} errore ({src['url']}): {exc}")
-                parsed = []
+            target_urls = src.get("urls") or ([src["url"]] if src.get("url") else [])
+            parsed_all: list[dict] = []
 
-            if parsed:
-                collected.extend(parsed)
+            for page_url in target_urls:
+                try:
+                    resp = client.get(page_url)
+                    resp.raise_for_status()
+                    page_items = parse_candidates_from_html(resp.text, src, now_utc)
+                    for item in page_items:
+                        item["bookingURL"] = page_url
+                    parsed_all.extend(page_items)
+                    print(f"[OK] {src['source']} ({page_url}): {len(page_items)} eventi futuri estratti")
+                except Exception as exc:
+                    print(f"[WARN] {src['source']} errore ({page_url}): {exc}")
+
+            deduped: list[dict] = []
+            seen_ids: set[str] = set()
+            for item in parsed_all:
+                ev_id = item.get("id", "")
+                if ev_id and ev_id not in seen_ids:
+                    seen_ids.add(ev_id)
+                    deduped.append(item)
+
+            if deduped:
+                collected.extend(deduped)
             else:
                 # Riutilizza eventuali eventi futuri già salvati per quella fonte
                 kept_existing = [
@@ -285,7 +298,6 @@ def main() -> None:
                     if str(ev.get("date", "")) >= now_utc.strftime("%Y-%m-%dT00:00:00Z")
                 ]
                 collected.extend(kept_existing)
-
     if not collected:
         collected = FALLBACK_EVENTS
 
