@@ -38,7 +38,7 @@ SOURCES = [
         "source": "Teatro Morlacchi",
         "city": "Perugia",
         "venueName": "Teatro Morlacchi — Perugia",
-        "url": "https://teatrostabile.umbria.it/teatro/teatro-morlacchi/",
+        "url": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/",
     },
     {
         "source": "Teatro Bertolt Brecht",
