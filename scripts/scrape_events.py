@@ -154,7 +154,6 @@ def has_past_marker(text: str) -> bool:
 
 def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     text = " ".join(context_text.lower().split())
-    # Normalizza mesi abbreviati con punto, es. "dic." -> "dic"
     text = re.sub(
         r"\b(gen|feb|mar|apr|mag|giu|lug|ago|set|sett|ott|nov|dic)\.",
         r"\1",
@@ -187,7 +186,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
             if m_it.group(3):
                 anno = int(m_it.group(3))
             else:
-                # Se il mese è prima del mese attuale (es. siamo a dicembre e leggiamo gennaio), è l'anno prossimo
                 anno = now_utc.year if mese >= now_utc.month else now_utc.year + 1
             try:
                 dt = datetime(anno, mese, g, 21, 0, 0, tzinfo=timezone.utc)
@@ -196,7 +194,7 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
             except ValueError:
                 candidate_dt = None
 
-    # 3. Formato breve gg.mm o gg/mm (es. "09.12"), evitando codici stagione tipo "26-27" o "26/27"
+    # 3. Formato breve gg.mm o gg/mm (es. "21.04", "28.04"), evitando codici stagione tipo "26-27" o "26/27"
     if candidate_dt is None:
         for m_short in re.finditer(r"\b(\d{1,2})[./](\d{1,2})\b", text):
             g, m = int(m_short.group(1)), int(m_short.group(2))
@@ -248,8 +246,7 @@ def get_context_text(element) -> str:
 
     container = element.find_parent(["article", "li", "tr", "div", "section"])
     if container:
-        # Cerca eventuale <time> o brevi frammenti con numeri/mesi dentro la card
-        for sub in container.find_all(["time", "span", "p", "small"], limit=12):
+        for sub in container.find_all(["time", "span", "p", "small", "div"], limit=20):
             s_txt = " ".join(sub.get_text(" ", strip=True).split())
             if 2 <= len(s_txt) <= 120 and any(ch.isdigit() for ch in s_txt):
                 parts.append(s_txt)
@@ -360,20 +357,9 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
         seen_nodes.add(node_key)
 
         context = get_context_text(el)
-        if has_past_marker(context) or has_past_marker(title):
-            continue
-
         iso_date = extract_future_iso_date(context, now_utc)
         if not iso_date:
-            if el.name in ("h1", "h2", "h3", "h4"):
-                iso_date = (
-                    (now_utc + timedelta(days=14))
-                    .replace(hour=21, minute=0, second=0, microsecond=0)
-                    .strftime("%Y-%m-%dT%H:%M:%SZ")
-                )
-            else:
-                continue
-
+            continue
         resolved_source = src["source"]
         resolved_venue = src["venueName"]
 
