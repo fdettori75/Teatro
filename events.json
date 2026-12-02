@@ -1,21 +1,147 @@
 [
   {
-    "id": "sancarlo-anna-karenina-2026",
-    "title": "Anna Karenina",
-    "subtitle": "Stagione Teatro San Carlo",
+    "id": "d2675ed77c",
+    "title": "Vivi la magia del Teatro tutto l’anno",
+    "subtitle": "Aggiornato da Teatro San Carlo",
     "source": "Teatro San Carlo",
     "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-18T21:00:00Z",
-    "bookingURL": "[https://www.teatrosancarlofoligno.it/](https://www.teatrosancarlofoligno.it/)"
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/"
   },
   {
-    "id": "lyrick-salemme-2026",
-    "title": "...e fuori nevica!",
-    "subtitle": "Stagione Teatrale 2026 / 2027",
+    "id": "18fe8b9bcd",
+    "title": "Prossimi Spettacoli",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/"
+  },
+  {
+    "id": "fe9e41eb44",
+    "title": "Futuri Possibili",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/"
+  },
+  {
+    "id": "5f4af244b0",
+    "title": "Concerto Gospel a Natale",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/"
+  },
+  {
+    "id": "eeec8e5cda",
+    "title": "A Christmas Carol",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/"
+  },
+  {
+    "id": "1f8b398e2e",
+    "title": "Anna Karenina",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/"
+  },
+  {
+    "id": "58047bef43",
+    "title": "Il Grande Gioco delle Fiabe",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/"
+  },
+  {
+    "id": "cec7a61fee",
+    "title": "La Nouvelle Vague",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/"
+  },
+  {
+    "id": "17d01a1be0",
+    "title": "Dove le storie prendono vita",
+    "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-11-27T21:15:00Z",
-    "bookingURL": "[https://www.teatrolyrick.com/](https://www.teatrolyrick.com/)"
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
+    "id": "5de0fa0337",
+    "title": "RIBALTAMENTI",
+    "subtitle": "Aggiornato da Teatro Lyrick",
+    "source": "Teatro Lyrick",
+    "venueName": "Teatro Lyrick — Assisi",
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
+    "id": "da6d5aa4b8",
+    "title": "contro la gravità dei nostri giorni",
+    "subtitle": "Aggiornato da Teatro Lyrick",
+    "source": "Teatro Lyrick",
+    "venueName": "Teatro Lyrick — Assisi",
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
+    "id": "914b352526",
+    "title": "...e fuori nevica!",
+    "subtitle": "Aggiornato da Teatro Lyrick",
+    "source": "Teatro Lyrick",
+    "venueName": "Teatro Lyrick — Assisi",
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
+    "id": "7254201149",
+    "title": "BIGLIETTI ONLINE",
+    "subtitle": "Aggiornato da Teatro Lyrick",
+    "source": "Teatro Lyrick",
+    "venueName": "Teatro Lyrick — Assisi",
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
+    "id": "81bbef7dfb",
+    "title": "E Morte non avrà dominio",
+    "subtitle": "Aggiornato da Teatro Lyrick",
+    "source": "Teatro Lyrick",
+    "venueName": "Teatro Lyrick — Assisi",
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
+    "id": "06eeadabd3",
+    "title": "Prima della Prima",
+    "subtitle": "Aggiornato da Teatro Lyrick",
+    "source": "Teatro Lyrick",
+    "venueName": "Teatro Lyrick — Assisi",
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
+    "id": "579d171d6c",
+    "title": "Win for Life",
+    "subtitle": "Aggiornato da Teatro Lyrick",
+    "source": "Teatro Lyrick",
+    "venueName": "Teatro Lyrick — Assisi",
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
     "id": "clarici-prossimamente-2026",
@@ -36,12 +162,75 @@
     "bookingURL": "[https://teatrotortibevagna.it/](https://teatrotortibevagna.it/)"
   },
   {
-    "id": "tsu-bubaro-2026",
-    "title": "Bùbaro dei Bùbari",
-    "subtitle": "Circuito Teatro Stabile dell'Umbria",
+    "id": "7a29607a3c",
+    "title": "Calendario",
+    "subtitle": "Aggiornato da Teatro Stabile dell'Umbria",
     "source": "Teatro Stabile dell'Umbria",
     "venueName": "Circuito TSU — Umbria",
-    "date": "2026-12-01T21:00:00Z",
-    "bookingURL": "[https://teatrostabile.umbria.it/calendario/](https://teatrostabile.umbria.it/calendario/)"
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://teatrostabile.umbria.it/calendario/"
+  },
+  {
+    "id": "c98c4935dd",
+    "title": "Manifestus",
+    "subtitle": "Aggiornato da Teatro Stabile dell'Umbria",
+    "source": "Teatro Stabile dell'Umbria",
+    "venueName": "Circuito TSU — Umbria",
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://teatrostabile.umbria.it/calendario/"
+  },
+  {
+    "id": "8448d19dac",
+    "title": "Sempre domenica",
+    "subtitle": "Aggiornato da Teatro Stabile dell'Umbria",
+    "source": "Teatro Stabile dell'Umbria",
+    "venueName": "Circuito TSU — Umbria",
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://teatrostabile.umbria.it/calendario/"
+  },
+  {
+    "id": "1bdc2217ef",
+    "title": "Bùbaro dei Bùbari",
+    "subtitle": "Aggiornato da Teatro Stabile dell'Umbria",
+    "source": "Teatro Stabile dell'Umbria",
+    "venueName": "Circuito TSU — Umbria",
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://teatrostabile.umbria.it/calendario/"
+  },
+  {
+    "id": "2d16fc1dc4",
+    "title": "Tre variazioni della vita",
+    "subtitle": "Aggiornato da Teatro Stabile dell'Umbria",
+    "source": "Teatro Stabile dell'Umbria",
+    "venueName": "Circuito TSU — Umbria",
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://teatrostabile.umbria.it/calendario/"
+  },
+  {
+    "id": "9802992b20",
+    "title": "MADRE-LINGUA",
+    "subtitle": "Aggiornato da Teatro Stabile dell'Umbria",
+    "source": "Teatro Stabile dell'Umbria",
+    "venueName": "Circuito TSU — Umbria",
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://teatrostabile.umbria.it/calendario/"
+  },
+  {
+    "id": "fc177f76de",
+    "title": "Guerra Civile",
+    "subtitle": "Aggiornato da Teatro Stabile dell'Umbria",
+    "source": "Teatro Stabile dell'Umbria",
+    "venueName": "Circuito TSU — Umbria",
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://teatrostabile.umbria.it/calendario/"
+  },
+  {
+    "id": "c4b724be73",
+    "title": "Prima del Temporale",
+    "subtitle": "Aggiornato da Teatro Stabile dell'Umbria",
+    "source": "Teatro Stabile dell'Umbria",
+    "venueName": "Circuito TSU — Umbria",
+    "date": "2026-12-02T21:00:00Z",
+    "bookingURL": "https://teatrostabile.umbria.it/calendario/"
   }
 ]
