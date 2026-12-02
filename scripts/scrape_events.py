@@ -137,8 +137,29 @@ def make_id(source_name: str, title: str, iso_date: str) -> str:
     return hashlib.sha1(f"{source_name}:{title}:{iso_date}".encode("utf-8")).hexdigest()[:10]
 
 
+PAST_MARKERS = (
+    "eventi passati",
+    "spettacoli passati",
+    "archivio",
+    "già andato in scena",
+    "gia andato in scena",
+    "concluso",
+)
+
+
+def has_past_marker(text: str) -> bool:
+    low = " ".join(text.lower().split())
+    return any(marker in low for marker in PAST_MARKERS)
+
+
 def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     text = " ".join(context_text.lower().split())
+    # Normalizza mesi abbreviati con punto, es. "dic." -> "dic"
+    text = re.sub(
+        r"\b(gen|feb|mar|apr|mag|giu|lug|ago|set|sett|ott|nov|dic)\.",
+        r"\1",
+        text,
+    )
     start_of_today = now_utc.replace(hour=0, minute=0, second=0, microsecond=0)
     candidate_dt: datetime | None = None
 
@@ -152,13 +173,36 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
             except ValueError:
                 candidate_dt = None
 
-    # 2. Formato breve gg.mm o gg/mm (es. "09.12"), evitando stagioni tipo "26-27" o "26/27"
+    # 2. Formato testuale italiano con o senza intervallo iniziale (es. "18 dicembre 2026", "15-17 gennaio")
+    if candidate_dt is None:
+        m_it = re.search(
+            r"\b(\d{1,2})(?:\s*(?:-|–|/|e)\s*\d{1,2})?\s+"
+            r"(gennaio|gen|febbraio|feb|marzo|mar|aprile|apr|maggio|mag|giugno|giu|luglio|lug|agosto|ago|settembre|sett|set|ottobre|ott|novembre|nov|dicembre|dic)"
+            r"(?:\s+(\d{4}))?\b",
+            text,
+        )
+        if m_it:
+            g = int(m_it.group(1))
+            mese = MESI_IT[m_it.group(2)]
+            if m_it.group(3):
+                anno = int(m_it.group(3))
+            else:
+                # Se il mese è prima del mese attuale (es. siamo a dicembre e leggiamo gennaio), è l'anno prossimo
+                anno = now_utc.year if mese >= now_utc.month else now_utc.year + 1
+            try:
+                dt = datetime(anno, mese, g, 21, 0, 0, tzinfo=timezone.utc)
+                if dt >= start_of_today:
+                    candidate_dt = dt
+            except ValueError:
+                candidate_dt = None
+
+    # 3. Formato breve gg.mm o gg/mm (es. "09.12"), evitando codici stagione tipo "26-27" o "26/27"
     if candidate_dt is None:
         for m_short in re.finditer(r"\b(\d{1,2})[./](\d{1,2})\b", text):
             g, m = int(m_short.group(1)), int(m_short.group(2))
             if not (1 <= m <= 12 and 1 <= g <= 31):
                 continue
-            if g in (25, 26, 27) and m in (26, 27, 28):
+            if g in (25, 26, 27, 28) and m in (26, 27, 28, 29):
                 continue
             anno = now_utc.year if m >= now_utc.month else now_utc.year + 1
             try:
@@ -169,29 +213,10 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
             except ValueError:
                 continue
 
-    # 3. Formato testuale in italiano, es. "18 dicembre 2026" o "18 dic"
-    if candidate_dt is None:
-        m_it = re.search(
-            r"\b(\d{1,2})\s+(gennaio|gen|febbraio|feb|marzo|mar|aprile|apr|maggio|mag|giugno|giu|luglio|lug|agosto|ago|settembre|sett|set|ottobre|ott|novembre|nov|dicembre|dic)(?:\s+(\d{4}))?\b",
-            text,
-        )
-        if m_it:
-            g = int(m_it.group(1))
-            mese = MESI_IT[m_it.group(2)]
-            anno = int(m_it.group(3)) if m_it.group(3) else (
-                now_utc.year if mese >= now_utc.month else now_utc.year + 1
-            )
-            try:
-                dt = datetime(anno, mese, g, 21, 0, 0, tzinfo=timezone.utc)
-                if dt >= start_of_today:
-                    candidate_dt = dt
-            except ValueError:
-                candidate_dt = None
-
     # 4. Formato tipo "gennaio | 22, 23 ore 21:00" (mese prima del giorno)
     if candidate_dt is None:
         m_month_first = re.search(
-            r"\b(gennaio|gen|febbraio|feb|marzo|mar|aprile|apr|maggio|mag|giugno|giu|luglio|lug|agosto|ago|settembre|sett|set|ottobre|ott|novembre|nov|dicembre|dic)\b[^0-9]{0,15}\b(\d{1,2})\b",
+            r"\b(gennaio|gen|febbraio|feb|marzo|mar|aprile|apr|maggio|mag|giugno|giu|luglio|lug|agosto|ago|settembre|sett|set|ottobre|ott|novembre|nov|dicembre|dic)\b[^0-9]{0,20}\b(\d{1,2})\b",
             text,
         )
         if m_month_first:
@@ -213,26 +238,27 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
 
 
 def get_context_text(element) -> str:
-    parts = [element.get_text(" ", strip=True)]
+    parts: list[str] = [element.get_text(" ", strip=True)]
 
     for sib in (element.find_previous_sibling(), element.find_next_sibling()):
         if sib and hasattr(sib, "get_text"):
-            txt = sib.get_text(" ", strip=True)
+            txt = " ".join(sib.get_text(" ", strip=True).split())
             if txt and len(txt) < 250:
                 parts.append(txt)
 
-    container = element.find_parent(["article", "li", "div", "section"])
+    container = element.find_parent(["article", "li", "tr", "div", "section"])
     if container:
-        c_txt = container.get_text(" ", strip=True)
-        if len(c_txt) < 600:
+        # Cerca eventuale <time> o brevi frammenti con numeri/mesi dentro la card
+        for sub in container.find_all(["time", "span", "p", "small"], limit=12):
+            s_txt = " ".join(sub.get_text(" ", strip=True).split())
+            if 2 <= len(s_txt) <= 120 and any(ch.isdigit() for ch in s_txt):
+                parts.append(s_txt)
+
+        c_txt = " ".join(container.get_text(" ", strip=True).split())
+        if len(c_txt) < 900:
             parts.append(c_txt)
-        else:
-            parent = container.find_parent(["article", "li", "div"])
-            if parent and len(parent.get_text(" ", strip=True)) < 600:
-                parts.append(parent.get_text(" ", strip=True))
 
     return " ".join(parts)
-
 
 def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url: str = "") -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
@@ -334,6 +360,9 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
         seen_nodes.add(node_key)
 
         context = get_context_text(el)
+        if has_past_marker(context) or has_past_marker(title):
+            continue
+
         iso_date = extract_future_iso_date(context, now_utc)
         if not iso_date:
             if el.name in ("h1", "h2", "h3", "h4"):
