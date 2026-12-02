@@ -241,26 +241,63 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
     seen_nodes: set[tuple[int, str]] = set()
 
     skip_words = [
-        "cookie", "privacy", "menu", "contatti", "biglietteria",
+        "cookie", "privacy", "menu", "contatti", "biglietteria", "biglietti",
         "cerca", "newsletter", "stagione", "chi siamo",
         "what's on", "teatro di domenica", "teatro di classe",
-        "acquista", "scopri", "abbonamenti", "informazioni",
+        "acquista", "scopri", "abbonamenti", "abbonati", "informazioni",
         "il programma", "produzioni", "calendario", "teatri",
+        "sostienici", "il teatro", "direzione", "professionisti", "volontari",
+        "la storia", "associazione", "prenota", "articoli", "musica", "extra",
+        "videomapping", "spettacoli partecipativi", "spettacoli itineranti",
+        "oggi", "botteghino", "orari", "indirizzo", "info:", "iscriviti",
+        "facebook", "instagram", "youtube", "sketch", "ticketone", "ticket italia",
+        "foligno", "assisi", "perugia", "spoleto", "bevagna",
+        "prosa", "musical", "32 spettacoli", "tutti da vivere",
+        "a breve in vendita", "biglietti online", "dove le storie prendono vita",
+        "vivi la magia del teatro", "un luogo dove l'arte", "un luogo dove l’arte",
+        "vuoi rimanere aggiornato", "biglietti in vendita sui circuiti",
     ]
 
     default_url = page_url or (src.get("urls")[0] if src.get("urls") else src.get("url", ""))
 
     for el in soup.find_all(["h1", "h2", "h3", "h4", "a", "p", "strong"]):
+        # Escludi header, nav e footer
+        if el.find_parent(["header", "nav", "footer"]):
+            continue
+
+        # Se è un link, salta email, telefoni e link esterni/social
+        if el.name == "a":
+            href = (el.get("href") or "").strip().lower()
+            if href.startswith(("mailto:", "tel:", "#")) or any(
+                s in href for s in ("facebook.com", "instagram.com", "youtube.com", "ticketone.it", "ticketitalia.it")
+            ):
+                continue
+
+        # Evita di riprocessare un elemento se è già dentro un heading o link già considerato
         if el.name in ("p", "strong") and el.find_parent(["h1", "h2", "h3", "h4", "a"]):
             continue
 
         title = " ".join(el.get_text(" ", strip=True).split())
-        title = re.sub(r"-\s+", "", title)
+        title = re.sub(r"-\s+", "", title).strip()
 
-        if len(title) < 4 or len(title) > 95:
+        # Lunghezza e formato base
+        if len(title) < 5 or len(title) > 85:
             continue
 
+        # Salta email, telefoni, soli numeri/anni o date/orari puri tipo "5 DICEMBRE ore 21.15"
+        if "@" in title or "+39" in title or re.fullmatch(r"[\d\s./:-]+", title):
+            continue
+        if re.fullmatch(
+            r"\d{1,2}\s+(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)(\s+ore\s+[\d:.]+)?",
+            title.lower(),
+        ):
+            continue
+
+        # Salta frammenti troncati tipo "Filippo Bisciglia in" o "in THIS IS WHAT YOU ARE"
         lower_title = title.lower()
+        if lower_title.endswith((" in", " di", " del", " della", " con", " per")) or lower_title.startswith("in "):
+            continue
+
         if any(word in lower_title for word in skip_words):
             continue
 
