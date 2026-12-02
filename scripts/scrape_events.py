@@ -38,13 +38,31 @@ SOURCES = [
         "source": "Teatro Morlacchi",
         "city": "Perugia",
         "venueName": "Teatro Morlacchi — Perugia",
-        "url": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/",
+        "urls": ["https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"],
     },
     {
         "source": "Teatro Bertolt Brecht",
         "city": "Perugia",
         "venueName": "Teatro Bertolt Brecht — Perugia",
-        "url": "https://www.teatrobrecht.it/",
+        "urls": ["https://www.teatrobrecht.it/"],
+    },
+    {
+        "source": "Teatro Nuovo Gian Carlo Menotti",
+        "city": "Spoleto",
+        "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
+        "urls": ["https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
+    },
+    {
+        "source": "Teatro Caio Melisso",
+        "city": "Spoleto",
+        "venueName": "Teatro Caio Melisso – Carla Fendi — Spoleto",
+        "urls": ["https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
+    },
+    {
+        "source": "Auditorium San Domenico",
+        "city": "Foligno",
+        "venueName": "Auditorium San Domenico — Foligno",
+        "urls": ["https://teatrostabile.umbria.it/citta-tsu/foligno-26-27/"],
     },
 ]
 
@@ -221,13 +239,30 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime) -> list[
             continue
         seen_keys.add(key)
 
+        resolved_source = src["source"]
+        resolved_venue = src["venueName"]
+
+        if "foligno-26-27" in src.get("url", ""):
+            combined_text = f"{title} {context}".lower()
+            has_clarici = "clarici" in combined_text
+            has_san_domenico = "san domenico" in combined_text or "auditorium" in combined_text
+
+            if has_clarici and not has_san_domenico:
+                resolved_source = "Teatro Politeama Clarici"
+                resolved_venue = "Teatro Politeama Clarici — Foligno"
+            elif has_san_domenico and not has_clarici:
+                resolved_source = "Auditorium San Domenico"
+                resolved_venue = "Auditorium San Domenico — Foligno"
+            else:
+                if src["source"] == "Auditorium San Domenico":
+                    continue
         found.append(
             {
                 "id": make_id(src["source"], title, iso_date),
                 "title": title,
                 "subtitle": f"Aggiornato da {src['source']}",
-                "source": src["source"],
-                "venueName": src["venueName"],
+                "source": resolved_source,
+                "venueName": resolved_venue,
                 "date": iso_date,
                 "bookingURL": src["url"],
             }
