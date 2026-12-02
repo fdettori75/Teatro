@@ -265,6 +265,17 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
         "la veronal", "vicoquartomazzini",
         "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
         "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre",
+        "video di presentazione",
+        "mm contemporary dance company",
+        "teatro caio melisso",
+        "auditorium san domenico",
+        "teatro politeama clarici",
+        "teatro nuovo gian carlo menotti",
+        "teatro francesco torti",
+        "teatro morlacchi",
+        "teatro bertolt brecht",
+        "teatro san carlo",
+        "teatro lyrick",
     ]
 
     credit_prefixes = (
