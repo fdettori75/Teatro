@@ -14,7 +14,7 @@ SOURCES = [
         "source": "Teatro San Carlo",
         "city": "Foligno",
         "venueName": "Teatro San Carlo — Foligno",
-        "urls": ["https://www.teatrosancarlofoligno.it/"],
+        "urls": ["https://www.teatrosancarlofoligno.it/stagioni/2026-27/"],
     },
     {
         "source": "Teatro Lyrick",
