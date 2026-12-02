@@ -27,24 +27,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "f9ed478358",
-    "title": "5 DICEMBRE ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-05T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "5e12fee4ad",
-    "title": "5 DICEMBRE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-05T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "86e6fd50f9",
     "title": "Futuri Possibili",
     "subtitle": "Aggiornato da Teatro San Carlo",
@@ -52,24 +34,6 @@
     "venueName": "Teatro San Carlo — Foligno",
     "date": "2026-12-06T21:00:00Z",
     "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "e1015a0f9d",
-    "title": "PROSA",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-07T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "afbfd05e75",
-    "title": "Filippo Bisciglia in",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-07T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
     "id": "4ecb402594",
@@ -81,62 +45,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "f141f38b53",
-    "title": "7 DICEMBRE ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-07T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "5b442e4cd6",
-    "title": "7 DICEMBRE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-07T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "e4ebe13b7d",
-    "title": "MUSICAL",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-09T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "79fb1953d4",
-    "title": "Oblivion in",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-09T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "f47119c5ca",
     "title": "Win for Life",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-09T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "f7936eff20",
-    "title": "9 DICEMBRE ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-09T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "ec873d8ef8",
-    "title": "9 DICEMBRE",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -159,195 +69,6 @@
     "source": "Teatro San Carlo",
     "venueName": "Teatro San Carlo — Foligno",
     "date": "2026-12-11T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "cd4efa3053",
-    "title": "Occasioni Culturali",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "f8d53c9042",
-    "title": "Fuori Abbonamento",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "d2d5e0add4",
-    "title": "Sostienici",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "2cc0189611",
-    "title": "Biglietti",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "b22834fed0",
-    "title": "Il Teatro",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "e69c9f0211",
-    "title": "Direzione",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "19eb3c0137",
-    "title": "Professionisti",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "f060673c24",
-    "title": "Volontari",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "a98b6f928e",
-    "title": "La storia",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "7fc649a4bb",
-    "title": "L’Associazione",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "d6e2fbf92b",
-    "title": "Prenota il Teatro",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "09eb49b363",
-    "title": "ProTe[M]us",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "b73d9b4341",
-    "title": "Stagioni",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "b2acb59e30",
-    "title": "Articoli",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "53890a55aa",
-    "title": "Teatro",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "60d1335005",
-    "title": "Musica",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "c38a8bd0e9",
-    "title": "Extra",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "13a2e6c89a",
-    "title": "Videomapping",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "948f496e44",
-    "title": "Spettacoli Partecipativi",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "6a05406b4c",
-    "title": "Spettacoli Itineranti",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "9cfc67a18e",
-    "title": "Oggi",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
     "bookingURL": "https://www.teatrosancarlofoligno.it/"
   },
   {
@@ -396,35 +117,8 @@
     "bookingURL": "https://www.teatrosancarlofoligno.it/"
   },
   {
-    "id": "849b702654",
-    "title": "Teatrale, Musicale e Occasioni Culturali",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "366a729535",
-    "title": "Sabato 19 Settembre 2026, ore 17:00 Teatro San Carlo di Foligno",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "78ef40877a",
-    "title": "Vivi la magia del Teatro tutto l’anno",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "8184ae17b5",
-    "title": "Abbonati ora",
+    "id": "f8d53c9042",
+    "title": "Fuori Abbonamento",
     "subtitle": "Aggiornato da Teatro San Carlo",
     "source": "Teatro San Carlo",
     "venueName": "Teatro San Carlo — Foligno",
@@ -441,8 +135,8 @@
     "bookingURL": "https://www.teatrosancarlofoligno.it/"
   },
   {
-    "id": "b379fb3854",
-    "title": "Il Teatro San Carlo di Foligno",
+    "id": "cd4efa3053",
+    "title": "Occasioni Culturali",
     "subtitle": "Aggiornato da Teatro San Carlo",
     "source": "Teatro San Carlo",
     "venueName": "Teatro San Carlo — Foligno",
@@ -450,26 +144,8 @@
     "bookingURL": "https://www.teatrosancarlofoligno.it/"
   },
   {
-    "id": "0838fa377f",
-    "title": "Un luogo dove l’arte e la cultura si incontrano per creare esperienze indimenticabili.",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "98824ec4c8",
-    "title": "Compagnia Stabile, Coro Polifonico e Gruppo Strumentale del Teatro San Carlo Foligno",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "7fb9deb6e5",
-    "title": "Musica e Opera",
+    "id": "53890a55aa",
+    "title": "Teatro",
     "subtitle": "Aggiornato da Teatro San Carlo",
     "source": "Teatro San Carlo",
     "venueName": "Teatro San Carlo — Foligno",
@@ -479,15 +155,6 @@
   {
     "id": "17087c0134",
     "title": "occasioni culturali gratuite",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "820871721e",
-    "title": "videomapping artistico",
     "subtitle": "Aggiornato da Teatro San Carlo",
     "source": "Teatro San Carlo",
     "venueName": "Teatro San Carlo — Foligno",
@@ -513,15 +180,6 @@
     "bookingURL": "https://www.teatrosancarlofoligno.it/"
   },
   {
-    "id": "6bbb4b2c9b",
-    "title": "Compagnia Stabile, Coro Polifonico e Gruppo Strumentale del Teatro San Carlo di Foligno",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
     "id": "0b75f83fe5",
     "title": "ProTe[ M ]us",
     "subtitle": "Aggiornato da Teatro San Carlo",
@@ -540,6 +198,15 @@
     "bookingURL": "https://www.teatrosancarlofoligno.it/"
   },
   {
+    "id": "09eb49b363",
+    "title": "ProTe[M]us",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2026-12-16T21:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/"
+  },
+  {
     "id": "70dfec24c5",
     "title": "Istituto San Carlo",
     "subtitle": "Aggiornato da Teatro San Carlo",
@@ -551,24 +218,6 @@
   {
     "id": "e229f090a3",
     "title": "formazione artistica",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "c754079899",
-    "title": "Diocesi di Foligno",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "a2d4e26631",
-    "title": "Foligno",
     "subtitle": "Aggiornato da Teatro San Carlo",
     "source": "Teatro San Carlo",
     "venueName": "Teatro San Carlo — Foligno",
@@ -648,150 +297,6 @@
     "bookingURL": "https://www.teatrosancarlofoligno.it/"
   },
   {
-    "id": "7f2a5bd58d",
-    "title": "Vuoi rimanere aggiornato sugli eventi del Teatro San Carlo?",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "3e3200fdbd",
-    "title": "Iscriviti",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "5d925fcfed",
-    "title": "Indirizzo:",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "18139ef8d2",
-    "title": "Info:",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "71e0cd87a8",
-    "title": "segreteria@teatrosancarlofoligno.it",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "457bf93416",
-    "title": "Botteghino:",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "3be9780dab",
-    "title": "+39 376.2544637",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "b7ddbd1973",
-    "title": "Orari Botteghino:",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "0844e58ed0",
-    "title": "facebook [#ffffff] Created with Sketch.",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "c725c5b8a6",
-    "title": "instagram [#ffffff] Created with Sketch.",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "6f39f6a2fd",
-    "title": "youtube",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
-  },
-  {
-    "id": "88d53c1205",
-    "title": "+39 075 8044359",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "bfe9b09106",
-    "title": "info@teatrolyrick.com",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "c4d9b905b9",
-    "title": "BIGLIETTI",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "3c178aa6ff",
-    "title": "TEATRO LYRICK • ASSISI",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "dfa0d942a1",
-    "title": "Dove le storie prendono vita",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "20d2bf277f",
     "title": "RIBALTAMENTI",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -810,80 +315,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "83353a4f05",
-    "title": "2026",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "1401c873e6",
-    "title": "2027",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "7294f3cde5",
-    "title": "32 SPETTACOLI TUTTI DA VIVERE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "2149598128",
-    "title": "32 SPETTACOLI",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "1245ade12e",
-    "title": "TUTTI DA VIVERE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "d795ca874c",
-    "title": "BIGLIETTI ONLINE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "9432d92cdf",
-    "title": "A BREVE IN VENDITA",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "f9d53a7330",
     "title": "MARIO BIONDI",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "35a3eae74c",
-    "title": "in THIS IS WHAT YOU ARE",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -900,44 +333,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "02debe562f",
-    "title": "Biglietti in vendita sui circuiti",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "6d1cca5d91",
-    "title": "Ticket Italia",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "c3fc791018",
-    "title": "TicketOne",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "167b4e685a",
     "title": "ROCCO PAPALEO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "dda536a8da",
-    "title": "in PERDERE TEMPO MI VIENE FACILE",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -990,42 +387,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "9d2fb4fd93",
-    "title": "BOTTEGHINO TEATRO LYRICK",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "12f6ccae1b",
-    "title": "ORARI DI APERTURA ESTIVA",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "01e1e3d24f",
-    "title": "Orari Botteghino",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "db7dfdc706",
-    "title": "Indirizzo",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "b3355f3e7b",
     "title": "Telefono",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -1037,15 +398,6 @@
   {
     "id": "4986c06045",
     "title": "Email",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "8b1026cb01",
-    "title": "cristina@zonafrancaspettacolo.it",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -1141,87 +493,6 @@
     "venueName": "Teatro Lyrick — Assisi",
     "date": "2026-12-16T21:00:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "a801ba3f5a",
-    "title": "Stagioni",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "1805acb6fa",
-    "title": "Biglietti",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "1288d518f1",
-    "title": "Progetti",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "fc3d14cf84",
-    "title": "Area stampa",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "4c212a66f3",
-    "title": "Centro Studi Sergio Ragni",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "5fc6cb1a78",
-    "title": "Amministrazione trasparente",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "b458b1effb",
-    "title": "Accessibilità",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "60d2ced172",
-    "title": "Art Bonus",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "eec7750695",
-    "title": "Foligno 26-27",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
   },
   {
     "id": "4779ad2f0e",
@@ -1404,8 +675,8 @@
     "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
   },
   {
-    "id": "07ade28e84",
-    "title": "info",
+    "id": "b458b1effb",
+    "title": "Accessibilità",
     "subtitle": "Aggiornato da Teatro Politeama Clarici",
     "source": "Teatro Politeama Clarici",
     "venueName": "Teatro Politeama Clarici — Foligno",
@@ -1429,123 +700,6 @@
     "venueName": "Teatro Politeama Clarici — Foligno",
     "date": "2026-12-16T21:00:00Z",
     "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "f4298f6eb4",
-    "title": "(*) ridotto sotto 28 e sopra 65 anni / abbonati Stagioni TSU 26-27",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "2dd7e30ef7",
-    "title": "Nino Marino",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "5f8562ce69",
-    "title": "Credits",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "c97e591aa1",
-    "title": "Segnalazioni di illecito (whistleblowing)",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "6fa57a724a",
-    "title": "Stagioni",
-    "subtitle": "Aggiornato da Teatro di Bevagna",
-    "source": "Teatro di Bevagna",
-    "venueName": "Teatro Francesco Torti — Bevagna",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
-  },
-  {
-    "id": "26c0b5d3af",
-    "title": "Biglietti",
-    "subtitle": "Aggiornato da Teatro di Bevagna",
-    "source": "Teatro di Bevagna",
-    "venueName": "Teatro Francesco Torti — Bevagna",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
-  },
-  {
-    "id": "1590f6994d",
-    "title": "Progetti",
-    "subtitle": "Aggiornato da Teatro di Bevagna",
-    "source": "Teatro di Bevagna",
-    "venueName": "Teatro Francesco Torti — Bevagna",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
-  },
-  {
-    "id": "5370596774",
-    "title": "Area stampa",
-    "subtitle": "Aggiornato da Teatro di Bevagna",
-    "source": "Teatro di Bevagna",
-    "venueName": "Teatro Francesco Torti — Bevagna",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
-  },
-  {
-    "id": "af62889249",
-    "title": "Centro Studi Sergio Ragni",
-    "subtitle": "Aggiornato da Teatro di Bevagna",
-    "source": "Teatro di Bevagna",
-    "venueName": "Teatro Francesco Torti — Bevagna",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
-  },
-  {
-    "id": "dc3bcc61c9",
-    "title": "Amministrazione trasparente",
-    "subtitle": "Aggiornato da Teatro di Bevagna",
-    "source": "Teatro di Bevagna",
-    "venueName": "Teatro Francesco Torti — Bevagna",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
-  },
-  {
-    "id": "46767277d1",
-    "title": "Accessibilità",
-    "subtitle": "Aggiornato da Teatro di Bevagna",
-    "source": "Teatro di Bevagna",
-    "venueName": "Teatro Francesco Torti — Bevagna",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
-  },
-  {
-    "id": "59b24b55b5",
-    "title": "Art Bonus",
-    "subtitle": "Aggiornato da Teatro di Bevagna",
-    "source": "Teatro di Bevagna",
-    "venueName": "Teatro Francesco Torti — Bevagna",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
-  },
-  {
-    "id": "e1b07f70c2",
-    "title": "Bevagna 26-27",
-    "subtitle": "Aggiornato da Teatro di Bevagna",
-    "source": "Teatro di Bevagna",
-    "venueName": "Teatro Francesco Torti — Bevagna",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
   },
   {
     "id": "c6dc8a080d",
@@ -1681,123 +835,6 @@
     "venueName": "Teatro Francesco Torti — Bevagna",
     "date": "2026-12-16T21:00:00Z",
     "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
-  },
-  {
-    "id": "7fb6fa25b9",
-    "title": "(*) ridotto sotto 28 e sopra 65 anni / abbonati Stagioni TSU 26-27",
-    "subtitle": "Aggiornato da Teatro di Bevagna",
-    "source": "Teatro di Bevagna",
-    "venueName": "Teatro Francesco Torti — Bevagna",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
-  },
-  {
-    "id": "65e40f7c1e",
-    "title": "Nino Marino",
-    "subtitle": "Aggiornato da Teatro di Bevagna",
-    "source": "Teatro di Bevagna",
-    "venueName": "Teatro Francesco Torti — Bevagna",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
-  },
-  {
-    "id": "600dce39f8",
-    "title": "Credits",
-    "subtitle": "Aggiornato da Teatro di Bevagna",
-    "source": "Teatro di Bevagna",
-    "venueName": "Teatro Francesco Torti — Bevagna",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
-  },
-  {
-    "id": "836d20f8a6",
-    "title": "Segnalazioni di illecito (whistleblowing)",
-    "subtitle": "Aggiornato da Teatro di Bevagna",
-    "source": "Teatro di Bevagna",
-    "venueName": "Teatro Francesco Torti — Bevagna",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
-  },
-  {
-    "id": "2e26678e6a",
-    "title": "Stagioni",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "715acbe89b",
-    "title": "Biglietti",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "64db89e488",
-    "title": "Progetti",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "74e35d650d",
-    "title": "Area stampa",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "44c87c4f32",
-    "title": "Centro Studi Sergio Ragni",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "aad096823e",
-    "title": "Amministrazione trasparente",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "a98a1e9851",
-    "title": "Accessibilità",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "9ba21323bc",
-    "title": "Art Bonus",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "24640c3e48",
-    "title": "Perugia 26-27",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
   },
   {
     "id": "3406d555f9",
@@ -2313,15 +1350,6 @@
     "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
   },
   {
-    "id": "489493cce3",
-    "title": "Cani",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
     "id": "18670d1d15",
     "title": "di Compagnia Michele Bandini/Zoe",
     "subtitle": "Aggiornato da Teatro Morlacchi",
@@ -2439,15 +1467,6 @@
     "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
   },
   {
-    "id": "977816e0ad",
-    "title": "Info",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
     "id": "2e824f288b",
     "title": "Mentre i grandi sono a teatro",
     "subtitle": "Aggiornato da Teatro Morlacchi",
@@ -2468,6 +1487,15 @@
   {
     "id": "a529aee882",
     "title": "Visite guidate in teatro",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-16T21:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "a98a1e9851",
+    "title": "Accessibilità",
     "subtitle": "Aggiornato da Teatro Morlacchi",
     "source": "Teatro Morlacchi",
     "venueName": "Teatro Morlacchi — Perugia",
@@ -2511,15 +1539,6 @@
     "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
   },
   {
-    "id": "f88f4ebe07",
-    "title": "vendita biglietti a partire da lunedì 5 ottobre 2026",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
     "id": "7488863718",
     "title": "prezzi",
     "subtitle": "Aggiornato da Teatro Morlacchi",
@@ -2536,96 +1555,6 @@
     "venueName": "Teatro Morlacchi — Perugia",
     "date": "2026-12-16T21:00:00Z",
     "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "af6fddc961",
-    "title": "Nino Marino",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "086c192ad4",
-    "title": "Credits",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "9a413bb9b8",
-    "title": "Segnalazioni di illecito (whistleblowing)",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "cd5ac92516",
-    "title": "Salta al contenuto principale",
-    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
-    "source": "Teatro Bertolt Brecht",
-    "venueName": "Teatro Bertolt Brecht — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrobrecht.it/"
-  },
-  {
-    "id": "ecbcb451d6",
-    "title": "Ticket Online",
-    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
-    "source": "Teatro Bertolt Brecht",
-    "venueName": "Teatro Bertolt Brecht — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrobrecht.it/"
-  },
-  {
-    "id": "fbce686047",
-    "title": "Home",
-    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
-    "source": "Teatro Bertolt Brecht",
-    "venueName": "Teatro Bertolt Brecht — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrobrecht.it/"
-  },
-  {
-    "id": "8382112816",
-    "title": "Il teatro Brecht",
-    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
-    "source": "Teatro Bertolt Brecht",
-    "venueName": "Teatro Bertolt Brecht — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrobrecht.it/"
-  },
-  {
-    "id": "a794322833",
-    "title": "Rassegne",
-    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
-    "source": "Teatro Bertolt Brecht",
-    "venueName": "Teatro Bertolt Brecht — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrobrecht.it/"
-  },
-  {
-    "id": "405ed3a1e4",
-    "title": "Biglietti",
-    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
-    "source": "Teatro Bertolt Brecht",
-    "venueName": "Teatro Bertolt Brecht — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrobrecht.it/"
-  },
-  {
-    "id": "dc43f1d93f",
-    "title": "Noleggi",
-    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
-    "source": "Teatro Bertolt Brecht",
-    "venueName": "Teatro Bertolt Brecht — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
     "id": "2c46feb2db",
@@ -2693,15 +1622,6 @@
   {
     "id": "cac9a1ffee",
     "title": "L'ISOLA DEGLI UOMINI",
-    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
-    "source": "Teatro Bertolt Brecht",
-    "venueName": "Teatro Bertolt Brecht — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrobrecht.it/"
-  },
-  {
-    "id": "0a2f9c9224",
-    "title": "IN BOCCA AL LUPO!",
     "subtitle": "Aggiornato da Teatro Bertolt Brecht",
     "source": "Teatro Bertolt Brecht",
     "venueName": "Teatro Bertolt Brecht — Perugia",
@@ -2833,114 +1753,6 @@
     "venueName": "Teatro Bertolt Brecht — Perugia",
     "date": "2026-12-16T21:00:00Z",
     "bookingURL": "https://www.teatrobrecht.it/"
-  },
-  {
-    "id": "deffd8a6f8",
-    "title": "News",
-    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
-    "source": "Teatro Bertolt Brecht",
-    "venueName": "Teatro Bertolt Brecht — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrobrecht.it/"
-  },
-  {
-    "id": "091b1ffae6",
-    "title": "direzioneteatro@fontemaggiore.it",
-    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
-    "source": "Teatro Bertolt Brecht",
-    "venueName": "Teatro Bertolt Brecht — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrobrecht.it/"
-  },
-  {
-    "id": "bbf0c08553",
-    "title": "Crediti",
-    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
-    "source": "Teatro Bertolt Brecht",
-    "venueName": "Teatro Bertolt Brecht — Perugia",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrobrecht.it/"
-  },
-  {
-    "id": "49b2042f28",
-    "title": "Stagioni",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
-    "id": "8ad8cef025",
-    "title": "Biglietti",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
-    "id": "81b424863f",
-    "title": "Progetti",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
-    "id": "0077b29264",
-    "title": "Area stampa",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
-    "id": "b29437d996",
-    "title": "Centro Studi Sergio Ragni",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
-    "id": "04bd9db2b8",
-    "title": "Amministrazione trasparente",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
-    "id": "abb21a397e",
-    "title": "Accessibilità",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
-    "id": "99143b3d89",
-    "title": "Art Bonus",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
-    "id": "4366e18b55",
-    "title": "Spoleto 26-27",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
   },
   {
     "id": "85ef91504d",
@@ -3159,8 +1971,8 @@
     "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
   },
   {
-    "id": "14befa935e",
-    "title": "info",
+    "id": "abb21a397e",
+    "title": "Accessibilità",
     "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
     "source": "Teatro Nuovo Gian Carlo Menotti",
     "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
@@ -3170,33 +1982,6 @@
   {
     "id": "d1bbca67ae",
     "title": "Galleria / Posto palco platea laterale / II – III ordine laterale* Intero € 10",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
-    "id": "a30812b25a",
-    "title": "Nino Marino",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
-    "id": "c72dd0843c",
-    "title": "Credits",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
-    "id": "c36fa949f4",
-    "title": "Segnalazioni di illecito (whistleblowing)",
     "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
     "source": "Teatro Nuovo Gian Carlo Menotti",
     "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
@@ -3249,15 +2034,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "6ed02582b2",
-    "title": "Biglietti in vendita sui circuiti Ticket Italia e TicketOne",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-17T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "21f347bc13",
     "title": "Anna Karenina",
     "subtitle": "Aggiornato da Teatro San Carlo",
@@ -3287,24 +2063,6 @@
   {
     "id": "e0f4dd9876",
     "title": "Lo Schiaccianoci",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-18T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "cc1536a492",
-    "title": "18 DICEMBRE ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-18T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "7db7df9096",
-    "title": "18 DICEMBRE",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -3348,24 +2106,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "d01846a610",
-    "title": "29 DICEMBRE ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-29T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "f98327cdd6",
-    "title": "29 DICEMBRE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-29T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "b82e80a5ad",
     "title": "Il prezzo della replica del 31 dicembre di CAR/MEN è maggiorato di 17 euro",
     "subtitle": "Aggiornato da Teatro Morlacchi",
@@ -3384,15 +2124,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "92686e9d25",
-    "title": "Biglietti in vendita sui circuiti Ticket Italia e TicketOne",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-02T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "ce1f29fc8f",
     "title": "TEATRO ACROBATICO",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -3402,35 +2133,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "4a278033fc",
-    "title": "Compagnia Finzi Basca in",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-05T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "39535473c1",
     "title": "Titizè A Venetian Dream",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-05T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "75a0f2e904",
-    "title": "5 GENNAIO ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-05T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "8372f1b969",
-    "title": "5 GENNAIO",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -3465,24 +2169,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "f4e1f32c2e",
-    "title": "9 GENNAIO ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-09T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "c278fd8f5f",
-    "title": "9 GENNAIO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-09T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "0e9ce8b8c3",
     "title": "La Nouvelle Vague",
     "subtitle": "Aggiornato da Teatro San Carlo",
@@ -3492,44 +2178,8 @@
     "bookingURL": "https://www.teatrosancarlofoligno.it/"
   },
   {
-    "id": "79d7fd33a5",
-    "title": "COMMEDIA MUSICALE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "114dd85054",
-    "title": "Chiara Canzian e Lacopo Sarno in",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "68bf3178f8",
     "title": "All You Need is Love",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "0f43159edf",
-    "title": "16 GENNAIO ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-16T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "af41eae2bb",
-    "title": "16 GENNAIO",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -3546,15 +2196,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "acfa0dfa08",
-    "title": "Arturo Brachetti in",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-19T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "bd4c523ee0",
     "title": "SOLO la decima edizione",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -3564,62 +2205,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "17faefacfa",
-    "title": "19 GENNAIO ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-19T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "6bedb531c4",
-    "title": "19 GENNAIO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-19T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "eaa4f36d18",
-    "title": "PROSA",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-22T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "e1d6183175",
-    "title": "Anonio Ornano in",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-22T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "8a54c55266",
     "title": "Il Bar Sotto il Mare",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-22T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "30d72463b1",
-    "title": "22 GENNAIO ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-22T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "60674f6851",
-    "title": "22 GENNAIO",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -3654,51 +2241,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "4696a34009",
-    "title": "27 GENNAIO ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-27T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "2ac7538f30",
-    "title": "27 GENNAIO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-27T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "be10b6b239",
-    "title": "MUSICAL",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-30T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "ced4f45504",
-    "title": "Direzione Musicale di Umberto Tozzi",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-30T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "182240834f",
-    "title": "GLORIA il musical",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-30T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "bbc2958b05",
     "title": "29 e 30 GENNAIO ore 21.15",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -3717,66 +2259,12 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "d39ebcd70d",
-    "title": "PROSA",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-02-11T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "dfb806ee96",
-    "title": "Paolo Kessisoglu in",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-02-11T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "88df5f4837",
     "title": "Sfidati di me",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
     "date": "2027-02-11T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "4150591ba9",
-    "title": "11 FEBBRAIO ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-02-11T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "1061f378b1",
-    "title": "11 FEBBRAIO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-02-11T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "a8d1593533",
-    "title": "PROSA",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-02-13T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "d7b887f334",
-    "title": "Francesco Piccolo in",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-02-13T21:00:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
@@ -3789,42 +2277,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "ecda8d2cbb",
-    "title": "13 FEBBRAIO ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-02-13T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "b8331824e6",
-    "title": "13 FEBBRAIO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-02-13T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "1362b059cc",
-    "title": "PROSA",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-02-26T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "a798099992",
-    "title": "Vincenzo Schettini in",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-02-26T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "983b98a735",
     "title": "Viaggio al centro della Fisica",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -3834,62 +2286,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "df411e3bde",
-    "title": "26 FEBBRAIO ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-02-26T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "0bbd0c4ed0",
-    "title": "26 FEBBRAIO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-02-26T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "c9c5130e12",
-    "title": "PROSA",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-06T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "bb6a30a98c",
-    "title": "Marco Goldin in",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-06T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "ae8b338c7b",
     "title": "Monet una vita a colori",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-06T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "b53922138f",
-    "title": "6 MARZO ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-06T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "d4be445192",
-    "title": "6 MARZO",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -3924,35 +2322,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "82839b1289",
-    "title": "9 MARZO ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-09T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "5ade2f81b3",
-    "title": "9 MARZO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-09T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "cbbfa3a6f6",
     "title": "COMICO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-18T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "ae2dc666f6",
-    "title": "Panpers in",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -3966,33 +2337,6 @@
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
     "date": "2027-03-18T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "c9bc7fe37f",
-    "title": "18 MARZO ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-18T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "d28dff1781",
-    "title": "18 MARZO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-18T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "74877633fa",
-    "title": "MUSICAL",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-20T21:00:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
@@ -4014,35 +2358,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "32952efd53",
-    "title": "20 MARZO ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-20T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "258f1e2466",
-    "title": "20 MARZO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-20T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "5fac5864ed",
     "title": "COMMEDIA",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-25T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "25095a29f8",
-    "title": "The Kitchen Company in",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -4086,15 +2403,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "0a6663afcd",
-    "title": "Ubaldo Pantani in",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-26T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "c8087d9f5c",
     "title": "Inimitabile",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -4104,44 +2412,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "e84e769580",
-    "title": "26 MARZO ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-26T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "f9c342f692",
-    "title": "26 MARZO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-26T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "aba0ea1765",
-    "title": "OPERA MUSICAL",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-07T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "3c7a62acf5",
     "title": "Mic International Company",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-07T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "9655fc74a5",
-    "title": "Frida opera musical",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -4176,66 +2448,12 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "90813cffbe",
-    "title": "Ale & Franz in",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-15T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "154662205e",
     "title": "Capitol'ho",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
     "date": "2027-04-15T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "7cb15e96cd",
-    "title": "15 APRILE ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-15T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "fc9aaa84ed",
-    "title": "15 APRILE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-15T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "e3d19bb535",
-    "title": "MUSICAL",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-17T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "49f9663ee7",
-    "title": "Giulia Ottonello in",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-17T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "f7d86aa108",
-    "title": "Amélie il musical",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-17T21:00:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
@@ -4248,35 +2466,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "207061b17d",
-    "title": "17 APRILE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-17T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "4a4b62cbbf",
-    "title": "18 APRILE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-18T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "bb3842d27c",
     "title": "COMMEDIA",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-20T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "44552c0521",
-    "title": "Biagio Izzo in",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -4293,35 +2484,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "6c54475492",
-    "title": "20 APRILE ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-20T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "5509027213",
-    "title": "20 APRILE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-20T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "431ec6a0ee",
     "title": "COMICO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-24T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "695712f8ab",
-    "title": "Nino Frassica e Pietro Pulcini in",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -4338,35 +2502,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "11d246243a",
-    "title": "24 APRILE ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-24T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "a94988196f",
-    "title": "24 APRILE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-24T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "4e2e59eab8",
     "title": "COMMEDIA",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-29T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "980c17ef5a",
-    "title": "Gianluca Ramazzotti in",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -4383,35 +2520,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "69528a16a1",
-    "title": "29 APRILE ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-29T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "049394e233",
-    "title": "29 APRILE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-29T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "81834863de",
     "title": "dal 27",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-07-31T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "24faa4a22d",
-    "title": "31 LUGLIO",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -4437,15 +2547,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "68abeb93d3",
-    "title": "1 AGOSTO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-08-01T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "22785c3e8f",
     "title": "CHIUSO DAL 2 AL 23 AGOSTO",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -4461,15 +2562,6 @@
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
     "date": "2027-08-24T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "6a466c5096",
-    "title": "MUSICAL",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-10-31T21:00:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
@@ -4500,35 +2592,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "ccb25ec3dc",
-    "title": "31 OTTOBRE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-10-31T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "4a396f053f",
-    "title": "1 NOVEMBRE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-11-01T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "65a46410e7",
     "title": "COMICO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-11-03T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "3df41dff24",
-    "title": "Maccio Capatonda in",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -4545,24 +2610,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "6fb8dbd07d",
-    "title": "3 NOVEMBRE ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-11-03T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "fd1279503e",
-    "title": "3 NOVEMBRE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-11-03T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "546fe05232",
     "title": "CORO GOSPEL",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -4572,35 +2619,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "84832b6177",
-    "title": "Gospel Connection in",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-11-07T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "550534e04a",
     "title": "Gospel Connection Mass Choir",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-11-07T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "467d316a14",
-    "title": "7 NOVEMBRE ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-11-07T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "6795a02a0c",
-    "title": "7 NOVEMBRE",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -4626,15 +2646,6 @@
     "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
   },
   {
-    "id": "3262e246f1",
-    "title": "PROSA",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-11-13T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "913f9261fa",
     "title": "Cesare Bocci • Vittoria Belvedere",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -4653,44 +2664,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "8b04d258fc",
-    "title": "13 NOVEMBRE ore 21.15",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-11-13T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "10756bf059",
-    "title": "13 NOVEMBRE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-11-13T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "8459b21b7f",
-    "title": "In vendita dalle ore 15:00 di venerdì 20 novembre",
-    "subtitle": "Aggiornato da Teatro di Bevagna",
-    "source": "Teatro di Bevagna",
-    "venueName": "Teatro Francesco Torti — Bevagna",
-    "date": "2027-11-20T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
-  },
-  {
     "id": "05984b269d",
     "title": "COMMEDIA",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-11-28T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "1b856944cb",
-    "title": "Vincenzo Salemme in",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -4722,15 +2697,6 @@
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
     "date": "2027-11-28T21:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "03cb9091a2",
-    "title": "29 NOVEMBRE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-11-29T21:00:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
   }
 ]
