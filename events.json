@@ -135,15 +135,6 @@
     "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
   },
   {
-    "id": "96ec38f9b3",
-    "title": "MM Contemporary Dance Company",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
     "id": "bd39993aec",
     "title": "Dell’amore, della guerra e degli ultimi",
     "subtitle": "Aggiornato da Teatro Politeama Clarici",
@@ -828,15 +819,6 @@
     "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
   },
   {
-    "id": "9267b1161a",
-    "title": "Video di presentazione",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2026-12-16T21:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
     "id": "ca4e367102",
     "title": "Teatro Caio Melisso – Carla Fendi",
     "subtitle": "Aggiornato da Teatro Caio Melisso",
@@ -906,6 +888,51 @@
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
     "date": "2026-12-29T21:00:00Z",
+    "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
+    "id": "285ef36807",
+    "title": "ROCCO PAPALEO",
+    "subtitle": "Aggiornato da Teatro Lyrick",
+    "source": "Teatro Lyrick",
+    "venueName": "Teatro Lyrick — Assisi",
+    "date": "2027-01-02T21:00:00Z",
+    "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
+    "id": "5070de399d",
+    "title": "ARTURO VALIANTE",
+    "subtitle": "Aggiornato da Teatro Lyrick",
+    "source": "Teatro Lyrick",
+    "venueName": "Teatro Lyrick — Assisi",
+    "date": "2027-01-02T21:00:00Z",
+    "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
+    "id": "cc9354aa0d",
+    "title": "GUERINO RONDOLONE",
+    "subtitle": "Aggiornato da Teatro Lyrick",
+    "source": "Teatro Lyrick",
+    "venueName": "Teatro Lyrick — Assisi",
+    "date": "2027-01-02T21:00:00Z",
+    "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
+    "id": "d85d0320cc",
+    "title": "DAVIDE SAVARESE",
+    "subtitle": "Aggiornato da Teatro Lyrick",
+    "source": "Teatro Lyrick",
+    "venueName": "Teatro Lyrick — Assisi",
+    "date": "2027-01-02T21:00:00Z",
+    "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
+    "id": "f3fd06f890",
+    "title": "FABRIZIO GUARINO",
+    "subtitle": "Aggiornato da Teatro Lyrick",
+    "source": "Teatro Lyrick",
+    "venueName": "Teatro Lyrick — Assisi",
+    "date": "2027-01-02T21:00:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
@@ -1089,12 +1116,12 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "bb6885037c",
+    "id": "50e0a4063d",
     "title": "La Cena dei Cretini",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-25T21:00:00Z",
+    "date": "2027-03-24T21:00:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
@@ -1278,12 +1305,12 @@
     "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
-    "id": "44be7c1bc6",
+    "id": "eef18bb96b",
     "title": "...e fuori nevica!",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-11-28T21:00:00Z",
+    "date": "2027-11-27T21:00:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
   }
 ]
