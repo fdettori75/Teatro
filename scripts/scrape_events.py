@@ -112,6 +112,7 @@ FALLBACK_EVENTS = [
         "id": "brecht-stagione-2026",
         "title": "Stagione Teatrale Bertolt Brecht",
         "subtitle": "Teatro Bertolt Brecht",
+        "source": "Teatro Bertolt Brecht",
         "venueName": "Teatro Bertolt Brecht — Perugia",
         "date": "2026-12-12T20:00:00Z",
         "bookingURL": "https://www.teatrobrecht.it/",
@@ -240,6 +241,24 @@ def _build_rome_dt(year: int, month: int, day: int, hour: int, minute: int) -> d
         return None
 
 
+def _resolve_season_short_dt(
+    day: int,
+    month: int,
+    hour: int,
+    minute: int,
+    now_rome: datetime,
+    start_of_today_rome: datetime,
+) -> datetime | None:
+    """Risolve date brevi GG.MM / GG/MM sulla stagione teatrale (set-lug)."""
+    if now_rome.month >= 8:
+        year = now_rome.year if month >= 8 else now_rome.year + 1
+    else:
+        year = now_rome.year if month <= 7 else now_rome.year - 1
+
+    dt = _build_rome_dt(year, month, day, hour, minute)
+    return dt if (dt and dt >= start_of_today_rome) else None
+
+
 def _resolve_future_rome_dt(
     day: int,
     month: int,
@@ -306,7 +325,7 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
             continue
         if (g, m) in {(25, 26), (26, 27), (27, 28), (20, 26), (20, 27)}:
             continue
-        dt = _resolve_future_rome_dt(g, m, hour, minute, now_rome, start_of_today_rome)
+        dt = _resolve_season_short_dt(g, m, hour, minute, now_rome, start_of_today_rome)
         if dt and dt.date() != now_rome.date():
             short_candidates.append(dt)
 
