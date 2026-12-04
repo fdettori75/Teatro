@@ -1,7 +1,7 @@
 import hashlib
 import json
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -9,7 +9,6 @@ import httpx
 from bs4 import BeautifulSoup
 
 OUTPUT_PATH = Path("events.json")
-
 ROME_TZ = ZoneInfo("Europe/Rome")
 
 SOURCES = [
@@ -79,7 +78,7 @@ FALLBACK_EVENTS = [
         "subtitle": "Stagione Teatro San Carlo",
         "source": "Teatro San Carlo",
         "venueName": "Teatro San Carlo — Foligno",
-        "date": "2026-12-18T21:00:00Z",
+        "date": "2026-12-18T20:00:00Z",
         "bookingURL": "https://www.teatrosancarlofoligno.it/",
     },
     {
@@ -88,7 +87,7 @@ FALLBACK_EVENTS = [
         "subtitle": "Teatro Politeama Clarici",
         "source": "Teatro Politeama Clarici",
         "venueName": "Teatro Politeama Clarici — Foligno",
-        "date": "2026-12-10T21:00:00Z",
+        "date": "2026-12-10T20:00:00Z",
         "bookingURL": "https://www.cinemaclarici.it/",
     },
     {
@@ -97,7 +96,7 @@ FALLBACK_EVENTS = [
         "subtitle": "Teatro Francesco Torti",
         "source": "Teatro di Bevagna",
         "venueName": "Teatro Francesco Torti — Bevagna",
-        "date": "2027-02-07T18:00:00Z",
+        "date": "2027-02-07T17:00:00Z",
         "bookingURL": "https://teatrotortibevagna.it/",
     },
     {
@@ -106,7 +105,7 @@ FALLBACK_EVENTS = [
         "subtitle": "Teatro Morlacchi",
         "source": "Teatro Morlacchi",
         "venueName": "Teatro Morlacchi — Perugia",
-        "date": "2026-12-15T21:00:00Z",
+        "date": "2026-12-15T20:00:00Z",
         "bookingURL": "https://teatrostabile.umbria.it/teatro/teatro-morlacchi/",
     },
     {
@@ -115,7 +114,7 @@ FALLBACK_EVENTS = [
         "subtitle": "Teatro Bertolt Brecht",
         "source": "Teatro Bertolt Brecht",
         "venueName": "Teatro Bertolt Brecht — Perugia",
-        "date": "2026-12-12T21:00:00Z",
+        "date": "2026-12-12T20:00:00Z",
         "bookingURL": "https://www.teatrobrecht.it/",
     },
 ]
@@ -135,24 +134,72 @@ MESI_IT = {
     "dic": 12, "dicembre": 12,
 }
 
+MONTH_RE = (
+    r"(gennaio|gen|febbraio|feb|marzo|mar|aprile|apr|maggio|mag|"
+    r"giugno|giu|luglio|lug|agosto|ago|settembre|sett|set|"
+    r"ottobre|ott|novembre|nov|dicembre|dic)"
+)
 
-def make_id(source_name: str, title: str, iso_date: str) -> str:
-    return hashlib.sha1(f"{source_name}:{title}:{iso_date}".encode("utf-8")).hexdigest()[:10]
+SKIP_EXACT = {
+    "cookie", "privacy", "menu", "contatti", "biglietteria", "biglietti",
+    "cerca", "newsletter", "stagione", "chi siamo", "what's on",
+    "teatro di domenica", "teatro di classe", "acquista", "scopri",
+    "abbonamenti", "abbonati", "informazioni", "il programma", "produzioni",
+    "calendario", "teatri", "sostienici", "il teatro", "direzione",
+    "professionisti", "volontari", "la storia", "l’associazione",
+    "l'associazione", "associazione", "prenota", "prenota il teatro",
+    "articoli", "musica", "extra", "videomapping", "spettacoli partecipativi",
+    "spettacoli itineranti", "oggi", "botteghino", "orari", "indirizzo",
+    "iscriviti", "facebook", "instagram", "youtube", "sketch",
+    "ticketone", "ticket italia", "prosa", "musical", "ballad opera",
+    "prima della prima", "occasioni culturali", "fuori abbonamento",
+    "ribaltamenti", "contro la gravità", "a breve in vendita",
+    "biglietti online", "dove le storie prendono vita",
+    "vivi la magia del teatro", "vuoi rimanere aggiornato",
+    "biglietti in vendita sui circuiti", "prossimi spettacoli",
+    "giochi spettacolo", "photo gallery", "la platea del teatro",
+    "eventi passati", "editoriale", "accessibilità", "accessibilita",
+    "centro coreografico nazionale", "la veronal", "vicoquartomazzini",
+    "video di presentazione", "mm contemporary dance company",
+    "spettacolo teatrale", "teatro caio melisso", "auditorium san domenico",
+    "teatro politeama clarici", "teatro nuovo gian carlo menotti",
+    "teatro francesco torti", "teatro morlacchi", "teatro bertolt brecht",
+    "teatro san carlo", "teatro lyrick",
+}
 
-
-PAST_MARKERS = (
+BAD_TITLE_PHRASES = (
+    "dalle ore",
+    "dal ",
+    "dalle ",
+    "alle ore",
+    "spettacolo teatrale",
+    "photo gallery",
     "eventi passati",
-    "spettacoli passati",
-    "archivio",
-    "già andato in scena",
-    "gia andato in scena",
-    "concluso",
+    "prossimi spettacoli",
+    "giochi spettacolo",
+    "la platea del teatro",
+    "biglietti online",
+    "cookie",
+    "privacy",
+)
+
+CREDIT_PREFIXES = (
+    "di ",
+    "da ",
+    "con ",
+    "di e con ",
+    "tratto da ",
+    "liberamente tratto ",
+    "dal romanzo ",
+    "drammaturgia ",
+    "ideazione ",
+    "regia ",
+    "testo di ",
 )
 
 
-def has_past_marker(text: str) -> bool:
-    low = " ".join(text.lower().split())
-    return any(marker in low for marker in PAST_MARKERS)
+def make_id(source_name: str, title: str, iso_date: str) -> str:
+    return hashlib.sha1(f"{source_name}:{title}:{iso_date}".encode("utf-8")).hexdigest()[:10]
 
 
 def extract_time_hm(text: str, default_hm: tuple[int, int] = (21, 0)) -> tuple[int, int]:
@@ -166,6 +213,12 @@ def extract_time_hm(text: str, default_hm: tuple[int, int] = (21, 0)) -> tuple[i
     if m_colon:
         return int(m_colon.group(1)), int(m_colon.group(2))
 
+    m_dot = re.search(r"\b([01]?\d|2[0-3])\.([0-5]\d)\b", text)
+    if m_dot:
+        h, m = int(m_dot.group(1)), int(m_dot.group(2))
+        if not (1 <= h <= 31 and 1 <= m <= 12 and "ore" not in text.lower()):
+            return h, m
+
     return default_hm
 
 
@@ -176,23 +229,33 @@ def _build_rome_dt(year: int, month: int, day: int, hour: int, minute: int) -> d
         return None
 
 
+def _resolve_future_rome_dt(
+    day: int,
+    month: int,
+    hour: int,
+    minute: int,
+    now_rome: datetime,
+    start_of_today_rome: datetime,
+    explicit_year: int | None = None,
+) -> datetime | None:
+    if explicit_year is not None:
+        dt = _build_rome_dt(explicit_year, month, day, hour, minute)
+        return dt if (dt and dt >= start_of_today_rome) else None
+
+    year = now_rome.year if month >= now_rome.month else now_rome.year + 1
+    dt = _build_rome_dt(year, month, day, hour, minute)
+    if dt and dt < start_of_today_rome:
+        dt = _build_rome_dt(year + 1, month, day, hour, minute)
+    return dt if (dt and dt >= start_of_today_rome) else None
+
+
 def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     text = " ".join(context_text.lower().split())
-    text = re.sub(
-        r"\b(gen|feb|mar|apr|mag|giu|lug|ago|set|sett|ott|nov|dic)\.",
-        r"\1",
-        text,
-    )
+    text = re.sub(rf"\b{MONTH_RE}\.", lambda m: m.group(1), text)
 
     now_rome = now_utc.astimezone(ROME_TZ)
     start_of_today_rome = now_rome.replace(hour=0, minute=0, second=0, microsecond=0)
     hour, minute = extract_time_hm(text)
-
-    month_re = (
-        r"(gennaio|gen|febbraio|feb|marzo|mar|aprile|apr|maggio|mag|"
-        r"giugno|giu|luglio|lug|agosto|ago|settembre|sett|set|"
-        r"ottobre|ott|novembre|nov|dicembre|dic)"
-    )
 
     candidates: list[datetime] = []
 
@@ -200,55 +263,40 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     for m_num in re.finditer(r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b", text):
         g, m, a = int(m_num.group(1)), int(m_num.group(2)), int(m_num.group(3))
         if 1 <= m <= 12:
-            dt = _build_rome_dt(a, m, g, hour, minute)
-            if dt and dt >= start_of_today_rome:
+            dt = _resolve_future_rome_dt(g, m, hour, minute, now_rome, start_of_today_rome, explicit_year=a)
+            if dt:
                 candidates.append(dt)
 
     # 2. "18 dicembre 2026", "15-17 gennaio", "29 novembre"
     for m_it in re.finditer(
-        rf"\b(\d{{1,2}})(?:\s*(?:-|–|/|e)\s*\d{{1,2}})?\s+{month_re}(?:\s+(\d{{4}}))?\b",
+        rf"\b(\d{{1,2}})(?:\s*(?:-|–|/|e)\s*\d{{1,2}})?\s+{MONTH_RE}(?:\s+(20\d{{2}}))?\b",
         text,
     ):
         g = int(m_it.group(1))
         mese = MESI_IT[m_it.group(2)]
-        if m_it.group(3):
-            anno = int(m_it.group(3))
-            dt = _build_rome_dt(anno, mese, g, hour, minute)
-            if dt and dt >= start_of_today_rome:
-                candidates.append(dt)
-        else:
-            anno = now_rome.year if mese >= now_rome.month else now_rome.year + 1
-            dt = _build_rome_dt(anno, mese, g, hour, minute)
-            if dt and dt < start_of_today_rome and mese < now_rome.month:
-                dt = _build_rome_dt(anno + 1, mese, g, hour, minute)
-            if dt and dt >= start_of_today_rome:
-                candidates.append(dt)
+        exp_year = int(m_it.group(3)) if m_it.group(3) else None
+        dt = _resolve_future_rome_dt(g, mese, hour, minute, now_rome, start_of_today_rome, explicit_year=exp_year)
+        if dt:
+            candidates.append(dt)
 
-    # 3. "mese | 22, 23 ore 21:00"
-    for m_mf in re.finditer(rf"\b{month_re}\b\s*\|?\s*([0-9,\s|ore:.-]{{1,35}})", text):
+    # 3. "gennaio | 22, 23 ore 21:00"
+    for m_mf in re.finditer(rf"\b{MONTH_RE}\b\s*\|?\s*([0-9,\s|ore:.-]{{1,35}})", text):
         mese = MESI_IT[m_mf.group(1)]
         days_part = re.split(r"\bore\b", m_mf.group(2), maxsplit=1)[0]
         for d_str in re.findall(r"\b(\d{1,2})\b", days_part):
-            g = int(d_str)
-            anno = now_rome.year if mese >= now_rome.month else now_rome.year + 1
-            dt = _build_rome_dt(anno, mese, g, hour, minute)
-            if dt and dt < start_of_today_rome and mese < now_rome.month:
-                dt = _build_rome_dt(anno + 1, mese, g, hour, minute)
-            if dt and dt >= start_of_today_rome:
+            dt = _resolve_future_rome_dt(int(d_str), mese, hour, minute, now_rome, start_of_today_rome)
+            if dt:
                 candidates.append(dt)
 
-    # 4. Breve gg.mm o gg/mm (es. "09.12", evitando "26-27" / "26/27")
+    # 4. Formato breve gg.mm o gg/mm (es. "09.12", evitando "26-27" / "26/27")
     for m_short in re.finditer(r"\b(\d{1,2})[./](\d{1,2})\b", text):
         g, m = int(m_short.group(1)), int(m_short.group(2))
         if not (1 <= m <= 12 and 1 <= g <= 31):
             continue
         if g in (25, 26, 27, 28) and m in (26, 27, 28, 29):
             continue
-        anno = now_rome.year if m >= now_rome.month else now_rome.year + 1
-        dt = _build_rome_dt(anno, m, g, hour, minute)
-        if dt and dt < start_of_today_rome and m < now_rome.month:
-            dt = _build_rome_dt(anno + 1, m, g, hour, minute)
-        if dt and dt >= start_of_today_rome:
+        dt = _resolve_future_rome_dt(g, m, hour, minute, now_rome, start_of_today_rome)
+        if dt:
             candidates.append(dt)
 
     if not candidates:
@@ -263,21 +311,42 @@ def get_context_text(element) -> str:
     for sib in (element.find_previous_sibling(), element.find_next_sibling()):
         if sib and hasattr(sib, "get_text"):
             txt = " ".join(sib.get_text(" ", strip=True).split())
-            if txt and len(txt) < 250:
+            if txt and len(txt) < 400:
                 parts.append(txt)
 
-    container = element.find_parent(["article", "li", "tr", "div", "section"])
+    container = element.find_parent(["article", "li", "tr", "section", "div"])
     if container:
-        for sub in container.find_all(["time", "span", "p", "small", "div"], limit=20):
+        for sub in container.find_all(["time", "span", "p", "small", "div", "a"], limit=30):
             s_txt = " ".join(sub.get_text(" ", strip=True).split())
-            if 2 <= len(s_txt) <= 120 and any(ch.isdigit() for ch in s_txt):
+            if 2 <= len(s_txt) <= 180 and any(ch.isdigit() for ch in s_txt):
                 parts.append(s_txt)
 
         c_txt = " ".join(container.get_text(" ", strip=True).split())
-        if len(c_txt) < 900:
+        if len(c_txt) < 1800:
             parts.append(c_txt)
 
     return " ".join(parts)
+
+
+def is_valid_title(title: str) -> bool:
+    if len(title) < 4 or len(title) > 95:
+        return False
+    if "@" in title or "+39" in title or re.fullmatch(r"[\d\s./:-]+", title):
+        return False
+
+    lower = " ".join(title.lower().split())
+    if lower in SKIP_EXACT:
+        return False
+    if any(bad in lower for bad in BAD_TITLE_PHRASES):
+        return False
+    if (
+        lower.startswith(("in ", "ore "))
+        or lower.startswith(CREDIT_PREFIXES)
+        or lower.endswith((" in", " di", " del", " della", " con", " per"))
+    ):
+        return False
+    return True
+
 
 def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url: str = "") -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
@@ -285,57 +354,7 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
     seen_keys: set[tuple[str, str]] = set()
     seen_titles: set[tuple[str, str]] = set()
     seen_nodes: set[tuple[int, str]] = set()
-
-    skip_words = [
-        "cookie", "privacy", "menu", "contatti", "biglietteria", "biglietti",
-        "cerca", "newsletter", "stagione", "chi siamo",
-        "what's on", "teatro di domenica", "teatro di classe",
-        "acquista", "scopri", "abbonamenti", "abbonati", "informazioni",
-        "il programma", "produzioni", "calendario", "teatri",
-        "sostienici", "il teatro", "direzione", "professionisti", "volontari",
-        "la storia", "associazione", "prenota", "articoli", "musica", "extra",
-        "videomapping", "spettacoli partecipativi", "spettacoli itineranti",
-        "oggi", "botteghino", "orari", "indirizzo", "info:", "iscriviti",
-        "facebook", "instagram", "youtube", "sketch", "ticketone", "ticket italia",
-        "foligno", "assisi", "perugia", "spoleto", "bevagna",
-        "prosa", "musical", "ballad opera", "prima della prima",
-        "occasioni culturali", "fuori abbonamento", "ribaltamenti",
-        "contro la gravità", "32 spettacoli", "tutti da vivere",
-        "a breve in vendita", "biglietti online", "dove le storie prendono vita",
-        "vivi la magia del teatro", "un luogo dove l'arte", "un luogo dove l’arte",
-        "vuoi rimanere aggiornato", "biglietti in vendita sui circuiti",
-        "prossimi spettacoli", "giochi spettacolo", "photo gallery",
-        "la platea del teatro", "eventi passati", "editoriale",
-        "accessibilità", "accessibilita", "centro coreografico nazionale",
-        "la veronal", "vicoquartomazzini",
-        "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
-        "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre",
-        "video di presentazione",
-        "mm contemporary dance company",
-        "teatro caio melisso",
-        "auditorium san domenico",
-        "teatro politeama clarici",
-        "teatro nuovo gian carlo menotti",
-        "teatro francesco torti",
-        "teatro morlacchi",
-        "teatro bertolt brecht",
-        "teatro san carlo",
-        "teatro lyrick",
-    ]
-
-    credit_prefixes = (
-        "di ",
-        "da ",
-        "con ",
-        "di e con ",
-        "tratto da ",
-        "liberamente tratto ",
-        "dal romanzo ",
-        "drammaturgia ",
-        "ideazione ",
-        "regia ",
-        "testo di ",
-    )
+    per_date_count: dict[tuple[str, str], int] = {}
 
     default_url = page_url or (src.get("urls")[0] if src.get("urls") else src.get("url", ""))
 
@@ -356,23 +375,10 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
         title = " ".join(el.get_text(" ", strip=True).split())
         title = re.sub(r"-\s+", "", title).strip()
 
-        if len(title) < 5 or len(title) > 85:
-            continue
-
-        if "@" in title or "+39" in title or re.fullmatch(r"[\d\s./:-]+", title):
+        if not is_valid_title(title):
             continue
 
         lower_title = " ".join(title.lower().split())
-        if (
-            lower_title.startswith(("in ", "ore "))
-            or lower_title.startswith(credit_prefixes)
-            or lower_title.endswith((" in", " di", " del", " della", " con", " per"))
-        ):
-            continue
-
-        if any(word in lower_title for word in skip_words):
-            continue
-
         node_key = (id(el.parent), lower_title)
         if node_key in seen_nodes:
             continue
@@ -382,6 +388,7 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
         iso_date = extract_future_iso_date(context, now_utc)
         if not iso_date:
             continue
+
         resolved_source = src["source"]
         resolved_venue = src["venueName"]
 
@@ -396,9 +403,8 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
             elif has_san_domenico and not has_clarici:
                 resolved_source = "Auditorium San Domenico"
                 resolved_venue = "Auditorium San Domenico — Foligno"
-            else:
-                if src["source"] == "Auditorium San Domenico":
-                    continue
+            elif src["source"] == "Auditorium San Domenico":
+                continue
 
         elif "spoleto" in default_url:
             combined_text = f"{title} {context}".lower()
@@ -411,12 +417,13 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
             elif has_melisso and not has_menotti:
                 resolved_source = "Teatro Caio Melisso"
                 resolved_venue = "Teatro Caio Melisso – Carla Fendi — Spoleto"
-            else:
-                if src["source"] == "Teatro Caio Melisso":
-                    continue
+            elif src["source"] == "Teatro Caio Melisso":
+                continue
 
-        # Deduplica solo all'interno dello STESSO teatro (`resolved_source`),
-        # così lo stesso spettacolo in due teatri diversi viene preservato.
+        date_bucket = (resolved_source, iso_date)
+        if per_date_count.get(date_bucket, 0) >= 5:
+            continue
+
         norm_title = re.sub(r"[^a-z0-9]+", "", lower_title)
         title_key = (resolved_source, norm_title)
         if title_key in seen_titles:
@@ -427,6 +434,8 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
         if key in seen_keys:
             continue
         seen_keys.add(key)
+
+        per_date_count[date_bucket] = per_date_count.get(date_bucket, 0) + 1
 
         found.append(
             {
@@ -443,25 +452,9 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
     found.sort(key=lambda item: item["date"])
     return found
 
-def load_existing_events() -> list[dict]:
-    if OUTPUT_PATH.exists():
-        try:
-            data = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
-            if isinstance(data, list):
-                return data
-        except Exception:
-            pass
-    return []
-
 
 def main() -> None:
     now_utc = datetime.now(timezone.utc)
-    existing = load_existing_events()
-    by_source_existing: dict[str, list[dict]] = {}
-    for item in existing:
-        if isinstance(item, dict) and item.get("source"):
-            by_source_existing.setdefault(item["source"], []).append(item)
-
     headers = {
         "User-Agent": (
             "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -487,27 +480,14 @@ def main() -> None:
                 except Exception as exc:
                     print(f"[WARN] {src['source']} errore ({page_url}): {exc}")
 
-            deduped: list[dict] = []
             seen_ids: set[str] = set()
             for item in parsed_all:
                 ev_id = item.get("id", "")
                 if ev_id and ev_id not in seen_ids:
                     seen_ids.add(ev_id)
-                    deduped.append(item)
-
-            collected.extend(deduped)
+                    collected.append(item)
 
     if not collected:
         collected = FALLBACK_EVENTS
 
-    collected.sort(key=lambda item: str(item.get("date", "")))
-
-    OUTPUT_PATH.write_text(
-        json.dumps(collected, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    print(f"Scritti {len(collected)} eventi in {OUTPUT_PATH}")
-
-
-if __name__ == "__main__":
-    main()
+    collected.sort(key=lambda item: str(item.
