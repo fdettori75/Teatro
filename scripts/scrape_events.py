@@ -490,4 +490,14 @@ def main() -> None:
     if not collected:
         collected = FALLBACK_EVENTS
 
-    collected.sort(key=lambda item: str(item.
+    collected.sort(key=lambda item: str(item.get("date", "")))
+
+    OUTPUT_PATH.write_text(
+        json.dumps(collected, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"Scritti {len(collected)} eventi in {OUTPUT_PATH}")
+
+
+if __name__ == "__main__":
+    main()
