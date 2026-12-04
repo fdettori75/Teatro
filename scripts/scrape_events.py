@@ -112,6 +112,7 @@ FALLBACK_EVENTS = [
         "id": "brecht-stagione-2026",
         "title": "Stagione Teatrale Bertolt Brecht",
         "subtitle": "Teatro Bertolt Brecht",
+        "source": "Teatro Bertolt Brecht",
         "venueName": "Teatro Bertolt Brecht — Perugia",
         "date": "2026-12-12T20:00:00Z",
         "bookingURL": "https://www.teatrobrecht.it/",
@@ -260,7 +261,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
 
     candidates: list[datetime] = []
 
-    # 1. gg/mm/aaaa, gg-mm-aaaa, gg.mm.aaaa
     for m_num in re.finditer(r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b", text):
         g, m, a = int(m_num.group(1)), int(m_num.group(2)), int(m_num.group(3))
         if 1 <= m <= 12:
@@ -268,7 +268,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
             if dt:
                 candidates.append(dt)
 
-    # 2. "18 dicembre 2026", "15-17 gennaio", "15 – 17 gennaio", "29 novembre"
     for m_it in re.finditer(
         rf"\b(\d{{1,2}})(?:\s*(?:-|–|—|/|e)\s*\d{{1,2}})?\s+{MONTH_RE}(?:\s+(20\d{{2}}))?\b",
         text,
@@ -280,7 +279,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
         if dt:
             candidates.append(dt)
 
-    # 3. "gennaio | 22, 23 ore 21:00"
     for m_mf in re.finditer(rf"\b{MONTH_RE}\b\s*\|?\s*([0-9,\s|ore:.-]{{1,45}})", text):
         mese = MESI_IT[m_mf.group(1)]
         days_part = re.split(r"\bore\b", m_mf.group(2), maxsplit=1)[0]
@@ -289,7 +287,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
             if dt:
                 candidates.append(dt)
 
-    # 4. Breve gg.mm o gg/mm (es. "09.12", evitando "26-27" / "26/27")
     for m_short in re.finditer(r"\b(\d{1,2})[./](\d{1,2})\b", text):
         g, m = int(m_short.group(1)), int(m_short.group(2))
         if not (1 <= m <= 12 and 1 <= g <= 31):
@@ -309,24 +306,26 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
 def get_context_text(element, page_url: str = "") -> str:
     parts: list[str] = [element.get_text(" ", strip=True)]
     is_tsu_or_bevagna = "teatrostabile.umbria.it" in page_url or "teatrotortibevagna.it" in page_url
-    max_container_len = 3600 if is_tsu_or_bevagna else 1800
+    max_container_len = 5000 if is_tsu_or_bevagna else 1800
 
     for sib in (element.find_previous_sibling(), element.find_next_sibling()):
         if sib and hasattr(sib, "get_text"):
             txt = " ".join(sib.get_text(" ", strip=True).split())
-            if txt and len(txt) < 600:
+            if txt and len(txt) < 700:
                 parts.append(txt)
 
-    container = element.find_parent(["article", "li", "tr", "section", "div"])
-    if container:
-        for sub in container.find_all(["time", "span", "p", "small", "div", "a"], limit=40):
-            s_txt = " ".join(sub.get_text(" ", strip=True).split())
-            if 2 <= len(s_txt) <= 220 and any(ch.isdigit() for ch in s_txt):
-                parts.append(s_txt)
-
+    parents = element.find_parents(["article", "li", "tr", "section", "div"])
+    for idx, container in enumerate(parents[:5]):
+        if idx == 0:
+            for sub in container.find_all(["time", "span", "p", "small", "div", "a"], limit=40):
+                s_txt = " ".join(sub.get_text(" ", strip=True).split())
+                if 2 <= len(s_txt) <= 220 and any(ch.isdigit() for ch in s_txt):
+                    parts.append(s_txt)
         c_txt = " ".join(container.get_text(" ", strip=True).split())
         if len(c_txt) < max_container_len:
             parts.append(c_txt)
+            if not is_tsu_or_bevagna:
+                break
 
     return " ".join(parts)
 
@@ -368,8 +367,6 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
     per_date_count: dict[tuple[str, str], int] = {}
 
     default_url = page_url or (src.get("urls")[0] if src.get("urls") else src.get("url", ""))
-    valid_titles_seen = 0
-    dated_hits = 0
 
     for el in soup.find_all(["h1", "h2", "h3", "h4", "a", "strong"]):
         if el.find_parent(["header", "nav", "footer"]):
@@ -396,13 +393,11 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
         if node_key in seen_nodes:
             continue
         seen_nodes.add(node_key)
-        valid_titles_seen += 1
 
         context = get_context_text(el, default_url)
         iso_date = extract_future_iso_date(context, now_utc)
         if not iso_date:
             continue
-        dated_hits += 1
 
         resolved_source = src["source"]
         resolved_venue = src["venueName"]
@@ -465,9 +460,6 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
                 "bookingURL": default_url,
             }
         )
-
-    if not found and ("teatrostabile.umbria.it" in default_url or "teatrotortibevagna.it" in default_url):
-        print(f"[DEBUG] {default_url}: titoli_validi={valid_titles_seen}, con_data={dated_hits}")
 
     found.sort(key=lambda item: item["date"])
     return found
