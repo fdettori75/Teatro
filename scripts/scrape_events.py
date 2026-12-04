@@ -394,26 +394,29 @@ def get_card_context(element, page_url: str = "") -> tuple[str, str, str]:
     venue_parts: list[str] = [own_text, href]
 
     is_tsu = "teatrostabile.umbria.it" in page_url
-    is_lyrick_or_brecht = "teatrolyrick.com" in page_url or "teatrobrecht.it" in page_url
-    max_parents = 10 if is_tsu else 8
-    max_broad = 4200 if (is_tsu or is_lyrick_or_brecht) else 2500
+    max_parents = 6 if is_tsu else 5
+    max_broad = 1600 if is_tsu else 1400
 
     for sib in (element.find_previous_sibling(), element.find_next_sibling()):
         if sib and hasattr(sib, "get_text"):
             txt = " ".join(sib.get_text(" ", strip=True).split())
-            if txt and len(txt) < 700:
+            if txt and len(txt) < 400:
                 card_parts.append(txt)
                 broad_parts.append(txt)
                 venue_parts.append(txt)
 
     parents = element.find_parents(["article", "li", "tr", "section", "div"])
     for container in parents[:max_parents]:
+        headings_inside = container.find_all(["h1", "h2", "h3", "h4"])
+        if len(headings_inside) > 2:
+            break
+
         c_txt = " ".join(container.get_text(" ", strip=True).split())
-        if len(card_parts) <= 2 and 10 <= len(c_txt) <= 1800:
+        if 10 <= len(c_txt) <= 900 and len(card_parts) <= 4:
             card_parts.append(c_txt)
-        if len(c_txt) < max_broad:
+        if len(c_txt) <= max_broad:
             broad_parts.append(c_txt)
-        if len(c_txt) < 5500:
+        if len(c_txt) <= 4500:
             venue_parts.append(c_txt)
 
     return " ".join(card_parts), " ".join(broad_parts), " ".join(venue_parts)
@@ -524,7 +527,9 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
         else:
             resolved_source, resolved_venue = src["source"], src["venueName"]
 
-        iso_date = extract_future_iso_date(card_text, now_utc) or extract_future_iso_date(broad_text, now_utc)
+        iso_date = extract_future_iso_date(card_text, now_utc)
+        if not iso_date:
+            iso_date = extract_future_iso_date(broad_text, now_utc)
         if not iso_date:
             continue
 
