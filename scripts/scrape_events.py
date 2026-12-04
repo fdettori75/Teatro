@@ -3,11 +3,14 @@ import json
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import httpx
 from bs4 import BeautifulSoup
 
 OUTPUT_PATH = Path("events.json")
+
+ROME_TZ = ZoneInfo("Europe/Rome")
 
 SOURCES = [
     {
@@ -152,6 +155,27 @@ def has_past_marker(text: str) -> bool:
     return any(marker in low for marker in PAST_MARKERS)
 
 
+def extract_time_hm(text: str, default_hm: tuple[int, int] = (21, 0)) -> tuple[int, int]:
+    m_pref = re.search(r"(?:\bore\b|\balle\b|\bh\.?)\s*(\d{1,2})[:.](\d{2})", text, re.IGNORECASE)
+    if m_pref:
+        h, m = int(m_pref.group(1)), int(m_pref.group(2))
+        if 0 <= h <= 23 and 0 <= m <= 59:
+            return h, m
+
+    m_colon = re.search(r"\b([01]?\d|2[0-3]):([0-5]\d)\b", text)
+    if m_colon:
+        return int(m_colon.group(1)), int(m_colon.group(2))
+
+    return default_hm
+
+
+def _build_rome_dt(year: int, month: int, day: int, hour: int, minute: int) -> datetime | None:
+    try:
+        return datetime(year, month, day, hour, minute, 0, tzinfo=ROME_TZ)
+    except ValueError:
+        return None
+
+
 def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     text = " ".join(context_text.lower().split())
     text = re.sub(
@@ -159,80 +183,78 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
         r"\1",
         text,
     )
-    start_of_today = now_utc.replace(hour=0, minute=0, second=0, microsecond=0)
-    candidate_dt: datetime | None = None
 
-    # 1. Formato gg/mm/aaaa o gg-mm-aaaa o gg.mm.aaaa
-    m_num = re.search(r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b", text)
-    if m_num:
+    now_rome = now_utc.astimezone(ROME_TZ)
+    start_of_today_rome = now_rome.replace(hour=0, minute=0, second=0, microsecond=0)
+    hour, minute = extract_time_hm(text)
+
+    month_re = (
+        r"(gennaio|gen|febbraio|feb|marzo|mar|aprile|apr|maggio|mag|"
+        r"giugno|giu|luglio|lug|agosto|ago|settembre|sett|set|"
+        r"ottobre|ott|novembre|nov|dicembre|dic)"
+    )
+
+    candidates: list[datetime] = []
+
+    # 1. gg/mm/aaaa, gg-mm-aaaa, gg.mm.aaaa
+    for m_num in re.finditer(r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b", text):
         g, m, a = int(m_num.group(1)), int(m_num.group(2)), int(m_num.group(3))
         if 1 <= m <= 12:
-            try:
-                candidate_dt = datetime(a, m, g, 21, 0, 0, tzinfo=timezone.utc)
-            except ValueError:
-                candidate_dt = None
+            dt = _build_rome_dt(a, m, g, hour, minute)
+            if dt and dt >= start_of_today_rome:
+                candidates.append(dt)
 
-    # 2. Formato testuale italiano con o senza intervallo iniziale (es. "18 dicembre 2026", "15-17 gennaio")
-    if candidate_dt is None:
-        m_it = re.search(
-            r"\b(\d{1,2})(?:\s*(?:-|–|/|e)\s*\d{1,2})?\s+"
-            r"(gennaio|gen|febbraio|feb|marzo|mar|aprile|apr|maggio|mag|giugno|giu|luglio|lug|agosto|ago|settembre|sett|set|ottobre|ott|novembre|nov|dicembre|dic)"
-            r"(?:\s+(\d{4}))?\b",
-            text,
-        )
-        if m_it:
-            g = int(m_it.group(1))
-            mese = MESI_IT[m_it.group(2)]
-            if m_it.group(3):
-                anno = int(m_it.group(3))
-            else:
-                anno = now_utc.year if mese >= now_utc.month else now_utc.year + 1
-            try:
-                dt = datetime(anno, mese, g, 21, 0, 0, tzinfo=timezone.utc)
-                if dt >= start_of_today:
-                    candidate_dt = dt
-            except ValueError:
-                candidate_dt = None
+    # 2. "18 dicembre 2026", "15-17 gennaio", "29 novembre"
+    for m_it in re.finditer(
+        rf"\b(\d{{1,2}})(?:\s*(?:-|–|/|e)\s*\d{{1,2}})?\s+{month_re}(?:\s+(\d{{4}}))?\b",
+        text,
+    ):
+        g = int(m_it.group(1))
+        mese = MESI_IT[m_it.group(2)]
+        if m_it.group(3):
+            anno = int(m_it.group(3))
+            dt = _build_rome_dt(anno, mese, g, hour, minute)
+            if dt and dt >= start_of_today_rome:
+                candidates.append(dt)
+        else:
+            anno = now_rome.year if mese >= now_rome.month else now_rome.year + 1
+            dt = _build_rome_dt(anno, mese, g, hour, minute)
+            if dt and dt < start_of_today_rome and mese < now_rome.month:
+                dt = _build_rome_dt(anno + 1, mese, g, hour, minute)
+            if dt and dt >= start_of_today_rome:
+                candidates.append(dt)
 
-    # 3. Formato breve gg.mm o gg/mm (es. "21.04", "28.04"), evitando codici stagione tipo "26-27" o "26/27"
-    if candidate_dt is None:
-        for m_short in re.finditer(r"\b(\d{1,2})[./](\d{1,2})\b", text):
-            g, m = int(m_short.group(1)), int(m_short.group(2))
-            if not (1 <= m <= 12 and 1 <= g <= 31):
-                continue
-            if g in (25, 26, 27, 28) and m in (26, 27, 28, 29):
-                continue
-            anno = now_utc.year if m >= now_utc.month else now_utc.year + 1
-            try:
-                dt = datetime(anno, m, g, 21, 0, 0, tzinfo=timezone.utc)
-                if dt >= start_of_today:
-                    candidate_dt = dt
-                    break
-            except ValueError:
-                continue
+    # 3. "mese | 22, 23 ore 21:00"
+    for m_mf in re.finditer(rf"\b{month_re}\b\s*\|?\s*([0-9,\s|ore:.-]{{1,35}})", text):
+        mese = MESI_IT[m_mf.group(1)]
+        days_part = re.split(r"\bore\b", m_mf.group(2), maxsplit=1)[0]
+        for d_str in re.findall(r"\b(\d{1,2})\b", days_part):
+            g = int(d_str)
+            anno = now_rome.year if mese >= now_rome.month else now_rome.year + 1
+            dt = _build_rome_dt(anno, mese, g, hour, minute)
+            if dt and dt < start_of_today_rome and mese < now_rome.month:
+                dt = _build_rome_dt(anno + 1, mese, g, hour, minute)
+            if dt and dt >= start_of_today_rome:
+                candidates.append(dt)
 
-    # 4. Formato tipo "gennaio | 22, 23 ore 21:00" (mese prima del giorno)
-    if candidate_dt is None:
-        m_month_first = re.search(
-            r"\b(gennaio|gen|febbraio|feb|marzo|mar|aprile|apr|maggio|mag|giugno|giu|luglio|lug|agosto|ago|settembre|sett|set|ottobre|ott|novembre|nov|dicembre|dic)\b[^0-9]{0,20}\b(\d{1,2})\b",
-            text,
-        )
-        if m_month_first:
-            mese = MESI_IT[m_month_first.group(1)]
-            g = int(m_month_first.group(2))
-            anno = now_utc.year if mese >= now_utc.month else now_utc.year + 1
-            try:
-                dt = datetime(anno, mese, g, 21, 0, 0, tzinfo=timezone.utc)
-                if dt < start_of_today:
-                    dt = datetime(anno + 1, mese, g, 21, 0, 0, tzinfo=timezone.utc)
-                candidate_dt = dt
-            except ValueError:
-                candidate_dt = None
+    # 4. Breve gg.mm o gg/mm (es. "09.12", evitando "26-27" / "26/27")
+    for m_short in re.finditer(r"\b(\d{1,2})[./](\d{1,2})\b", text):
+        g, m = int(m_short.group(1)), int(m_short.group(2))
+        if not (1 <= m <= 12 and 1 <= g <= 31):
+            continue
+        if g in (25, 26, 27, 28) and m in (26, 27, 28, 29):
+            continue
+        anno = now_rome.year if m >= now_rome.month else now_rome.year + 1
+        dt = _build_rome_dt(anno, m, g, hour, minute)
+        if dt and dt < start_of_today_rome and m < now_rome.month:
+            dt = _build_rome_dt(anno + 1, m, g, hour, minute)
+        if dt and dt >= start_of_today_rome:
+            candidates.append(dt)
 
-    if candidate_dt is None or candidate_dt < start_of_today:
+    if not candidates:
         return None
 
-    return candidate_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    return min(candidates).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def get_context_text(element) -> str:
