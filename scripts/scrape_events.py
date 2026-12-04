@@ -232,7 +232,8 @@ def _to_int(val: str | None) -> int | None:
 def canonical_title_key(title: str) -> str:
     norm = unicodedata.normalize("NFKD", title.lower())
     norm = "".join(ch for ch in norm if not unicodedata.combining(ch))
-    norm = re.sub(r"[\u2010-\u2015\u2212–—\-]+", "-", norm)
+    norm = re.sub(r"[\u2010-\u2015\u2212–—\-]+", " ", norm)
+    norm = re.sub(r"['’`]+", "", norm)
     norm = re.sub(r"[^a-z0-9]+", "", norm)
     return norm
 
@@ -275,15 +276,10 @@ def _parse_hm_from_snippet(snippet: str) -> tuple[int, int] | None:
 
 def extract_time_hm(text: str, match_end: int | None = None, default_hm: tuple[int, int] = (20, 0)) -> tuple[int, int]:
     if match_end is not None:
-        near_after = text[match_end : match_end + 65]
+        near_after = text[match_end : match_end + 50]
         hm_after = _parse_hm_from_snippet(near_after)
         if hm_after:
             return hm_after
-
-        near_before = text[max(0, match_end - 40) : match_end]
-        hm_before = _parse_hm_from_snippet(near_before)
-        if hm_before:
-            return hm_before
 
     return default_hm
 
@@ -405,7 +401,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
 
 
 def get_card_context_tiers(element) -> tuple[list[str], str]:
-    """Restituisce livelli progressivi di contesto (dal più vicino al più ampio) e il testo per la sala."""
     own_text = " ".join(element.get_text(" ", strip=True).split())
     if hasattr(element, "get"):
         for attr in ("aria-label", "title", "alt"):
@@ -420,20 +415,19 @@ def get_card_context_tiers(element) -> tuple[list[str], str]:
     for sib in (element.find_previous_sibling(), element.find_next_sibling()):
         if sib and hasattr(sib, "get_text"):
             txt = " ".join(sib.get_text(" ", strip=True).split())
-            if txt and len(txt) <= 220:
+            if txt and len(txt) <= 260:
                 near_parts.append(txt)
                 broad_parts.append(txt)
                 venue_parts.append(txt)
 
     parents = element.find_parents(["article", "li", "tr", "section", "div"])
-    for container in parents[:6]:
-        headings_inside = container.find_all(["h1", "h2", "h3", "h4"])
+    for container in parents[:7]:
         c_txt = " ".join(container.get_text(" ", strip=True).split())
-        if len(headings_inside) <= 1 and len(c_txt) <= 950:
+        if len(c_txt) <= 1200:
             near_parts.append(c_txt)
-        if len(c_txt) <= 2400:
+        if len(c_txt) <= 3200:
             broad_parts.append(c_txt)
-        if len(c_txt) <= 4000:
+        if len(c_txt) <= 4500:
             venue_parts.append(c_txt)
 
     tiers = [" ".join(near_parts), " ".join(broad_parts)]
@@ -501,7 +495,7 @@ def resolve_venue_for_tsu(default_url: str, venue_hint_text: str, src: dict) -> 
 def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url: str = "") -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
     found: list[dict] = []
-    seen_title_source: set[tuple[str, str]] = set()
+    seen_title_day: set[tuple[str, str, str]] = set()
     seen_nodes: set[tuple[int, str]] = set()
 
     default_url = page_url or (src.get("urls")[0] if src.get("urls") else src.get("url", ""))
@@ -553,10 +547,11 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
         else:
             resolved_source, resolved_venue = src["source"], src["venueName"]
 
-        dedup_key = (resolved_source, canon_title)
-        if dedup_key in seen_title_source:
+        day_key = iso_date[:10]
+        dedup_key = (resolved_source, canon_title, day_key)
+        if dedup_key in seen_title_day:
             continue
-        seen_title_source.add(dedup_key)
+        seen_title_day.add(dedup_key)
 
         found.append(
             {
