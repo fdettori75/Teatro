@@ -55,13 +55,13 @@ SOURCES = [
         "source": "Teatro Nuovo Gian Carlo Menotti",
         "city": "Spoleto",
         "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-        "urls": ["https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
+        "urls": ["https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
     },
     {
         "source": "Teatro Caio Melisso",
         "city": "Spoleto",
         "venueName": "Teatro Caio Melisso – Carla Fendi — Spoleto",
-        "urls": ["https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
+        "urls": ["https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
     },
     {
         "source": "Auditorium San Domenico",
@@ -309,7 +309,8 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     text = " ".join(context_text.lower().split())
     text = re.sub(rf"\b{MONTH_RE}\.", lambda m: m.group(1), text)
     text = re.sub(rf"\b{WEEKDAYS_RE}\.", lambda m: m.group(1), text)
-    text = re.sub(r"\b(\d{1,2})\s*([./-])\s*(\d{1,2})\b", r"\1\2\3", text)
+    # Compatta solo date spezzate con punto o slash (es. "09. 12" -> "09.12"), non orari come "21.15"
+    text = re.sub(r"\b(\d{1,2})\s*([./])\s*(\d{1,2})\b", r"\1\2\3", text)
 
     now_rome = now_utc.astimezone(ROME_TZ)
     start_of_today_rome = now_rome.replace(hour=0, minute=0, second=0, microsecond=0)
@@ -336,7 +337,7 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
                 explicit_candidates.append(dt)
 
     for m_it in re.finditer(
-        rf"(?:\b{WEEKDAYS_RE}\s+)?\b(\d{{1,2}})(?:\s*(?:-|–|—|/|e|al|alla)\s*(?:\b{WEEKDAYS_RE}\s+)?\d{{1,2}})?\s+{MONTH_RE}(?:\s+(20\d{{2}}))?\b",
+        rf"\b(\d{{1,2}})(?:\s*(?:-|–|—|/|e)\s*\d{{1,2}})?\s+{MONTH_RE}(?:\s+(20\d{{2}}))?\b",
         text,
     ):
         g = _to_int(m_it.group(1))
@@ -347,7 +348,7 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
             if dt:
                 explicit_candidates.append(dt)
 
-    for m_mf in re.finditer(rf"\b{MONTH_RE}\b\s*[:|]?\s*([0-9,\s–—/ore.]+)", text):
+    for m_mf in re.finditer(rf"\b{MONTH_RE}\b\s*\|?\s*([0-9,\s–—/ore.]+)", text):
         mese_key = m_mf.group(1)
         if mese_key not in MESI_IT:
             continue
@@ -380,97 +381,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     return None
 
 
-def _parse_xy_from_style(style: str) -> tuple[float | None, float | None]:
-    if not style:
-        return None, None
-    m_top = re.search(r"\btop\s*:\s*([+-]?\d+(?:\.\d+)?)px", style, re.IGNORECASE)
-    m_left = re.search(r"\bleft\s*:\s*([+-]?\d+(?:\.\d+)?)px", style, re.IGNORECASE)
-    top_val = float(m_top.group(1)) if m_top else None
-    left_val = float(m_left.group(1)) if m_left else None
-    return top_val, left_val
-
-
-def parse_bevagna_canvas_html(html: str, src: dict, now_utc: datetime, page_url: str) -> list[dict]:
-    """Parser dedicato per pagine con blocchi posizionati in assoluto (es. teatrotortibevagna.it)."""
-    soup = BeautifulSoup(html, "html.parser")
-    date_blocks: list[tuple[float, float, str]] = []
-    title_blocks: list[tuple[float, float, str]] = []
-
-    for node in soup.find_all(["div", "p", "h1", "h2", "h3", "h4", "strong"]):
-        if node.find_parent(["header", "nav", "footer"]):
-            continue
-        # Evita contenitori troppo grandi
-        txt = " ".join(node.get_text(" ", strip=True).split())
-        if not txt or len(txt) > 140:
-            continue
-
-        # Cerca top/left su questo nodo o su un antenato posizionato in assoluto
-        top_val: float | None = None
-        left_val: float | None = None
-        curr = node
-        for _ in range(5):
-            if not curr or not getattr(curr, "get", None):
-                break
-            st = curr.get("style") or ""
-            t_try, l_try = _parse_xy_from_style(st)
-            if t_try is not None and l_try is not None:
-                top_val, left_val = t_try, l_try
-                break
-            curr = curr.parent
-
-        if top_val is None or left_val is None:
-            continue
-
-        if extract_future_iso_date(txt, now_utc) or re.search(rf"\b\d{{1,2}}\s+{MONTH_RE}\b", txt.lower()):
-            date_blocks.append((top_val, left_val, txt))
-            continue
-
-        cleaned = clean_title_text(txt)
-        if is_valid_title(cleaned):
-            title_blocks.append((top_val, left_val, cleaned))
-
-    found: list[dict] = []
-    seen_titles: set[str] = set()
-
-    for t_top, t_left, title in title_blocks:
-        norm_key = re.sub(r"[^a-z0-9]+", "", title.lower())
-        if norm_key in seen_titles:
-            continue
-
-        # Cerca blocco data nella stessa colonna (stesso left entro ~180px) e sopra o leggermente sotto il titolo
-        best_date_txt: str | None = None
-        best_dist = float("inf")
-        for d_top, d_left, d_txt in date_blocks:
-            if abs(d_left - t_left) <= 200 and -260 <= (d_top - t_top) <= 80:
-                dist = abs(d_left - t_left) * 1.5 + abs(d_top - t_top)
-                if dist < best_dist:
-                    best_dist = dist
-                    best_date_txt = d_txt
-
-        if not best_date_txt:
-            continue
-
-        iso_date = extract_future_iso_date(best_date_txt, now_utc)
-        if not iso_date:
-            continue
-
-        seen_titles.add(norm_key)
-        found.append(
-            {
-                "id": make_id(src["source"], title, iso_date),
-                "title": title,
-                "subtitle": f"Aggiornato da {src['source']}",
-                "source": src["source"],
-                "venueName": src["venueName"],
-                "date": iso_date,
-                "bookingURL": page_url,
-            }
-        )
-
-    found.sort(key=lambda item: item["date"])
-    return found
-
-
 def get_card_context(element, page_url: str = "") -> tuple[str, str, str]:
     own_text = " ".join(element.get_text(" ", strip=True).split())
     href = (element.get("href") or "") if hasattr(element, "get") else ""
@@ -479,14 +389,14 @@ def get_card_context(element, page_url: str = "") -> tuple[str, str, str]:
     venue_parts: list[str] = [own_text, href]
 
     is_tsu = "teatrostabile.umbria.it" in page_url
-    is_bevagna = "teatrotortibevagna.it" in page_url
-    max_parents = 10 if is_tsu else 7
-    max_broad = 4000 if is_tsu else (3500 if is_bevagna else 2400)
+    is_lyrick_or_brecht = "teatrolyrick.com" in page_url or "teatrobrecht.it" in page_url
+    max_parents = 10 if is_tsu else 8
+    max_broad = 4200 if (is_tsu or is_lyrick_or_brecht) else 2500
 
     for sib in (element.find_previous_sibling(), element.find_next_sibling()):
         if sib and hasattr(sib, "get_text"):
             txt = " ".join(sib.get_text(" ", strip=True).split())
-            if txt and len(txt) < 600:
+            if txt and len(txt) < 700:
                 card_parts.append(txt)
                 broad_parts.append(txt)
                 venue_parts.append(txt)
@@ -494,7 +404,7 @@ def get_card_context(element, page_url: str = "") -> tuple[str, str, str]:
     parents = element.find_parents(["article", "li", "tr", "section", "div"])
     for container in parents[:max_parents]:
         c_txt = " ".join(container.get_text(" ", strip=True).split())
-        if len(card_parts) <= 2 and 10 <= len(c_txt) <= 1600:
+        if len(card_parts) <= 2 and 10 <= len(c_txt) <= 1800:
             card_parts.append(c_txt)
         if len(c_txt) < max_broad:
             broad_parts.append(c_txt)
@@ -563,19 +473,14 @@ def resolve_venue_for_tsu(default_url: str, venue_hint_text: str, src: dict) -> 
 
 
 def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url: str = "") -> list[dict]:
-    default_url = page_url or (src.get("urls")[0] if src.get("urls") else src.get("url", ""))
-
-    if "teatrotortibevagna.it" in default_url:
-        canvas_items = parse_bevagna_canvas_html(html, src, now_utc, default_url)
-        if canvas_items:
-            return canvas_items
-
     soup = BeautifulSoup(html, "html.parser")
     found: list[dict] = []
     seen_keys: set[tuple[str, str]] = set()
     seen_titles: set[tuple[str, str]] = set()
     seen_nodes: set[tuple[int, str]] = set()
     per_date_count: dict[tuple[str, str], int] = {}
+
+    default_url = page_url or (src.get("urls")[0] if src.get("urls") else src.get("url", ""))
 
     for el in soup.find_all(["h1", "h2", "h3", "h4", "a", "strong"]):
         if el.find_parent(["header", "nav", "footer"]):
