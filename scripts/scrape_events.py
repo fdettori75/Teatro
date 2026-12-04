@@ -224,8 +224,11 @@ def clean_title_text(raw: str) -> str:
     text = re.sub(r"([A-Za-zÀ-ÖØ-öø-ÿ]{2,})-\s+([a-zà-öø-ÿ]{2,})", r"\1\2", raw)
     text = re.sub(r"^\s*-\s+", "", text)
     text = " ".join(text.split()).strip()
-    if text.isupper() and len(text) > 4:
-        return text.title()
+    letters = [c for c in text if c.isalpha()]
+    if letters:
+        upper_ratio = sum(1 for c in letters if c.isupper()) / len(letters)
+        if text.isupper() or upper_ratio >= 0.85:
+            return text.title()
     return text
 
 
@@ -258,7 +261,6 @@ def _resolve_season_short_dt(
     now_rome: datetime,
     start_of_today_rome: datetime,
 ) -> datetime | None:
-    """Risolve date brevi GG.MM / GG/MM sulla stagione teatrale (set-lug)."""
     if now_rome.month >= 8:
         year = now_rome.year if month >= 8 else now_rome.year + 1
     else:
@@ -444,6 +446,7 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
     seen_titles: set[tuple[str, str]] = set()
     seen_nodes: set[tuple[int, str]] = set()
     per_date_count: dict[tuple[str, str], int] = {}
+    sample_titles: list[str] = []
 
     default_url = page_url or (src.get("urls")[0] if src.get("urls") else src.get("url", ""))
 
@@ -464,6 +467,9 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
         title = clean_title_text(el.get_text(" ", strip=True))
         if not is_valid_title(title):
             continue
+
+        if len(sample_titles) < 5 and title not in sample_titles:
+            sample_titles.append(title)
 
         lower_title = " ".join(title.lower().split())
         node_key = (id(el.parent), lower_title)
@@ -516,6 +522,9 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
                 "bookingURL": default_url,
             }
         )
+
+    if not found and sample_titles:
+        print(f"  [DEBUG] {src['source']} ({default_url}) titoli validi senza data futura: {sample_titles}")
 
     found.sort(key=lambda item: item["date"])
     return found
