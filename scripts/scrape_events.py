@@ -55,13 +55,13 @@ SOURCES = [
         "source": "Teatro Nuovo Gian Carlo Menotti",
         "city": "Spoleto",
         "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-        "urls": ["https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
+        "urls": ["https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
     },
     {
         "source": "Teatro Caio Melisso",
         "city": "Spoleto",
         "venueName": "Teatro Caio Melisso – Carla Fendi — Spoleto",
-        "urls": ["https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
+        "urls": ["https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
     },
     {
         "source": "Auditorium San Domenico",
@@ -232,7 +232,7 @@ def clean_title_text(raw: str) -> str:
     return text
 
 
-def extract_time_hm(text: str, default_hm: tuple[int, int] = (21, 0)) -> tuple[int, int]:
+def extract_time_hm(text: str, default_hm: tuple[int, int] = (20, 0)) -> tuple[int, int]:
     m_pref = re.search(r"(?:\bore\b|\balle\b|\bh\.?)\s*(\d{1,2})[:.,](\d{2})", text, re.IGNORECASE)
     if m_pref:
         h, m = int(m_pref.group(1)), int(m_pref.group(2))
@@ -261,7 +261,6 @@ def _resolve_season_short_dt(
     now_rome: datetime,
     start_of_today_rome: datetime,
 ) -> datetime | None:
-    """Risolve date brevi GG.MM / GG/MM sulla stagione teatrale (set-lug)."""
     if now_rome.month >= 8:
         year = now_rome.year if month >= 8 else now_rome.year + 1
     else:
@@ -297,6 +296,8 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     text = " ".join(context_text.lower().split())
     text = re.sub(rf"\b{MONTH_RE}\.", lambda m: m.group(1), text)
     text = re.sub(rf"\b{WEEKDAYS_RE}\.", lambda m: m.group(1), text)
+    # Compatta date spezzate da spazi tipo "09. 12" o "09 / 12"
+    text = re.sub(r"\b(\d{1,2})\s*([./-])\s*(\d{1,2})\b", r"\1\2\3", text)
 
     now_rome = now_utc.astimezone(ROME_TZ)
     start_of_today_rome = now_rome.replace(hour=0, minute=0, second=0, microsecond=0)
@@ -304,7 +305,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
 
     explicit_candidates: list[datetime] = []
 
-    # 1. Data ISO YYYY-MM-DD
     for m_iso in re.finditer(r"\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b", text):
         a, m, g = int(m_iso.group(1)), int(m_iso.group(2)), int(m_iso.group(3))
         if 1 <= m <= 12:
@@ -312,7 +312,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
             if dt:
                 explicit_candidates.append(dt)
 
-    # 2. Data numerica GG/MM/AAAA o GG.MM.AAAA o GG-MM-AAAA
     for m_num in re.finditer(r"\b(\d{1,2})[./-](\d{1,2})[./-](20\d{2})\b", text):
         g, m, a = int(m_num.group(1)), int(m_num.group(2)), int(m_num.group(3))
         if 1 <= m <= 12:
@@ -320,7 +319,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
             if dt:
                 explicit_candidates.append(dt)
 
-    # 3. Giorno (anche in intervallo o con giorno settimana) + Mese testuale + anno opzionale
     for m_it in re.finditer(
         rf"(?:\b{WEEKDAYS_RE}\s+)?\b(\d{{1,2}})(?:\s*(?:-|–|—|/|e|al|alla)\s*(?:\b{WEEKDAYS_RE}\s+)?\d{{1,2}})?\s+{MONTH_RE}(?:\s+(20\d{{2}}))?\b",
         text,
@@ -332,10 +330,9 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
         if dt:
             explicit_candidates.append(dt)
 
-    # 4. Mese testuale seguito da elenco/intervallo di giorni (es. "gennaio 15, 16 e 17")
-    for m_mf in re.finditer(rf"\b{MONTH_RE}\b\s*[:|]?\s*([0-9,\s–—-e/ore.]{1,50})", text):
+    for m_mf in re.finditer(rf"\b{MONTH_RE}\b\s*[:|]?\s*([0-9,\s–—e/ore.]+)", text):
         mese = MESI_IT[m_mf.group(1)]
-        days_part = re.split(r"\bore\b", m_mf.group(2), maxsplit=1)[0]
+        days_part = re.split(r"\bore\b", m_mf.group(2), maxsplit=1)[0][:50]
         for d_str in re.findall(r"\b(\d{1,2})\b", days_part):
             dt = _resolve_future_rome_dt(int(d_str), mese, hour, minute, now_rome, start_of_today_rome)
             if dt:
@@ -344,7 +341,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     if explicit_candidates:
         return min(explicit_candidates).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    # 5. Date brevi GG.MM o GG/MM sulla stagione teatrale
     short_candidates: list[datetime] = []
     for m_short in re.finditer(r"\b(\d{1,2})[./](\d{1,2})\b", text):
         g, m = int(m_short.group(1)), int(m_short.group(2))
@@ -371,13 +367,13 @@ def get_card_context(element, page_url: str = "") -> tuple[str, str, str]:
 
     is_tsu = "teatrostabile.umbria.it" in page_url
     is_bevagna = "teatrotortibevagna.it" in page_url
-    max_parents = 12 if is_tsu else 7
-    max_broad = 6500 if is_tsu else (3800 if is_bevagna else 2400)
+    max_parents = 10 if is_tsu else 7
+    max_broad = 4000 if is_tsu else (3500 if is_bevagna else 2400)
 
     for sib in (element.find_previous_sibling(), element.find_next_sibling()):
         if sib and hasattr(sib, "get_text"):
             txt = " ".join(sib.get_text(" ", strip=True).split())
-            if txt and len(txt) < 700:
+            if txt and len(txt) < 600:
                 card_parts.append(txt)
                 broad_parts.append(txt)
                 venue_parts.append(txt)
@@ -385,11 +381,11 @@ def get_card_context(element, page_url: str = "") -> tuple[str, str, str]:
     parents = element.find_parents(["article", "li", "tr", "section", "div"])
     for container in parents[:max_parents]:
         c_txt = " ".join(container.get_text(" ", strip=True).split())
-        if len(card_parts) <= 2 and 10 <= len(c_txt) <= 1800:
+        if len(card_parts) <= 2 and 10 <= len(c_txt) <= 1600:
             card_parts.append(c_txt)
         if len(c_txt) < max_broad:
             broad_parts.append(c_txt)
-        if len(c_txt) < 7500:
+        if len(c_txt) < 5500:
             venue_parts.append(c_txt)
 
     return " ".join(card_parts), " ".join(broad_parts), " ".join(venue_parts)
@@ -494,11 +490,7 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
         else:
             resolved_source, resolved_venue = src["source"], src["venueName"]
 
-        iso_date = (
-            extract_future_iso_date(card_text, now_utc)
-            or extract_future_iso_date(broad_text, now_utc)
-            or (extract_future_iso_date(venue_hint_text, now_utc) if "teatrostabile.umbria.it" in default_url else None)
-        )
+        iso_date = extract_future_iso_date(card_text, now_utc) or extract_future_iso_date(broad_text, now_utc)
         if not iso_date:
             continue
 
