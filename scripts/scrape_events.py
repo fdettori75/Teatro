@@ -382,6 +382,12 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
 
 def get_card_context(element, page_url: str = "") -> tuple[str, str, str]:
     own_text = " ".join(element.get_text(" ", strip=True).split())
+    if hasattr(element, "get"):
+        for attr in ("aria-label", "title", "alt"):
+            val = (element.get(attr) or "").strip()
+            if val and val.lower() not in own_text.lower():
+                own_text = f"{own_text} {val}".strip()
+
     href = (element.get("href") or "") if hasattr(element, "get") else ""
     card_parts: list[str] = [own_text, href]
     broad_parts: list[str] = [own_text, href]
@@ -495,7 +501,13 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
         if el.name == "strong" and el.find_parent(["h1", "h2", "h3", "h4", "a"]):
             continue
 
-        title = clean_title_text(el.get_text(" ", strip=True))
+        raw_label = el.get_text(" ", strip=True)
+        for attr in ("aria-label", "title", "alt"):
+            aval = (el.get(attr) or "").strip()
+            if aval and len(aval) > len(raw_label):
+                raw_label = aval
+
+        title = clean_title_text(raw_label)
         if not is_valid_title(title):
             continue
 
