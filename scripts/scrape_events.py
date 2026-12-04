@@ -55,13 +55,13 @@ SOURCES = [
         "source": "Teatro Nuovo Gian Carlo Menotti",
         "city": "Spoleto",
         "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-        "urls": ["https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
+        "urls": ["https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
     },
     {
         "source": "Teatro Caio Melisso",
         "city": "Spoleto",
         "venueName": "Teatro Caio Melisso – Carla Fendi — Spoleto",
-        "urls": ["https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
+        "urls": ["https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
     },
     {
         "source": "Auditorium San Domenico",
@@ -140,7 +140,10 @@ MONTH_RE = (
     r"ottobre|ott|novembre|nov|dicembre|dic)"
 )
 
-WEEKDAYS_RE = r"(lunedi|lunedì|martedi|martedì|mercoledi|mercoledì|giovedi|giovedì|venerdi|venerdì|sabato|domenica)"
+WEEKDAYS_RE = (
+    r"(lunedi|lunedì|lun|martedi|martedì|mar|mercoledi|mercoledì|mer|"
+    r"giovedi|giovedì|gio|venerdi|venerdì|ven|sabato|sab|domenica|dom)"
+)
 
 SKIP_EXACT = {
     "cookie", "privacy", "menu", "contatti", "biglietteria", "biglietti",
@@ -224,16 +227,13 @@ def clean_title_text(raw: str) -> str:
     text = re.sub(r"([A-Za-zÀ-ÖØ-öø-ÿ]{2,})-\s+([a-zà-öø-ÿ]{2,})", r"\1\2", raw)
     text = re.sub(r"^\s*-\s+", "", text)
     text = " ".join(text.split()).strip()
-    letters = [c for c in text if c.isalpha()]
-    if letters:
-        upper_ratio = sum(1 for c in letters if c.isupper()) / len(letters)
-        if text.isupper() or upper_ratio >= 0.85:
-            return text.title()
+    if text.isupper() and len(text) > 4:
+        return text.title()
     return text
 
 
 def extract_time_hm(text: str, default_hm: tuple[int, int] = (21, 0)) -> tuple[int, int]:
-    m_pref = re.search(r"(?:\bore\b|\balle\b|\bh\.?)\s*(\d{1,2})[:.](\d{2})", text, re.IGNORECASE)
+    m_pref = re.search(r"(?:\bore\b|\balle\b|\bh\.?)\s*(\d{1,2})[:.,](\d{2})", text, re.IGNORECASE)
     if m_pref:
         h, m = int(m_pref.group(1)), int(m_pref.group(2))
         if 0 <= h <= 23 and 0 <= m <= 59:
@@ -261,6 +261,7 @@ def _resolve_season_short_dt(
     now_rome: datetime,
     start_of_today_rome: datetime,
 ) -> datetime | None:
+    """Risolve date brevi GG.MM / GG/MM sulla stagione teatrale (set-lug)."""
     if now_rome.month >= 8:
         year = now_rome.year if month >= 8 else now_rome.year + 1
     else:
@@ -295,6 +296,7 @@ def _resolve_future_rome_dt(
 def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     text = " ".join(context_text.lower().split())
     text = re.sub(rf"\b{MONTH_RE}\.", lambda m: m.group(1), text)
+    text = re.sub(rf"\b{WEEKDAYS_RE}\.", lambda m: m.group(1), text)
 
     now_rome = now_utc.astimezone(ROME_TZ)
     start_of_today_rome = now_rome.replace(hour=0, minute=0, second=0, microsecond=0)
@@ -302,15 +304,25 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
 
     explicit_candidates: list[datetime] = []
 
-    for m_num in re.finditer(r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b", text):
+    # 1. Data ISO YYYY-MM-DD
+    for m_iso in re.finditer(r"\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b", text):
+        a, m, g = int(m_iso.group(1)), int(m_iso.group(2)), int(m_iso.group(3))
+        if 1 <= m <= 12:
+            dt = _resolve_future_rome_dt(g, m, hour, minute, now_rome, start_of_today_rome, explicit_year=a)
+            if dt:
+                explicit_candidates.append(dt)
+
+    # 2. Data numerica GG/MM/AAAA o GG.MM.AAAA o GG-MM-AAAA
+    for m_num in re.finditer(r"\b(\d{1,2})[./-](\d{1,2})[./-](20\d{2})\b", text):
         g, m, a = int(m_num.group(1)), int(m_num.group(2)), int(m_num.group(3))
         if 1 <= m <= 12:
             dt = _resolve_future_rome_dt(g, m, hour, minute, now_rome, start_of_today_rome, explicit_year=a)
             if dt:
                 explicit_candidates.append(dt)
 
+    # 3. Giorno (anche in intervallo o con giorno settimana) + Mese testuale + anno opzionale
     for m_it in re.finditer(
-        rf"\b(\d{{1,2}})(?:\s*(?:-|–|—|>|/|e)\s*\d{{1,2}})?\s+{MONTH_RE}(?:\s+(20\d{{2}}))?\b",
+        rf"(?:\b{WEEKDAYS_RE}\s+)?\b(\d{{1,2}})(?:\s*(?:-|–|—|/|e|al|alla)\s*(?:\b{WEEKDAYS_RE}\s+)?\d{{1,2}})?\s+{MONTH_RE}(?:\s+(20\d{{2}}))?\b",
         text,
     ):
         g = int(m_it.group(1))
@@ -320,7 +332,8 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
         if dt:
             explicit_candidates.append(dt)
 
-    for m_mf in re.finditer(rf"\b{MONTH_RE}\b\s*\|?\s*([0-9,\s|>ore:.-]{{1,45}})", text):
+    # 4. Mese testuale seguito da elenco/intervallo di giorni (es. "gennaio 15, 16 e 17")
+    for m_mf in re.finditer(rf"\b{MONTH_RE}\b\s*[:|]?\s*([0-9,\s–—-e/ore.]{1,50})", text):
         mese = MESI_IT[m_mf.group(1)]
         days_part = re.split(r"\bore\b", m_mf.group(2), maxsplit=1)[0]
         for d_str in re.findall(r"\b(\d{1,2})\b", days_part):
@@ -331,6 +344,7 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     if explicit_candidates:
         return min(explicit_candidates).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
+    # 5. Date brevi GG.MM o GG/MM sulla stagione teatrale
     short_candidates: list[datetime] = []
     for m_short in re.finditer(r"\b(\d{1,2})[./](\d{1,2})\b", text):
         g, m = int(m_short.group(1)), int(m_short.group(2))
@@ -446,7 +460,6 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
     seen_titles: set[tuple[str, str]] = set()
     seen_nodes: set[tuple[int, str]] = set()
     per_date_count: dict[tuple[str, str], int] = {}
-    sample_titles: list[str] = []
 
     default_url = page_url or (src.get("urls")[0] if src.get("urls") else src.get("url", ""))
 
@@ -467,9 +480,6 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
         title = clean_title_text(el.get_text(" ", strip=True))
         if not is_valid_title(title):
             continue
-
-        if len(sample_titles) < 5 and title not in sample_titles:
-            sample_titles.append(title)
 
         lower_title = " ".join(title.lower().split())
         node_key = (id(el.parent), lower_title)
@@ -522,9 +532,6 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
                 "bookingURL": default_url,
             }
         )
-
-    if not found and sample_titles:
-        print(f"  [DEBUG] {src['source']} ({default_url}) titoli validi senza data futura: {sample_titles}")
 
     found.sort(key=lambda item: item["date"])
     return found
