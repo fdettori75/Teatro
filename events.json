@@ -9,15 +9,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "c774ce8527",
-    "title": "5 DICEMBRE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-05T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "63e3eda0bf",
     "title": "Futuri Possibili",
     "subtitle": "Aggiornato da Teatro San Carlo",
@@ -27,26 +18,8 @@
     "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
-    "id": "d505414bde",
-    "title": "7 DICEMBRE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-07T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "ea42bad12d",
     "title": "Win for Life",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-09T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "8c8f3def4f",
-    "title": "9 DICEMBRE",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -72,15 +45,6 @@
     "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
-    "id": "37d33c4f91",
-    "title": "GIOVEDÌ 17 DICEMBRE ore 21.00",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-17T20:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "405660ebca",
     "title": "Anna Karenina",
     "subtitle": "Aggiornato da Teatro San Carlo",
@@ -92,15 +56,6 @@
   {
     "id": "3fe1bbe686",
     "title": "Lo Schiaccianoci",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-18T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "ab0034685b",
-    "title": "18 DICEMBRE",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -126,15 +81,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "e1ec941f42",
-    "title": "29 DICEMBRE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-29T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "9d79ac02c7",
     "title": "ROCCO PAPALEO",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -153,33 +99,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "cbc94e05ae",
-    "title": "GUERINO RONDOLONE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-02T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "bcfcc223ca",
-    "title": "DAVIDE SAVARESE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-02T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "7571162ebf",
-    "title": "FABRIZIO GUARINO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-02T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "36b624885f",
     "title": "Titizè A Venetian Dream",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -189,26 +108,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "adca91a408",
-    "title": "5 GENNAIO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-05T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "a907418e17",
     "title": "Let's Dance Bowie",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-09T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "bdaa88df72",
-    "title": "9 GENNAIO",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -243,26 +144,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "02ebe78c3c",
-    "title": "16 GENNAIO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-16T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "4f486ed93e",
     "title": "SOLO la decima edizione",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-19T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "43e268a220",
-    "title": "19 GENNAIO",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -279,26 +162,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "77b7fbe9a5",
-    "title": "22 GENNAIO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-22T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "36a62e6a7c",
     "title": "Notte Prima degli Esami",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-27T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "7663cde0bd",
-    "title": "27 GENNAIO",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -324,15 +189,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "4fbd634280",
-    "title": "29 e 30 GENNAIO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-01-29T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "e8d8397f4b",
     "title": "“Una lunga obbedienza nella stessa direzione”",
     "subtitle": "Aggiornato da Teatro San Carlo",
@@ -344,15 +200,6 @@
   {
     "id": "42b48c313e",
     "title": "Sfidati di me",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-02-11T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "15dc32dd1b",
-    "title": "11 FEBBRAIO",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -378,15 +225,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "dc75a94760",
-    "title": "13 FEBBRAIO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-02-13T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "11aa49cdd9",
     "title": "Masterclass per direttori di coro con Concerto Finale",
     "subtitle": "Aggiornato da Teatro San Carlo",
@@ -398,15 +236,6 @@
   {
     "id": "04c0604003",
     "title": "Viaggio al centro della Fisica",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-02-26T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "6e10f27d40",
-    "title": "26 FEBBRAIO",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -459,26 +288,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "b219aea9f5",
-    "title": "6 MARZO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-06T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "7586c71c9a",
     "title": "Assedi un diario di guerra",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-09T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "745b25de58",
-    "title": "9 MARZO",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -513,26 +324,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "01a43dc22c",
-    "title": "18 MARZO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-18T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "df5322cbc2",
     "title": "Winx The Magic in Back",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-20T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "90f2b871d0",
-    "title": "20 MARZO",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -549,26 +342,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "ff3f7bec72",
-    "title": "24 e 25 MARZO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-24T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "b38f16760c",
     "title": "Inimitabile",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-03-26T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "6d079843ba",
-    "title": "26 MARZO",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -594,15 +369,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "5c6c9ace9c",
-    "title": "6 e 7 APRILE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-06T19:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "b58c053296",
     "title": "Jekyll & Hide – Il Musical",
     "subtitle": "Aggiornato da Teatro San Carlo",
@@ -621,35 +387,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "8f09ba2788",
-    "title": "15 APRILE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-15T19:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "2de57d5e96",
     "title": "Amélie il musical",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-17T19:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "7a16258cf3",
-    "title": "17 APRILE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-17T19:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "f335c84051",
-    "title": "18 APRILE",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -666,15 +405,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "443e495ac4",
-    "title": "20 APRILE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-20T19:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "e68c16ffbf",
     "title": "Novella Bella",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -684,26 +414,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "1d3aee6bc1",
-    "title": "24 APRILE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-24T19:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "1d206cfff1",
     "title": "Gli uomini vengono da Marte le donne da Venere",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-04-29T19:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "4c99d1c1c1",
-    "title": "29 APRILE",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -736,24 +448,6 @@
     "venueName": "Teatro San Carlo — Foligno",
     "date": "2027-05-21T19:00:00Z",
     "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
-  },
-  {
-    "id": "9315916523",
-    "title": "31 LUGLIO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-07-01T16:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "ecab1eac4b",
-    "title": "1 AGOSTO",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-07-01T16:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
     "id": "0c8e381e75",
@@ -801,33 +495,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "2ef62ca76b",
-    "title": "31 OTTOBRE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-10-31T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "4fc3c33f53",
-    "title": "1 NOVEMBRE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-10-31T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "960f5d18b3",
-    "title": "3 NOVEMBRE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-11-03T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "9f74849dba",
     "title": "Charles Baudelaire",
     "subtitle": "Aggiornato da Teatro San Carlo",
@@ -839,15 +506,6 @@
   {
     "id": "bf459ecdb2",
     "title": "Gospel Connection Mass Choir",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-11-07T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "2c54dfe32a",
-    "title": "7 NOVEMBRE",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -873,15 +531,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "a5915da57f",
-    "title": "13 NOVEMBRE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-11-13T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "94b1caa723",
     "title": "Sparring Partners – Omaggio a Paolo Conte",
     "subtitle": "Aggiornato da Teatro San Carlo",
@@ -893,24 +542,6 @@
   {
     "id": "0ef287b599",
     "title": "...e fuori nevica!",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-11-27T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "eeafb6f05a",
-    "title": "27 e 28 NOVEMBRE",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-11-27T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "ab883f7fb3",
-    "title": "29 NOVEMBRE",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
