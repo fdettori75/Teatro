@@ -207,9 +207,7 @@ def make_id(source_name: str, title: str, iso_date: str) -> str:
 
 
 def clean_title_text(raw: str) -> str:
-    # Ricompone sillabe spezzate a capo tipo "Fra- nçesco" -> "Françesco"
     text = re.sub(r"([A-Za-zÀ-ÖØ-öø-ÿ]{2,})-\s+([a-zà-öø-ÿ]{2,})", r"\1\2", raw)
-    # Rimuove trattini isolati seguiti da spazio ("- Titolo" -> "Titolo")
     text = re.sub(r"^\s*-\s+", "", text)
     return " ".join(text.split()).strip()
 
@@ -263,7 +261,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     start_of_today_rome = now_rome.replace(hour=0, minute=0, second=0, microsecond=0)
     hour, minute = extract_time_hm(text)
 
-    # Priorità 1: date esplicite complete o testuali ("18/12/2026", "18 dicembre", "gennaio | 22, 23")
     explicit_candidates: list[datetime] = []
 
     for m_num in re.finditer(r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b", text):
@@ -295,7 +292,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     if explicit_candidates:
         return min(explicit_candidates).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    # Priorità 2: formato breve card TSU "GG.MM" o "GG/MM" (es. "09.12")
     short_candidates: list[datetime] = []
     for m_short in re.finditer(r"\b(\d{1,2})[./](\d{1,2})\b", text):
         g, m = int(m_short.group(1)), int(m_short.group(2))
@@ -304,7 +300,7 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
         if (g, m) in {(25, 26), (26, 27), (27, 28), (20, 26), (20, 27)}:
             continue
         dt = _resolve_future_rome_dt(g, m, hour, minute, now_rome, start_of_today_rome)
-        if dt:
+        if dt and dt.date() != now_rome.date():
             short_candidates.append(dt)
 
     if short_candidates:
@@ -313,32 +309,32 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     return None
 
 
-def get_card_context(element, page_url: str = "") -> tuple[str, str]:
-    """Restituisce (card_text, broad_text) dando priorità alla singola card TSU."""
+def get_card_context(element, page_url: str = "") -> tuple[str, str, str]:
+    """Restituisce (card_text, broad_text, venue_hint_text)."""
     own_text = " ".join(element.get_text(" ", strip=True).split())
     card_parts: list[str] = [own_text]
     broad_parts: list[str] = [own_text]
+    venue_parts: list[str] = [own_text]
 
     for sib in (element.find_previous_sibling(), element.find_next_sibling()):
         if sib and hasattr(sib, "get_text"):
             txt = " ".join(sib.get_text(" ", strip=True).split())
-            if txt and len(txt) < 350:
+            if txt and len(txt) < 400:
                 card_parts.append(txt)
                 broad_parts.append(txt)
+                venue_parts.append(txt)
 
     parents = element.find_parents(["article", "li", "tr", "div"])
-    for container in parents[:4]:
+    for container in parents[:5]:
         c_txt = " ".join(container.get_text(" ", strip=True).split())
-        if len(card_parts) == 1 and 10 <= len(c_txt) <= 950:
+        if len(card_parts) == 1 and 10 <= len(c_txt) <= 1400:
             card_parts.append(c_txt)
-        if len(c_txt) < 1600:
+        if len(c_txt) < 2200:
             broad_parts.append(c_txt)
-            break
+        if len(c_txt) < 2600:
+            venue_parts.append(c_txt)
 
-    is_tsu = "teatrostabile.umbria.it" in page_url
-    card_text = " ".join(card_parts)
-    broad_text = " ".join(broad_parts) if not is_tsu else card_text
-    return card_text, broad_text
+    return " ".join(card_parts), " ".join(broad_parts), " ".join(venue_parts)
 
 
 def is_date_only_title(lower: str) -> bool:
@@ -371,12 +367,12 @@ def is_valid_title(title: str) -> bool:
     return True
 
 
-def resolve_venue_for_tsu(default_url: str, card_text: str, src: dict) -> tuple[str, str]:
-    lower_card = card_text.lower()
+def resolve_venue_for_tsu(default_url: str, venue_hint_text: str, src: dict) -> tuple[str, str]:
+    lower_text = venue_hint_text.lower()
 
     if "foligno-26-27" in default_url:
-        has_clarici = "clarici" in lower_card
-        has_san_domenico = "san domenico" in lower_card or "auditorium" in lower_card
+        has_clarici = "clarici" in lower_text
+        has_san_domenico = "san domenico" in lower_text or "auditorium" in lower_text
         if has_clarici and not has_san_domenico:
             return "Teatro Politeama Clarici", "Teatro Politeama Clarici — Foligno"
         if has_san_domenico and not has_clarici:
@@ -384,8 +380,8 @@ def resolve_venue_for_tsu(default_url: str, card_text: str, src: dict) -> tuple[
         return "", ""
 
     if "spoleto" in default_url:
-        has_menotti = "menotti" in lower_card
-        has_melisso = "melisso" in lower_card or "fendi" in lower_card
+        has_menotti = "menotti" in lower_text
+        has_melisso = "melisso" in lower_text or "fendi" in lower_text
         if has_menotti and not has_melisso:
             return "Teatro Nuovo Gian Carlo Menotti", "Teatro Nuovo Gian Carlo Menotti — Spoleto"
         if has_melisso and not has_menotti:
@@ -429,10 +425,10 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
             continue
         seen_nodes.add(node_key)
 
-        card_text, broad_text = get_card_context(el, default_url)
+        card_text, broad_text, venue_hint_text = get_card_context(el, default_url)
 
         if "foligno-26-27" in default_url or "spoleto" in default_url:
-            resolved_source, resolved_venue = resolve_venue_for_tsu(default_url, card_text, src)
+            resolved_source, resolved_venue = resolve_venue_for_tsu(default_url, venue_hint_text, src)
             if not resolved_source or resolved_source != src["source"]:
                 continue
         else:
