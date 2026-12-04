@@ -55,13 +55,13 @@ SOURCES = [
         "source": "Teatro Nuovo Gian Carlo Menotti",
         "city": "Spoleto",
         "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-        "urls": ["https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
+        "urls": ["https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
     },
     {
         "source": "Teatro Caio Melisso",
         "city": "Spoleto",
         "venueName": "Teatro Caio Melisso – Carla Fendi — Spoleto",
-        "urls": ["https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
+        "urls": ["https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
     },
     {
         "source": "Auditorium San Domenico",
@@ -219,6 +219,15 @@ CREDIT_PREFIXES = (
 )
 
 
+def _to_int(val: str | None) -> int | None:
+    if val is None:
+        return None
+    try:
+        return int(val)
+    except (ValueError, TypeError):
+        return None
+
+
 def make_id(source_name: str, title: str, iso_date: str) -> str:
     return hashlib.sha1(f"{source_name}:{title}:{iso_date}".encode("utf-8")).hexdigest()[:10]
 
@@ -235,13 +244,17 @@ def clean_title_text(raw: str) -> str:
 def extract_time_hm(text: str, default_hm: tuple[int, int] = (20, 0)) -> tuple[int, int]:
     m_pref = re.search(r"(?:\bore\b|\balle\b|\bh\.?)\s*(\d{1,2})[:.,](\d{2})", text, re.IGNORECASE)
     if m_pref:
-        h, m = int(m_pref.group(1)), int(m_pref.group(2))
-        if 0 <= h <= 23 and 0 <= m <= 59:
+        h = _to_int(m_pref.group(1))
+        m = _to_int(m_pref.group(2))
+        if h is not None and m is not None and 0 <= h <= 23 and 0 <= m <= 59:
             return h, m
 
     m_colon = re.search(r"\b([01]?\d|2[0-3]):([0-5]\d)\b", text)
     if m_colon:
-        return int(m_colon.group(1)), int(m_colon.group(2))
+        h = _to_int(m_colon.group(1))
+        m = _to_int(m_colon.group(2))
+        if h is not None and m is not None:
+            return h, m
 
     return default_hm
 
@@ -296,7 +309,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     text = " ".join(context_text.lower().split())
     text = re.sub(rf"\b{MONTH_RE}\.", lambda m: m.group(1), text)
     text = re.sub(rf"\b{WEEKDAYS_RE}\.", lambda m: m.group(1), text)
-    # Compatta date spezzate da spazi tipo "09. 12" o "09 / 12"
     text = re.sub(r"\b(\d{1,2})\s*([./-])\s*(\d{1,2})\b", r"\1\2\3", text)
 
     now_rome = now_utc.astimezone(ROME_TZ)
@@ -306,15 +318,19 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     explicit_candidates: list[datetime] = []
 
     for m_iso in re.finditer(r"\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b", text):
-        a, m, g = int(m_iso.group(1)), int(m_iso.group(2)), int(m_iso.group(3))
-        if 1 <= m <= 12:
+        a = _to_int(m_iso.group(1))
+        m = _to_int(m_iso.group(2))
+        g = _to_int(m_iso.group(3))
+        if a is not None and m is not None and g is not None and 1 <= m <= 12:
             dt = _resolve_future_rome_dt(g, m, hour, minute, now_rome, start_of_today_rome, explicit_year=a)
             if dt:
                 explicit_candidates.append(dt)
 
     for m_num in re.finditer(r"\b(\d{1,2})[./-](\d{1,2})[./-](20\d{2})\b", text):
-        g, m, a = int(m_num.group(1)), int(m_num.group(2)), int(m_num.group(3))
-        if 1 <= m <= 12:
+        g = _to_int(m_num.group(1))
+        m = _to_int(m_num.group(2))
+        a = _to_int(m_num.group(3))
+        if g is not None and m is not None and a is not None and 1 <= m <= 12:
             dt = _resolve_future_rome_dt(g, m, hour, minute, now_rome, start_of_today_rome, explicit_year=a)
             if dt:
                 explicit_candidates.append(dt)
@@ -323,28 +339,34 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
         rf"(?:\b{WEEKDAYS_RE}\s+)?\b(\d{{1,2}})(?:\s*(?:-|–|—|/|e|al|alla)\s*(?:\b{WEEKDAYS_RE}\s+)?\d{{1,2}})?\s+{MONTH_RE}(?:\s+(20\d{{2}}))?\b",
         text,
     ):
-        g = int(m_it.group(1))
-        mese = MESI_IT[m_it.group(2)]
-        exp_year = int(m_it.group(3)) if m_it.group(3) else None
-        dt = _resolve_future_rome_dt(g, mese, hour, minute, now_rome, start_of_today_rome, explicit_year=exp_year)
-        if dt:
-            explicit_candidates.append(dt)
-
-    for m_mf in re.finditer(rf"\b{MONTH_RE}\b\s*[:|]?\s*([0-9,\s–—e/ore.]+)", text):
-        mese = MESI_IT[m_mf.group(1)]
-        days_part = re.split(r"\bore\b", m_mf.group(2), maxsplit=1)[0][:50]
-        for d_str in re.findall(r"\b(\d{1,2})\b", days_part):
-            dt = _resolve_future_rome_dt(int(d_str), mese, hour, minute, now_rome, start_of_today_rome)
+        g = _to_int(m_it.group(1))
+        mese_key = m_it.group(2)
+        exp_year = _to_int(m_it.group(3)) if m_it.group(3) else None
+        if g is not None and mese_key in MESI_IT:
+            dt = _resolve_future_rome_dt(g, MESI_IT[mese_key], hour, minute, now_rome, start_of_today_rome, explicit_year=exp_year)
             if dt:
                 explicit_candidates.append(dt)
+
+    for m_mf in re.finditer(rf"\b{MONTH_RE}\b\s*[:|]?\s*([0-9,\s–—/ore.]+)", text):
+        mese_key = m_mf.group(1)
+        if mese_key not in MESI_IT:
+            continue
+        days_part = re.split(r"\bore\b", m_mf.group(2), maxsplit=1)[0][:50]
+        for d_str in re.findall(r"\b(\d{1,2})\b", days_part):
+            g = _to_int(d_str)
+            if g is not None:
+                dt = _resolve_future_rome_dt(g, MESI_IT[mese_key], hour, minute, now_rome, start_of_today_rome)
+                if dt:
+                    explicit_candidates.append(dt)
 
     if explicit_candidates:
         return min(explicit_candidates).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     short_candidates: list[datetime] = []
     for m_short in re.finditer(r"\b(\d{1,2})[./](\d{1,2})\b", text):
-        g, m = int(m_short.group(1)), int(m_short.group(2))
-        if not (1 <= m <= 12 and 1 <= g <= 31):
+        g = _to_int(m_short.group(1))
+        m = _to_int(m_short.group(2))
+        if g is None or m is None or not (1 <= m <= 12 and 1 <= g <= 31):
             continue
         if (g, m) in {(25, 26), (26, 27), (27, 28), (20, 26), (20, 27)}:
             continue
@@ -356,6 +378,97 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
         return min(short_candidates).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     return None
+
+
+def _parse_xy_from_style(style: str) -> tuple[float | None, float | None]:
+    if not style:
+        return None, None
+    m_top = re.search(r"\btop\s*:\s*([+-]?\d+(?:\.\d+)?)px", style, re.IGNORECASE)
+    m_left = re.search(r"\bleft\s*:\s*([+-]?\d+(?:\.\d+)?)px", style, re.IGNORECASE)
+    top_val = float(m_top.group(1)) if m_top else None
+    left_val = float(m_left.group(1)) if m_left else None
+    return top_val, left_val
+
+
+def parse_bevagna_canvas_html(html: str, src: dict, now_utc: datetime, page_url: str) -> list[dict]:
+    """Parser dedicato per pagine con blocchi posizionati in assoluto (es. teatrotortibevagna.it)."""
+    soup = BeautifulSoup(html, "html.parser")
+    date_blocks: list[tuple[float, float, str]] = []
+    title_blocks: list[tuple[float, float, str]] = []
+
+    for node in soup.find_all(["div", "p", "h1", "h2", "h3", "h4", "strong"]):
+        if node.find_parent(["header", "nav", "footer"]):
+            continue
+        # Evita contenitori troppo grandi
+        txt = " ".join(node.get_text(" ", strip=True).split())
+        if not txt or len(txt) > 140:
+            continue
+
+        # Cerca top/left su questo nodo o su un antenato posizionato in assoluto
+        top_val: float | None = None
+        left_val: float | None = None
+        curr = node
+        for _ in range(5):
+            if not curr or not getattr(curr, "get", None):
+                break
+            st = curr.get("style") or ""
+            t_try, l_try = _parse_xy_from_style(st)
+            if t_try is not None and l_try is not None:
+                top_val, left_val = t_try, l_try
+                break
+            curr = curr.parent
+
+        if top_val is None or left_val is None:
+            continue
+
+        if extract_future_iso_date(txt, now_utc) or re.search(rf"\b\d{{1,2}}\s+{MONTH_RE}\b", txt.lower()):
+            date_blocks.append((top_val, left_val, txt))
+            continue
+
+        cleaned = clean_title_text(txt)
+        if is_valid_title(cleaned):
+            title_blocks.append((top_val, left_val, cleaned))
+
+    found: list[dict] = []
+    seen_titles: set[str] = set()
+
+    for t_top, t_left, title in title_blocks:
+        norm_key = re.sub(r"[^a-z0-9]+", "", title.lower())
+        if norm_key in seen_titles:
+            continue
+
+        # Cerca blocco data nella stessa colonna (stesso left entro ~180px) e sopra o leggermente sotto il titolo
+        best_date_txt: str | None = None
+        best_dist = float("inf")
+        for d_top, d_left, d_txt in date_blocks:
+            if abs(d_left - t_left) <= 200 and -260 <= (d_top - t_top) <= 80:
+                dist = abs(d_left - t_left) * 1.5 + abs(d_top - t_top)
+                if dist < best_dist:
+                    best_dist = dist
+                    best_date_txt = d_txt
+
+        if not best_date_txt:
+            continue
+
+        iso_date = extract_future_iso_date(best_date_txt, now_utc)
+        if not iso_date:
+            continue
+
+        seen_titles.add(norm_key)
+        found.append(
+            {
+                "id": make_id(src["source"], title, iso_date),
+                "title": title,
+                "subtitle": f"Aggiornato da {src['source']}",
+                "source": src["source"],
+                "venueName": src["venueName"],
+                "date": iso_date,
+                "bookingURL": page_url,
+            }
+        )
+
+    found.sort(key=lambda item: item["date"])
+    return found
 
 
 def get_card_context(element, page_url: str = "") -> tuple[str, str, str]:
@@ -450,14 +563,19 @@ def resolve_venue_for_tsu(default_url: str, venue_hint_text: str, src: dict) -> 
 
 
 def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url: str = "") -> list[dict]:
+    default_url = page_url or (src.get("urls")[0] if src.get("urls") else src.get("url", ""))
+
+    if "teatrotortibevagna.it" in default_url:
+        canvas_items = parse_bevagna_canvas_html(html, src, now_utc, default_url)
+        if canvas_items:
+            return canvas_items
+
     soup = BeautifulSoup(html, "html.parser")
     found: list[dict] = []
     seen_keys: set[tuple[str, str]] = set()
     seen_titles: set[tuple[str, str]] = set()
     seen_nodes: set[tuple[int, str]] = set()
     per_date_count: dict[tuple[str, str], int] = {}
-
-    default_url = page_url or (src.get("urls")[0] if src.get("urls") else src.get("url", ""))
 
     for el in soup.find_all(["h1", "h2", "h3", "h4", "a", "strong"]):
         if el.find_parent(["header", "nav", "footer"]):
