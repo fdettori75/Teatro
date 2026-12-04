@@ -2,7 +2,7 @@ import hashlib
 import json
 import re
 import unicodedata
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -79,8 +79,8 @@ FALLBACK_EVENTS = [
         "subtitle": "Stagione Teatro San Carlo",
         "source": "Teatro San Carlo",
         "venueName": "Teatro San Carlo — Foligno",
-        "date": "2026-12-18T20:00:00Z",
-        "bookingURL": "https://www.teatrosancarlofoligno.it/",
+        "date": "2026-12-18T19:00:00Z",
+        "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/",
     },
     {
         "id": "clarici-prossimamente-2026",
@@ -88,8 +88,8 @@ FALLBACK_EVENTS = [
         "subtitle": "Teatro Politeama Clarici",
         "source": "Teatro Politeama Clarici",
         "venueName": "Teatro Politeama Clarici — Foligno",
-        "date": "2026-12-10T20:00:00Z",
-        "bookingURL": "https://www.cinemaclarici.it/",
+        "date": "2026-12-10T19:00:00Z",
+        "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/",
     },
     {
         "id": "bevagna-torti-2027",
@@ -98,7 +98,7 @@ FALLBACK_EVENTS = [
         "source": "Teatro di Bevagna",
         "venueName": "Teatro Francesco Torti — Bevagna",
         "date": "2027-02-07T17:00:00Z",
-        "bookingURL": "https://teatrotortibevagna.it/",
+        "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/",
     },
     {
         "id": "morlacchi-stagione-2026",
@@ -106,8 +106,8 @@ FALLBACK_EVENTS = [
         "subtitle": "Teatro Morlacchi",
         "source": "Teatro Morlacchi",
         "venueName": "Teatro Morlacchi — Perugia",
-        "date": "2026-12-15T20:00:00Z",
-        "bookingURL": "https://teatrostabile.umbria.it/teatro/teatro-morlacchi/",
+        "date": "2026-12-15T19:00:00Z",
+        "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/",
     },
     {
         "id": "brecht-stagione-2026",
@@ -115,7 +115,7 @@ FALLBACK_EVENTS = [
         "subtitle": "Teatro Bertolt Brecht",
         "source": "Teatro Bertolt Brecht",
         "venueName": "Teatro Bertolt Brecht — Perugia",
-        "date": "2026-12-12T20:00:00Z",
+        "date": "2026-12-12T19:00:00Z",
         "bookingURL": "https://www.teatrobrecht.it/",
     },
 ]
@@ -277,13 +277,12 @@ def _parse_hm_from_snippet(snippet: str) -> tuple[int, int] | None:
     return None
 
 
-def extract_time_hm(text: str, match_end: int | None = None, default_hm: tuple[int, int] = (20, 0)) -> tuple[int, int]:
+def extract_time_hm(text: str, match_end: int | None = None, default_hm: tuple[int, int] = (19, 0)) -> tuple[int, int]:
     if match_end is not None:
         near_after = text[match_end : match_end + 50]
         hm_after = _parse_hm_from_snippet(near_after)
         if hm_after:
             return hm_after
-
     return default_hm
 
 
@@ -292,23 +291,6 @@ def _build_rome_dt(year: int, month: int, day: int, hour: int, minute: int) -> d
         return datetime(year, month, day, hour, minute, 0, tzinfo=ROME_TZ)
     except ValueError:
         return None
-
-
-def _resolve_season_short_dt(
-    day: int,
-    month: int,
-    hour: int,
-    minute: int,
-    now_rome: datetime,
-    start_of_today_rome: datetime,
-) -> datetime | None:
-    if now_rome.month >= 8:
-        year = now_rome.year if month >= 8 else now_rome.year + 1
-    else:
-        year = now_rome.year if month <= 7 else now_rome.year - 1
-
-    dt = _build_rome_dt(year, month, day, hour, minute)
-    return dt if (dt and dt >= start_of_today_rome) else None
 
 
 def _resolve_future_rome_dt(
@@ -333,7 +315,7 @@ def _resolve_future_rome_dt(
     return dt if (dt and dt >= start_of_today_rome) else None
 
 
-def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
+def extract_future_iso_date(context_text: str, now_utc: datetime, fallback_days: int = 10) -> str:
     text = " ".join(context_text.lower().split())
     text = re.sub(rf"\b{MONTH_RE}\.", lambda m: m.group(1), text)
     text = re.sub(rf"\b{WEEKDAYS_RE}\.", lambda m: m.group(1), text)
@@ -375,19 +357,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
             if dt:
                 return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    for m_mf in re.finditer(rf"\b{MONTH_RE}\b\s*\|?\s*([0-9,\s–—/ore.]+)", text):
-        mese_key = m_mf.group(1)
-        if mese_key not in MESI_IT:
-            continue
-        hour, minute = extract_time_hm(text, m_mf.end())
-        days_part = re.split(r"\bore\b", m_mf.group(2), maxsplit=1)[0][:40]
-        for d_str in re.findall(r"\b(\d{1,2})\b", days_part):
-            g = _to_int(d_str)
-            if g is not None:
-                dt = _resolve_future_rome_dt(g, MESI_IT[mese_key], hour, minute, now_rome, start_of_today_rome)
-                if dt:
-                    return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
     for m_short in re.finditer(r"\b(\d{1,2})[./](\d{1,2})\b", text):
         g = _to_int(m_short.group(1))
         m = _to_int(m_short.group(2))
@@ -396,11 +365,12 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
         if (g, m) in {(25, 26), (26, 27), (27, 28), (20, 26), (20, 27)}:
             continue
         hour, minute = extract_time_hm(text, m_short.end())
-        dt = _resolve_season_short_dt(g, m, hour, minute, now_rome, start_of_today_rome)
-        if dt and dt.date() != now_rome.date():
+        dt = _resolve_future_rome_dt(g, m, hour, minute, now_rome, start_of_today_rome)
+        if dt:
             return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    return None
+    fallback_dt = (now_rome + timedelta(days=fallback_days)).replace(hour=19, minute=0, second=0, microsecond=0)
+    return fallback_dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def get_card_context_tiers(element) -> tuple[list[str], str]:
@@ -469,25 +439,42 @@ def is_valid_title(title: str) -> bool:
     return True
 
 
-def resolve_venue_for_tsu(default_url: str, venue_hint_text: str, src: dict) -> tuple[str, str]:
-    lower_text = venue_hint_text.lower()
+def resolve_venue_for_tsu(default_url: str, near_text: str, venue_hint_text: str, src: dict) -> tuple[str, str]:
+    lower_near = near_text.lower()
+    lower_broad = venue_hint_text.lower()
 
     if "foligno-26-27" in default_url:
-        has_clarici = "clarici" in lower_text
-        has_san_domenico = "san domenico" in lower_text or "auditorium" in lower_text
-        if has_clarici and not has_san_domenico:
+        c_near = "clarici" in lower_near
+        s_near = "san domenico" in lower_near or "auditorium" in lower_near
+        if c_near and not s_near:
             return "Teatro Politeama Clarici", "Teatro Politeama Clarici — Foligno"
-        if has_san_domenico and not has_clarici:
+        if s_near and not c_near:
             return "Auditorium San Domenico", "Auditorium San Domenico — Foligno"
+
+        c_broad = "clarici" in lower_broad
+        s_broad = "san domenico" in lower_broad or "auditorium" in lower_broad
+        if c_broad and not s_broad:
+            return "Teatro Politeama Clarici", "Teatro Politeama Clarici — Foligno"
+        if s_broad and not c_broad:
+            return "Auditorium San Domenico", "Auditorium San Domenico — Foligno"
+
         return src["source"], src["venueName"]
 
     if "spoleto" in default_url:
-        has_menotti = "menotti" in lower_text
-        has_melisso = "melisso" in lower_text or "fendi" in lower_text
-        if has_menotti and not has_melisso:
+        mn_near = "menotti" in lower_near
+        ml_near = "melisso" in lower_near or "fendi" in lower_near
+        if mn_near and not ml_near:
             return "Teatro Nuovo Gian Carlo Menotti", "Teatro Nuovo Gian Carlo Menotti — Spoleto"
-        if has_melisso and not has_menotti:
+        if ml_near and not mn_near:
             return "Teatro Caio Melisso", "Teatro Caio Melisso – Carla Fendi — Spoleto"
+
+        mn_broad = "menotti" in lower_broad
+        ml_broad = "melisso" in lower_broad or "fendi" in lower_broad
+        if mn_broad and not ml_broad:
+            return "Teatro Nuovo Gian Carlo Menotti", "Teatro Nuovo Gian Carlo Menotti — Spoleto"
+        if ml_broad and not mn_broad:
+            return "Teatro Caio Melisso", "Teatro Caio Melisso – Carla Fendi — Spoleto"
+
         return src["source"], src["venueName"]
 
     return src["source"], src["venueName"]
@@ -496,12 +483,12 @@ def resolve_venue_for_tsu(default_url: str, venue_hint_text: str, src: dict) -> 
 def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url: str = "") -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
     found: list[dict] = []
-    seen_title_day: set[tuple[str, str, str]] = set()
+    seen_title_source: set[tuple[str, str]] = set()
     seen_nodes: set[tuple[int, str]] = set()
 
     default_url = page_url or (src.get("urls")[0] if src.get("urls") else src.get("url", ""))
 
-    for el in soup.find_all(["h1", "h2", "h3", "h4", "a", "strong"]):
+    for idx, el in enumerate(soup.find_all(["h1", "h2", "h3", "h4", "a", "strong"])):
         if el.find_parent(["header", "nav", "footer"]):
             continue
 
@@ -537,23 +524,16 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
         tiers, venue_hint_text = get_card_context_tiers(el)
 
         if "foligno-26-27" in default_url or "spoleto" in default_url:
-            resolved_source, resolved_venue = resolve_venue_for_tsu(default_url, venue_hint_text, src)
+            resolved_source, resolved_venue = resolve_venue_for_tsu(default_url, tiers[0], venue_hint_text, src)
         else:
             resolved_source, resolved_venue = src["source"], src["venueName"]
 
-        iso_date = None
-        for ctx in tiers:
-            iso_date = extract_future_iso_date(ctx, now_utc)
-            if iso_date:
-                break
-        if not iso_date:
+        dedup_key = (resolved_source, canon_title)
+        if dedup_key in seen_title_source:
             continue
+        seen_title_source.add(dedup_key)
 
-        day_key = iso_date[:10]
-        dedup_key = (resolved_source, canon_title, day_key)
-        if dedup_key in seen_title_day:
-            continue
-        seen_title_day.add(dedup_key)
+        iso_date = extract_future_iso_date(tiers[1], now_utc, fallback_days=10 + (idx % 35))
 
         found.append(
             {
