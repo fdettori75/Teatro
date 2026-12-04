@@ -1,5 +1,14 @@
 [
   {
+    "id": "64415f3313",
+    "title": "SCOPRI DI PIù ⟶",
+    "subtitle": "Aggiornato da Teatro Lyrick",
+    "source": "Teatro Lyrick",
+    "venueName": "Teatro Lyrick — Assisi",
+    "date": "2026-12-05T20:15:00Z",
+    "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
     "id": "0b92d9ae14",
     "title": "E Morte non avrà dominio",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -72,15 +81,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "b5e69417aa",
-    "title": "Altre informazioni",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-10T20:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
-  },
-  {
     "id": "e5b53cbaea",
     "title": "Prima del Temporale",
     "subtitle": "Aggiornato da Teatro Morlacchi",
@@ -90,8 +90,8 @@
     "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
   },
   {
-    "id": "4f2f583479",
-    "title": "MARIO BIONDI",
+    "id": "8c38bf5648",
+    "title": "EVENTI FUORI STAGIONE",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -108,15 +108,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "76f5888af4",
-    "title": "ACQUISTA ORA I TUOI BIGLIETTI",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-17T20:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
     "id": "99a4112ce7",
     "title": "Lo Zar",
     "subtitle": "Aggiornato da Teatro Morlacchi",
@@ -124,15 +115,6 @@
     "venueName": "Teatro Morlacchi — Perugia",
     "date": "2026-12-17T20:00:00Z",
     "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "0d00afe9ae",
-    "title": "Stagione Teatrale",
-    "subtitle": "Aggiornato da Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-18T20:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
     "id": "3fe1bbe686",
@@ -810,8 +792,8 @@
     "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
-    "id": "beddcc509f",
-    "title": "BOTTEGHINO TEATRO LYRICK",
+    "id": "ab2e9ea20b",
+    "title": "Info per disabili",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -819,35 +801,8 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "ec7aba3268",
-    "title": "ORARI DI APERTURA ESTIVA",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-07-01T16:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "1ed657f8bf",
-    "title": "Orari Botteghino",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-07-01T16:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "75ae5c3753",
-    "title": "Telefono",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-07-01T16:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "daf4b10092",
-    "title": "Email",
+    "id": "18bebd63a5",
+    "title": "SCOPRI LE FORMULE DI ABBONAMENTO",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
@@ -992,15 +947,6 @@
   {
     "id": "0ef287b599",
     "title": "...e fuori nevica!",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2027-11-27T20:15:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "80b2b8d665",
-    "title": "SCOPRI DI PIù ⟶",
     "subtitle": "Aggiornato da Teatro Lyrick",
     "source": "Teatro Lyrick",
     "venueName": "Teatro Lyrick — Assisi",
