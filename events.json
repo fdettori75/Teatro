@@ -828,15 +828,6 @@
     "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
-    "id": "cee0480d49",
-    "title": "Oscar",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-10-18T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
     "id": "cec7c601bf",
     "title": "Francesco - Il Cantico",
     "subtitle": "Aggiornato da Teatro San Carlo",
@@ -871,24 +862,6 @@
     "venueName": "Teatro Lyrick — Assisi",
     "date": "2027-11-07T20:15:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "50f3822073",
-    "title": "Lu Santo Jullàre Françesco",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-11-08T20:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "321205905d",
-    "title": "CAN CAN",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-11-12T20:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
   },
   {
     "id": "310be6a9b6",
@@ -936,15 +909,6 @@
     "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
-    "id": "025039e719",
-    "title": "I miei stupidi intenti",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-11-22T20:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
     "id": "0ef287b599",
     "title": "...e fuori nevica!",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -961,14 +925,5 @@
     "venueName": "Teatro San Carlo — Foligno",
     "date": "2027-11-28T16:00:00Z",
     "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
-  },
-  {
-    "id": "ed370f3484",
-    "title": "Lisistrata",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-11-29T20:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
   }
 ]
