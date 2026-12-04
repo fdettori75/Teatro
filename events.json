@@ -9,6 +9,15 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
+    "id": "63e3eda0bf",
+    "title": "Futuri Possibili",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2026-12-06T16:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
+  },
+  {
     "id": "0ac7fbab9d",
     "title": "Futuri Possibili",
     "subtitle": "Aggiornato da Teatro San Carlo",
@@ -27,33 +36,6 @@
     "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
-    "id": "06b707f50c",
-    "title": "Natale Acido",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2026-12-09T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "a36f65a548",
-    "title": "Prima del Temporale",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2026-12-09T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "06b707f50c",
-    "title": "Natale Acido",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2026-12-09T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
     "id": "ea42bad12d",
     "title": "Win for Life",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -61,6 +43,15 @@
     "venueName": "Teatro Lyrick — Assisi",
     "date": "2026-12-09T20:15:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
+    "id": "c26a8a8c77",
+    "title": "A Christmas Carol",
+    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
+    "source": "Teatro Bertolt Brecht",
+    "venueName": "Teatro Bertolt Brecht — Perugia",
+    "date": "2026-12-10T09:00:00Z",
+    "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
     "id": "afd2495a9f",
@@ -72,6 +63,24 @@
     "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
+    "id": "5d8f6366c2",
+    "title": "Concerto Gospel a Natale",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2026-12-10T20:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
+  },
+  {
+    "id": "ede4fc8ff8",
+    "title": "A Christmas Carol",
+    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
+    "source": "Teatro Bertolt Brecht",
+    "venueName": "Teatro Bertolt Brecht — Perugia",
+    "date": "2026-12-11T10:00:00Z",
+    "bookingURL": "https://www.teatrobrecht.it/"
+  },
+  {
     "id": "3f6945af80",
     "title": "A Christmas Carol",
     "subtitle": "Aggiornato da Teatro San Carlo",
@@ -81,40 +90,58 @@
     "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
-    "id": "7d0a564dc7",
-    "title": "Donna non rieducabile",
-    "subtitle": "Aggiornato da Teatro di Bevagna",
-    "source": "Teatro di Bevagna",
-    "venueName": "Teatro Francesco Torti — Bevagna",
+    "id": "d6242eb1f7",
+    "title": "A Christmas Carol",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2026-12-11T20:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
+  },
+  {
+    "id": "be88bb1b54",
+    "title": "A Christmas Carol",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
     "date": "2026-12-12T19:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
-    "id": "76906c2b7d",
-    "title": "Lo Zar",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2026-12-15T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+    "id": "7382dcc4a2",
+    "title": "A Christmas Carol",
+    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
+    "source": "Teatro Bertolt Brecht",
+    "venueName": "Teatro Bertolt Brecht — Perugia",
+    "date": "2026-12-13T16:00:00Z",
+    "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
-    "id": "71bc64ae77",
-    "title": "Mario Biondi",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-17T20:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
+    "id": "262723a361",
+    "title": "A Christmas Carol",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2026-12-13T19:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
-    "id": "765c035a95",
-    "title": "This Is What You Are",
-    "subtitle": "Aggiornato da Teatro Lyrick",
-    "source": "Teatro Lyrick",
-    "venueName": "Teatro Lyrick — Assisi",
-    "date": "2026-12-17T20:00:00Z",
-    "bookingURL": "https://www.teatrolyrick.com/"
+    "id": "1ac9a2b9c4",
+    "title": "A Christmas Carol",
+    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
+    "source": "Teatro Bertolt Brecht",
+    "venueName": "Teatro Bertolt Brecht — Perugia",
+    "date": "2026-12-14T09:00:00Z",
+    "bookingURL": "https://www.teatrobrecht.it/"
+  },
+  {
+    "id": "1a2b3c6e15",
+    "title": "A Christmas Carol",
+    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
+    "source": "Teatro Bertolt Brecht",
+    "venueName": "Teatro Bertolt Brecht — Perugia",
+    "date": "2026-12-15T09:00:00Z",
+    "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
     "id": "180e157049",
@@ -123,6 +150,15 @@
     "source": "Teatro San Carlo",
     "venueName": "Teatro San Carlo — Foligno",
     "date": "2026-12-18T19:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
+  },
+  {
+    "id": "405660ebca",
+    "title": "Anna Karenina",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2026-12-18T20:00:00Z",
     "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
@@ -135,22 +171,40 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "d388d9a348",
-    "title": "Il medico dei pazzi",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
+    "id": "c007abae96",
+    "title": "Anna Karenina",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
     "date": "2026-12-19T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
-    "id": "d388d9a348",
-    "title": "Il medico dei pazzi",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2026-12-19T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
+    "id": "eff4dbff46",
+    "title": "Anna Karenina",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2026-12-20T19:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
+  },
+  {
+    "id": "23da795af3",
+    "title": "Il Grande Gioco delle Fiabe",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2026-12-25T23:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
+  },
+  {
+    "id": "a949aa6a2d",
+    "title": "Il Grande Gioco delle Fiabe",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2026-12-26T17:30:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
     "id": "42a7674679",
@@ -169,24 +223,6 @@
     "venueName": "Teatro Lyrick — Assisi",
     "date": "2026-12-29T20:15:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "9d5d28bbbd",
-    "title": "Car/Men",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2026-12-30T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "f8e4288923",
-    "title": "Chicos Mambo",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2026-12-30T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
   },
   {
     "id": "12c3fb887d",
@@ -234,6 +270,15 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
+    "id": "c10f21d17d",
+    "title": "Fabrizio Guarino",
+    "subtitle": "Aggiornato da Teatro Lyrick",
+    "source": "Teatro Lyrick",
+    "venueName": "Teatro Lyrick — Assisi",
+    "date": "2027-01-02T20:15:00Z",
+    "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
     "id": "36b624885f",
     "title": "Titizè A Venetian Dream",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -270,71 +315,17 @@
     "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
-    "id": "db66372bed",
-    "title": "La città dei vivi",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-01-10T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "93c8a7977b",
-    "title": "Il sergente nella neve",
-    "subtitle": "Aggiornato da Teatro Caio Melisso",
-    "source": "Teatro Caio Melisso",
-    "venueName": "Teatro Caio Melisso – Carla Fendi — Spoleto",
-    "date": "2027-01-12T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
-    "id": "93c8a7977b",
-    "title": "Il sergente nella neve",
-    "subtitle": "Aggiornato da Teatro Caio Melisso",
-    "source": "Teatro Caio Melisso",
-    "venueName": "Teatro Caio Melisso – Carla Fendi — Spoleto",
-    "date": "2027-01-12T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
-    "id": "c2ab5d8181",
-    "title": "Educazione sentimentale",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-01-13T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "dd694dd489",
-    "title": "Poveri cristi",
-    "subtitle": "Aggiornato da Teatro di Bevagna",
-    "source": "Teatro di Bevagna",
-    "venueName": "Teatro Francesco Torti — Bevagna",
-    "date": "2027-01-15T19:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
-  },
-  {
-    "id": "bcc19106c9",
-    "title": "Closer",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2027-01-16T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "bcc19106c9",
-    "title": "Closer",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2027-01-16T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
     "id": "b5d26236d8",
     "title": "André-a – Omaggio a Fabrizio De André",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2027-01-16T20:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
+  },
+  {
+    "id": "ac8300f61a",
+    "title": "André-a - Omaggio a Fabrizio De André",
     "subtitle": "Aggiornato da Teatro San Carlo",
     "source": "Teatro San Carlo",
     "venueName": "Teatro San Carlo — Foligno",
@@ -360,6 +351,15 @@
     "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
+    "id": "2ffedead51",
+    "title": "IL VESTITO NUOVO DELL'IMPERATOPO - La stoffa invisibile di sarto Topasio",
+    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
+    "source": "Teatro Bertolt Brecht",
+    "venueName": "Teatro Bertolt Brecht — Perugia",
+    "date": "2027-01-18T09:00:00Z",
+    "bookingURL": "https://www.teatrobrecht.it/"
+  },
+  {
     "id": "4f486ed93e",
     "title": "SOLO la decima edizione",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -367,33 +367,6 @@
     "venueName": "Teatro Lyrick — Assisi",
     "date": "2027-01-19T20:15:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "8d42a49354",
-    "title": "Sette a Tebe",
-    "subtitle": "Aggiornato da Auditorium San Domenico",
-    "source": "Auditorium San Domenico",
-    "venueName": "Auditorium San Domenico — Foligno",
-    "date": "2027-01-20T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "17764eed5d",
-    "title": "Antigone",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-01-20T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "8d42a49354",
-    "title": "Sette a Tebe",
-    "subtitle": "Aggiornato da Auditorium San Domenico",
-    "source": "Auditorium San Domenico",
-    "venueName": "Auditorium San Domenico — Foligno",
-    "date": "2027-01-20T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
   },
   {
     "id": "6dc03da4cc",
@@ -414,12 +387,30 @@
     "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
+    "id": "435a712c22",
+    "title": "Rosaluna E I Lupi",
+    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
+    "source": "Teatro Bertolt Brecht",
+    "venueName": "Teatro Bertolt Brecht — Perugia",
+    "date": "2027-01-25T09:00:00Z",
+    "bookingURL": "https://www.teatrobrecht.it/"
+  },
+  {
     "id": "322371b51e",
     "title": "L'Isola Degli Uomini",
     "subtitle": "Aggiornato da Teatro Bertolt Brecht",
     "source": "Teatro Bertolt Brecht",
     "venueName": "Teatro Bertolt Brecht — Perugia",
     "date": "2027-01-26T09:00:00Z",
+    "bookingURL": "https://www.teatrobrecht.it/"
+  },
+  {
+    "id": "7583c9f9d8",
+    "title": "L'Isola Degli Uomini",
+    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
+    "source": "Teatro Bertolt Brecht",
+    "venueName": "Teatro Bertolt Brecht — Perugia",
+    "date": "2027-01-27T09:00:00Z",
     "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
@@ -450,42 +441,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "b9379e8373",
-    "title": "Sonoma",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-01-30T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "ea42c53476",
-    "title": "Nessuno. Le avventure di Ulisse",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-02-03T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "7ee75e3b7f",
-    "title": "Hospitality Suite",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2027-02-06T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
-    "id": "7ee75e3b7f",
-    "title": "Hospitality Suite",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2027-02-06T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
     "id": "e8d8397f4b",
     "title": "“Una lunga obbedienza nella stessa direzione”",
     "subtitle": "Aggiornato da Teatro San Carlo",
@@ -493,42 +448,6 @@
     "venueName": "Teatro San Carlo — Foligno",
     "date": "2027-02-07T16:00:00Z",
     "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
-  },
-  {
-    "id": "36966d2b8b",
-    "title": "Elizabeth I",
-    "subtitle": "Aggiornato da Teatro di Bevagna",
-    "source": "Teatro di Bevagna",
-    "venueName": "Teatro Francesco Torti — Bevagna",
-    "date": "2027-02-07T19:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
-  },
-  {
-    "id": "7db8e53d1f",
-    "title": "Paolo Rosini e Giulia Spattini",
-    "subtitle": "Aggiornato da Teatro di Bevagna",
-    "source": "Teatro di Bevagna",
-    "venueName": "Teatro Francesco Torti — Bevagna",
-    "date": "2027-02-07T19:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
-  },
-  {
-    "id": "d21f46b70b",
-    "title": "Benvenuti in casa Esposito",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2027-02-10T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "d21f46b70b",
-    "title": "Benvenuti in casa Esposito",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2027-02-10T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
   },
   {
     "id": "42b48c313e",
@@ -567,6 +486,15 @@
     "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
+    "id": "f53443cc4d",
+    "title": "Il Mago Di Oz",
+    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
+    "source": "Teatro Bertolt Brecht",
+    "venueName": "Teatro Bertolt Brecht — Perugia",
+    "date": "2027-02-15T09:00:00Z",
+    "bookingURL": "https://www.teatrobrecht.it/"
+  },
+  {
     "id": "76ceef41be",
     "title": "Apepina",
     "subtitle": "Aggiornato da Teatro Bertolt Brecht",
@@ -576,13 +504,13 @@
     "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
-    "id": "9f59137b79",
-    "title": "La Cosmicomica vita di Q",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-02-18T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+    "id": "cdaa6c9912",
+    "title": "Apepina",
+    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
+    "source": "Teatro Bertolt Brecht",
+    "venueName": "Teatro Bertolt Brecht — Perugia",
+    "date": "2027-02-18T09:00:00Z",
+    "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
     "id": "11aa49cdd9",
@@ -603,40 +531,13 @@
     "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
-    "id": "4ef29f34f9",
-    "title": "Quello che non c’è",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-02-23T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "65eec92a64",
-    "title": "Le smanie per la villeggiatura",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2027-02-24T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
-    "id": "65eec92a64",
-    "title": "Le smanie per la villeggiatura",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2027-02-24T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
-    "id": "829882c7e7",
-    "title": "Le smanie per la villeggiatura",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-02-26T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+    "id": "3cd852f05c",
+    "title": "IL nUOvo NATO",
+    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
+    "source": "Teatro Bertolt Brecht",
+    "venueName": "Teatro Bertolt Brecht — Perugia",
+    "date": "2027-02-22T09:00:00Z",
+    "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
     "id": "04c0604003",
@@ -666,31 +567,13 @@
     "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
-    "id": "6a9ac69317",
-    "title": "Malinconico. Moderatamente felice",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2027-03-02T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "6a9ac69317",
-    "title": "Malinconico. Moderatamente felice",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2027-03-02T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "285896d4cd",
-    "title": "Abracadabra",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-03-03T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+    "id": "529c3bdea1",
+    "title": "TUTTO CAMBIA! Il bruco e la farfalla e altri racconti",
+    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
+    "source": "Teatro Bertolt Brecht",
+    "venueName": "Teatro Bertolt Brecht — Perugia",
+    "date": "2027-03-01T09:00:00Z",
+    "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
     "id": "25c68c365f",
@@ -699,6 +582,15 @@
     "source": "Teatro Bertolt Brecht",
     "venueName": "Teatro Bertolt Brecht — Perugia",
     "date": "2027-03-04T09:00:00Z",
+    "bookingURL": "https://www.teatrobrecht.it/"
+  },
+  {
+    "id": "2622f395a9",
+    "title": "SMILE un sorriso e forse una lacrima",
+    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
+    "source": "Teatro Bertolt Brecht",
+    "venueName": "Teatro Bertolt Brecht — Perugia",
+    "date": "2027-03-05T09:00:00Z",
     "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
@@ -729,31 +621,13 @@
     "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
-    "id": "7607c2ca5d",
-    "title": "Quiet Light",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-03-07T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "541cc7acb8",
-    "title": "Riccardo III",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2027-03-07T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
-    "id": "541cc7acb8",
-    "title": "Riccardo III",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2027-03-07T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
+    "id": "bba3504fec",
+    "title": "POeSIA (e l'invisibile)",
+    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
+    "source": "Teatro Bertolt Brecht",
+    "venueName": "Teatro Bertolt Brecht — Perugia",
+    "date": "2027-03-08T09:00:00Z",
+    "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
     "id": "7586c71c9a",
@@ -810,6 +684,15 @@
     "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
+    "id": "a28c048330",
+    "title": "I Cavalieri Della Mezzaluna",
+    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
+    "source": "Teatro Bertolt Brecht",
+    "venueName": "Teatro Bertolt Brecht — Perugia",
+    "date": "2027-03-15T09:00:00Z",
+    "bookingURL": "https://www.teatrobrecht.it/"
+  },
+  {
     "id": "27ba6440e1",
     "title": "Le Favole Della Saggezza",
     "subtitle": "Aggiornato da Teatro Bertolt Brecht",
@@ -819,22 +702,22 @@
     "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
-    "id": "fc28269f12",
-    "title": "La statua del santo",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-03-17T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+    "id": "57d06c6a0d",
+    "title": "Le Favole Della Saggezza",
+    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
+    "source": "Teatro Bertolt Brecht",
+    "venueName": "Teatro Bertolt Brecht — Perugia",
+    "date": "2027-03-17T09:00:00Z",
+    "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
-    "id": "3420b7cdbb",
-    "title": "Don Chisciotte",
-    "subtitle": "Aggiornato da Teatro di Bevagna",
-    "source": "Teatro di Bevagna",
-    "venueName": "Teatro Francesco Torti — Bevagna",
-    "date": "2027-03-18T19:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
+    "id": "defefaf5c3",
+    "title": "Trappola per Topi",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2027-03-18T20:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
     "id": "4cb4fac783",
@@ -855,15 +738,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "0efaa0ae7f",
-    "title": "100 anni + 1 Dario Fo",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-03-24T19:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
     "id": "0a1f9074bc",
     "title": "La Cena dei Cretini",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -880,15 +754,6 @@
     "venueName": "Teatro Lyrick — Assisi",
     "date": "2027-03-26T20:15:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "02387f065a",
-    "title": "Cuore",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-03-31T18:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
   },
   {
     "id": "a21712f722",
@@ -927,22 +792,13 @@
     "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
-    "id": "be2b2882f9",
-    "title": "Dreamers",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-04-08T18:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "2480544dcd",
-    "title": "Centro Coreografico Nazionale / Aterballetto",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-04-08T18:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+    "id": "275ff640c2",
+    "title": "Circo Miranda",
+    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
+    "source": "Teatro Bertolt Brecht",
+    "venueName": "Teatro Bertolt Brecht — Perugia",
+    "date": "2027-04-08T08:00:00Z",
+    "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
     "id": "b58c053296",
@@ -954,40 +810,13 @@
     "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
-    "id": "758319856c",
-    "title": "Dreamers",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2027-04-11T18:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
-    "id": "49bec68e1d",
-    "title": "Centro Coreografico Nazionale / Aterballetto",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2027-04-11T18:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
-    "id": "758319856c",
-    "title": "Dreamers",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2027-04-11T18:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
-  },
-  {
-    "id": "49bec68e1d",
-    "title": "Centro Coreografico Nazionale / Aterballetto",
-    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
-    "source": "Teatro Nuovo Gian Carlo Menotti",
-    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-    "date": "2027-04-11T18:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
+    "id": "adfdd4493c",
+    "title": "Jekyll & Hide - Il Musical",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2027-04-09T19:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
     "id": "494eaba728",
@@ -999,13 +828,13 @@
     "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
-    "id": "ac57e0a319",
-    "title": "Mine-Haha",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-04-13T18:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+    "id": "f2253c5109",
+    "title": "La Magia Delle Foglie",
+    "subtitle": "Aggiornato da Teatro Bertolt Brecht",
+    "source": "Teatro Bertolt Brecht",
+    "venueName": "Teatro Bertolt Brecht — Perugia",
+    "date": "2027-04-14T08:00:00Z",
+    "bookingURL": "https://www.teatrobrecht.it/"
   },
   {
     "id": "8e12235b7d",
@@ -1015,15 +844,6 @@
     "venueName": "Teatro Lyrick — Assisi",
     "date": "2027-04-15T19:15:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "fed10ba1d5",
-    "title": "Uno, nessuno e centomila",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-04-16T18:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
   },
   {
     "id": "2de57d5e96",
@@ -1044,33 +864,6 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
-    "id": "e81329af0e",
-    "title": "Faun / La morte del cigno / Atto bianco",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2027-04-21T18:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "e81329af0e",
-    "title": "Faun / La morte del cigno / Atto bianco",
-    "subtitle": "Aggiornato da Teatro Politeama Clarici",
-    "source": "Teatro Politeama Clarici",
-    "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2027-04-21T18:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "49a80294dd",
-    "title": "Pillole di me",
-    "subtitle": "Aggiornato da Teatro di Bevagna",
-    "source": "Teatro di Bevagna",
-    "venueName": "Teatro Francesco Torti — Bevagna",
-    "date": "2027-04-22T18:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
-  },
-  {
     "id": "e68c16ffbf",
     "title": "Novella Bella",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -1078,33 +871,6 @@
     "venueName": "Teatro Lyrick — Assisi",
     "date": "2027-04-24T19:15:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
-  },
-  {
-    "id": "93fbf57013",
-    "title": "Dell’amore, della guerra e degli ultimi",
-    "subtitle": "Aggiornato da Auditorium San Domenico",
-    "source": "Auditorium San Domenico",
-    "venueName": "Auditorium San Domenico — Foligno",
-    "date": "2027-04-28T18:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
-  },
-  {
-    "id": "424679ee51",
-    "title": "Cani",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-04-28T18:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
-  },
-  {
-    "id": "93fbf57013",
-    "title": "Dell’amore, della guerra e degli ultimi",
-    "subtitle": "Aggiornato da Auditorium San Domenico",
-    "source": "Auditorium San Domenico",
-    "venueName": "Auditorium San Domenico — Foligno",
-    "date": "2027-04-28T18:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
   },
   {
     "id": "1d206cfff1",
@@ -1125,13 +891,13 @@
     "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
-    "id": "b03d76008a",
-    "title": "Landscape",
-    "subtitle": "Aggiornato da Teatro Morlacchi",
-    "source": "Teatro Morlacchi",
-    "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2027-05-07T18:00:00Z",
-    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+    "id": "329fa277ce",
+    "title": "Rachmaninov - Viaggio nei Paesaggi dell'Anima",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2027-05-02T15:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
     "id": "3fe1bbd7dd",
@@ -1149,6 +915,15 @@
     "source": "Teatro San Carlo",
     "venueName": "Teatro San Carlo — Foligno",
     "date": "2027-05-21T19:00:00Z",
+    "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
+  },
+  {
+    "id": "f5862eb849",
+    "title": "ProTe[M]us",
+    "subtitle": "Aggiornato da Teatro San Carlo",
+    "source": "Teatro San Carlo",
+    "venueName": "Teatro San Carlo — Foligno",
+    "date": "2027-05-28T19:00:00Z",
     "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   }
 ]
