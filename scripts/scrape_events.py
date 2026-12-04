@@ -315,8 +315,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     start_of_today_rome = now_rome.replace(hour=0, minute=0, second=0, microsecond=0)
     hour, minute = extract_time_hm(text)
 
-    explicit_candidates: list[datetime] = []
-
     for m_iso in re.finditer(r"\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b", text):
         a = _to_int(m_iso.group(1))
         m = _to_int(m_iso.group(2))
@@ -324,7 +322,7 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
         if a is not None and m is not None and g is not None and 1 <= m <= 12:
             dt = _resolve_future_rome_dt(g, m, hour, minute, now_rome, start_of_today_rome, explicit_year=a)
             if dt:
-                explicit_candidates.append(dt)
+                return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     for m_num in re.finditer(r"\b(\d{1,2})[./-](\d{1,2})[./-](20\d{2})\b", text):
         g = _to_int(m_num.group(1))
@@ -333,7 +331,7 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
         if g is not None and m is not None and a is not None and 1 <= m <= 12:
             dt = _resolve_future_rome_dt(g, m, hour, minute, now_rome, start_of_today_rome, explicit_year=a)
             if dt:
-                explicit_candidates.append(dt)
+                return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     for m_it in re.finditer(
         rf"\b(\d{{1,2}})(?:\s*(?:-|–|—|/|e)\s*\d{{1,2}})?\s+{MONTH_RE}(?:\s+(20\d{{2}}))?\b",
@@ -345,7 +343,7 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
         if g is not None and mese_key in MESI_IT:
             dt = _resolve_future_rome_dt(g, MESI_IT[mese_key], hour, minute, now_rome, start_of_today_rome, explicit_year=exp_year)
             if dt:
-                explicit_candidates.append(dt)
+                return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     for m_mf in re.finditer(rf"\b{MONTH_RE}\b\s*\|?\s*([0-9,\s–—/ore.]+)", text):
         mese_key = m_mf.group(1)
@@ -357,12 +355,8 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
             if g is not None:
                 dt = _resolve_future_rome_dt(g, MESI_IT[mese_key], hour, minute, now_rome, start_of_today_rome)
                 if dt:
-                    explicit_candidates.append(dt)
+                    return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    if explicit_candidates:
-        return min(explicit_candidates).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-    short_candidates: list[datetime] = []
     for m_short in re.finditer(r"\b(\d{1,2})[./](\d{1,2})\b", text):
         g = _to_int(m_short.group(1))
         m = _to_int(m_short.group(2))
@@ -372,15 +366,13 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
             continue
         dt = _resolve_season_short_dt(g, m, hour, minute, now_rome, start_of_today_rome)
         if dt and dt.date() != now_rome.date():
-            short_candidates.append(dt)
-
-    if short_candidates:
-        return min(short_candidates).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     return None
 
 
-def get_card_context(element, page_url: str = "") -> tuple[str, str, str]:
+def get_strict_card_text(element) -> tuple[str, str]:
+    """Restituisce (testo_singola_card, testo_per_sala) senza mischiare card adiacenti."""
     own_text = " ".join(element.get_text(" ", strip=True).split())
     if hasattr(element, "get"):
         for attr in ("aria-label", "title", "alt"):
@@ -388,38 +380,21 @@ def get_card_context(element, page_url: str = "") -> tuple[str, str, str]:
             if val and val.lower() not in own_text.lower():
                 own_text = f"{own_text} {val}".strip()
 
-    href = (element.get("href") or "") if hasattr(element, "get") else ""
-    card_parts: list[str] = [own_text, href]
-    broad_parts: list[str] = [own_text, href]
-    venue_parts: list[str] = [own_text, href]
-
-    is_tsu = "teatrostabile.umbria.it" in page_url
-    max_parents = 6 if is_tsu else 5
-    max_broad = 1600 if is_tsu else 1400
-
-    for sib in (element.find_previous_sibling(), element.find_next_sibling()):
-        if sib and hasattr(sib, "get_text"):
-            txt = " ".join(sib.get_text(" ", strip=True).split())
-            if txt and len(txt) < 400:
-                card_parts.append(txt)
-                broad_parts.append(txt)
-                venue_parts.append(txt)
+    card_text = own_text
+    venue_parts: list[str] = [own_text]
 
     parents = element.find_parents(["article", "li", "tr", "section", "div"])
-    for container in parents[:max_parents]:
+    for container in parents[:6]:
         headings_inside = container.find_all(["h1", "h2", "h3", "h4"])
+        c_txt = " ".join(container.get_text(" ", strip=True).split())
+        if len(headings_inside) <= 1 and len(c_txt) <= 900:
+            card_text = c_txt
+        if len(headings_inside) <= 2 and len(c_txt) <= 3000:
+            venue_parts.append(c_txt)
         if len(headings_inside) > 2:
             break
 
-        c_txt = " ".join(container.get_text(" ", strip=True).split())
-        if 10 <= len(c_txt) <= 900 and len(card_parts) <= 4:
-            card_parts.append(c_txt)
-        if len(c_txt) <= max_broad:
-            broad_parts.append(c_txt)
-        if len(c_txt) <= 4500:
-            venue_parts.append(c_txt)
-
-    return " ".join(card_parts), " ".join(broad_parts), " ".join(venue_parts)
+    return card_text, " ".join(venue_parts)
 
 
 def is_date_only_title(lower: str) -> bool:
@@ -483,10 +458,8 @@ def resolve_venue_for_tsu(default_url: str, venue_hint_text: str, src: dict) -> 
 def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url: str = "") -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
     found: list[dict] = []
-    seen_keys: set[tuple[str, str]] = set()
-    seen_titles: set[tuple[str, str]] = set()
+    seen_keys: set[tuple[str, str, str]] = set()
     seen_nodes: set[tuple[int, str]] = set()
-    per_date_count: dict[tuple[str, str], int] = {}
 
     default_url = page_url or (src.get("urls")[0] if src.get("urls") else src.get("url", ""))
 
@@ -520,37 +493,20 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
             continue
         seen_nodes.add(node_key)
 
-        card_text, broad_text, venue_hint_text = get_card_context(el, default_url)
+        card_text, venue_hint_text = get_strict_card_text(el)
+        iso_date = extract_future_iso_date(card_text, now_utc)
+        if not iso_date:
+            continue
 
         if "foligno-26-27" in default_url or "spoleto" in default_url:
             resolved_source, resolved_venue = resolve_venue_for_tsu(default_url, venue_hint_text, src)
         else:
             resolved_source, resolved_venue = src["source"], src["venueName"]
 
-        iso_date = extract_future_iso_date(card_text, now_utc)
-        if not iso_date:
-            iso_date = extract_future_iso_date(broad_text, now_utc)
-        if not iso_date:
-            continue
-
-        date_bucket = (resolved_source, iso_date)
-        if per_date_count.get(date_bucket, 0) >= 1 and title.isupper() and len(title.split()) <= 3:
-            continue
-        if per_date_count.get(date_bucket, 0) >= 5:
-            continue
-
-        norm_title = re.sub(r"[^a-z0-9]+", "", lower_title)
-        title_key = (resolved_source, norm_title)
-        if title_key in seen_titles:
-            continue
-        seen_titles.add(title_key)
-
-        key = (resolved_source, title, iso_date)
+        key = (resolved_source, lower_title, iso_date)
         if key in seen_keys:
             continue
         seen_keys.add(key)
-
-        per_date_count[date_bucket] = per_date_count.get(date_bucket, 0) + 1
 
         found.append(
             {
