@@ -55,19 +55,19 @@ SOURCES = [
         "source": "Teatro Nuovo Gian Carlo Menotti",
         "city": "Spoleto",
         "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
-        "urls": ["https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
+        "urls": ["https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
     },
     {
         "source": "Teatro Caio Melisso",
         "city": "Spoleto",
         "venueName": "Teatro Caio Melisso – Carla Fendi — Spoleto",
-        "urls": ["https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
+        "urls": ["https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"],
     },
     {
         "source": "Auditorium San Domenico",
         "city": "Foligno",
         "venueName": "Auditorium San Domenico — Foligno",
-        "urls": ["https://teatrostabile.umbria.it/citta-tsu/foligno-26-27/"],
+        "urls": ["https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"],
     },
 ]
 
@@ -223,7 +223,10 @@ def make_id(source_name: str, title: str, iso_date: str) -> str:
 def clean_title_text(raw: str) -> str:
     text = re.sub(r"([A-Za-zÀ-ÖØ-öø-ÿ]{2,})-\s+([a-zà-öø-ÿ]{2,})", r"\1\2", raw)
     text = re.sub(r"^\s*-\s+", "", text)
-    return " ".join(text.split()).strip()
+    text = " ".join(text.split()).strip()
+    if text.isupper() and len(text) > 4:
+        return text.title()
+    return text
 
 
 def extract_time_hm(text: str, default_hm: tuple[int, int] = (21, 0)) -> tuple[int, int]:
@@ -278,10 +281,12 @@ def _resolve_future_rome_dt(
         dt = _build_rome_dt(explicit_year, month, day, hour, minute)
         return dt if (dt and dt >= start_of_today_rome) else None
 
-    year = now_rome.year if month >= now_rome.month else now_rome.year + 1
+    if now_rome.month >= 8:
+        year = now_rome.year if month >= 8 else now_rome.year + 1
+    else:
+        year = now_rome.year if month <= 7 else now_rome.year - 1
+
     dt = _build_rome_dt(year, month, day, hour, minute)
-    if dt and dt < start_of_today_rome:
-        dt = _build_rome_dt(year + 1, month, day, hour, minute)
     return dt if (dt and dt >= start_of_today_rome) else None
 
 
@@ -313,7 +318,7 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
         if dt:
             explicit_candidates.append(dt)
 
-    for m_mf in re.finditer(rf"\b{MONTH_RE}\b\s*\|?\s*([0-9,\s|>ore:.-]{{1,40}})", text):
+    for m_mf in re.finditer(rf"\b{MONTH_RE}\b\s*\|?\s*([0-9,\s|>ore:.-]{{1,45}})", text):
         mese = MESI_IT[m_mf.group(1)]
         days_part = re.split(r"\bore\b", m_mf.group(2), maxsplit=1)[0]
         for d_str in re.findall(r"\b(\d{1,2})\b", days_part):
@@ -343,19 +348,20 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
 
 def get_card_context(element, page_url: str = "") -> tuple[str, str, str]:
     own_text = " ".join(element.get_text(" ", strip=True).split())
-    card_parts: list[str] = [own_text]
-    broad_parts: list[str] = [own_text]
-    venue_parts: list[str] = [own_text]
+    href = (element.get("href") or "") if hasattr(element, "get") else ""
+    card_parts: list[str] = [own_text, href]
+    broad_parts: list[str] = [own_text, href]
+    venue_parts: list[str] = [own_text, href]
 
     is_tsu = "teatrostabile.umbria.it" in page_url
     is_bevagna = "teatrotortibevagna.it" in page_url
-    max_parents = 10 if is_tsu else 7
-    max_broad = 5500 if is_tsu else (3200 if is_bevagna else 2400)
+    max_parents = 12 if is_tsu else 7
+    max_broad = 6500 if is_tsu else (3800 if is_bevagna else 2400)
 
     for sib in (element.find_previous_sibling(), element.find_next_sibling()):
         if sib and hasattr(sib, "get_text"):
             txt = " ".join(sib.get_text(" ", strip=True).split())
-            if txt and len(txt) < 600:
+            if txt and len(txt) < 700:
                 card_parts.append(txt)
                 broad_parts.append(txt)
                 venue_parts.append(txt)
@@ -363,11 +369,11 @@ def get_card_context(element, page_url: str = "") -> tuple[str, str, str]:
     parents = element.find_parents(["article", "li", "tr", "section", "div"])
     for container in parents[:max_parents]:
         c_txt = " ".join(container.get_text(" ", strip=True).split())
-        if len(card_parts) == 1 and 10 <= len(c_txt) <= 1600:
+        if len(card_parts) <= 2 and 10 <= len(c_txt) <= 1800:
             card_parts.append(c_txt)
         if len(c_txt) < max_broad:
             broad_parts.append(c_txt)
-        if len(c_txt) < 6500:
+        if len(c_txt) < 7500:
             venue_parts.append(c_txt)
 
     return " ".join(card_parts), " ".join(broad_parts), " ".join(venue_parts)
