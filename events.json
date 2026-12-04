@@ -1,47 +1,272 @@
 [
   {
-    "id": "clarici-prossimamente-2026",
-    "title": "Programmazione Sale Clarici",
-    "subtitle": "Teatro Politeama Clarici",
+    "id": "324747c523",
+    "title": "Lu Santo Jullàre Françesco",
+    "subtitle": "Aggiornato da Teatro Politeama Clarici",
     "source": "Teatro Politeama Clarici",
     "venueName": "Teatro Politeama Clarici — Foligno",
-    "date": "2026-12-10T20:00:00Z",
-    "bookingURL": "https://www.cinemaclarici.it/"
+    "date": "2026-12-09T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
   },
   {
-    "id": "brecht-stagione-2026",
-    "title": "Stagione Teatrale Bertolt Brecht",
-    "subtitle": "Teatro Bertolt Brecht",
-    "source": "Teatro Bertolt Brecht",
-    "venueName": "Teatro Bertolt Brecht — Perugia",
-    "date": "2026-12-12T20:00:00Z",
-    "bookingURL": "https://www.teatrobrecht.it/"
+    "id": "06b707f50c",
+    "title": "Natale Acido",
+    "subtitle": "Aggiornato da Teatro Politeama Clarici",
+    "source": "Teatro Politeama Clarici",
+    "venueName": "Teatro Politeama Clarici — Foligno",
+    "date": "2026-12-09T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
   },
   {
-    "id": "morlacchi-stagione-2026",
-    "title": "Stagione Teatrale Morlacchi",
-    "subtitle": "Teatro Morlacchi",
+    "id": "34f572c816",
+    "title": "Closer",
+    "subtitle": "Aggiornato da Teatro Politeama Clarici",
+    "source": "Teatro Politeama Clarici",
+    "venueName": "Teatro Politeama Clarici — Foligno",
+    "date": "2026-12-09T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
+  },
+  {
+    "id": "ca385c529e",
+    "title": "Sette a Tebe",
+    "subtitle": "Aggiornato da Teatro Politeama Clarici",
+    "source": "Teatro Politeama Clarici",
+    "venueName": "Teatro Politeama Clarici — Foligno",
+    "date": "2026-12-09T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
+  },
+  {
+    "id": "c1a939a374",
+    "title": "Benvenuti in casa Esposito",
+    "subtitle": "Aggiornato da Teatro Politeama Clarici",
+    "source": "Teatro Politeama Clarici",
+    "venueName": "Teatro Politeama Clarici — Foligno",
+    "date": "2026-12-09T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
+  },
+  {
+    "id": "97bee90371",
+    "title": "Oscar",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
     "source": "Teatro Morlacchi",
     "venueName": "Teatro Morlacchi — Perugia",
-    "date": "2026-12-15T20:00:00Z",
-    "bookingURL": "https://teatrostabile.umbria.it/teatro/teatro-morlacchi/"
+    "date": "2026-12-09T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
   },
   {
-    "id": "sancarlo-anna-karenina-2026",
-    "title": "Anna Karenina",
-    "subtitle": "Stagione Teatro San Carlo",
-    "source": "Teatro San Carlo",
-    "venueName": "Teatro San Carlo — Foligno",
-    "date": "2026-12-18T20:00:00Z",
-    "bookingURL": "https://www.teatrosancarlofoligno.it/"
+    "id": "c76361c604",
+    "title": "Dido and Aeneas",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-09T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
   },
   {
-    "id": "bevagna-torti-2027",
-    "title": "Stagione Teatrale 26/27",
-    "subtitle": "Teatro Francesco Torti",
+    "id": "aa95cd2cc5",
+    "title": "Metadietro",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-09T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "0f1c17e82e",
+    "title": "Oltre",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-09T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "a6a30caa58",
+    "title": "Lu Santo Jullàre Françesco",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-09T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "6f74a0698e",
+    "title": "Lu Santo Jullàre Françesco",
+    "subtitle": "Aggiornato da Auditorium San Domenico",
+    "source": "Auditorium San Domenico",
+    "venueName": "Auditorium San Domenico — Foligno",
+    "date": "2026-12-09T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
+  },
+  {
+    "id": "9f69f1af2f",
+    "title": "Natale Acido",
+    "subtitle": "Aggiornato da Auditorium San Domenico",
+    "source": "Auditorium San Domenico",
+    "venueName": "Auditorium San Domenico — Foligno",
+    "date": "2026-12-09T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
+  },
+  {
+    "id": "8c5c666a91",
+    "title": "Closer",
+    "subtitle": "Aggiornato da Auditorium San Domenico",
+    "source": "Auditorium San Domenico",
+    "venueName": "Auditorium San Domenico — Foligno",
+    "date": "2026-12-09T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
+  },
+  {
+    "id": "5ef34c9466",
+    "title": "Sette a Tebe",
+    "subtitle": "Aggiornato da Auditorium San Domenico",
+    "source": "Auditorium San Domenico",
+    "venueName": "Auditorium San Domenico — Foligno",
+    "date": "2026-12-09T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
+  },
+  {
+    "id": "0d278d630e",
+    "title": "Benvenuti in casa Esposito",
+    "subtitle": "Aggiornato da Auditorium San Domenico",
+    "source": "Auditorium San Domenico",
+    "venueName": "Auditorium San Domenico — Foligno",
+    "date": "2026-12-09T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
+  },
+  {
+    "id": "ed7096924c",
+    "title": "Clitemnestra",
+    "subtitle": "Aggiornato da Teatro di Bevagna",
     "source": "Teatro di Bevagna",
     "venueName": "Teatro Francesco Torti — Bevagna",
-    "date": "2027-02-07T17:00:00Z",
-    "bookingURL": "https://teatrotortibevagna.it/"
+    "date": "2026-12-12T19:00:00Z",
+    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
+  },
+  {
+    "id": "7d0a564dc7",
+    "title": "Donna non rieducabile",
+    "subtitle": "Aggiornato da Teatro di Bevagna",
+    "source": "Teatro di Bevagna",
+    "venueName": "Teatro Francesco Torti — Bevagna",
+    "date": "2026-12-12T19:00:00Z",
+    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
+  },
+  {
+    "id": "4dc94d9b98",
+    "title": "Poveri cristi",
+    "subtitle": "Aggiornato da Teatro di Bevagna",
+    "source": "Teatro di Bevagna",
+    "venueName": "Teatro Francesco Torti — Bevagna",
+    "date": "2026-12-12T19:00:00Z",
+    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
+  },
+  {
+    "id": "8eff40e3fd",
+    "title": "Elizabeth I",
+    "subtitle": "Aggiornato da Teatro di Bevagna",
+    "source": "Teatro di Bevagna",
+    "venueName": "Teatro Francesco Torti — Bevagna",
+    "date": "2026-12-12T19:00:00Z",
+    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
+  },
+  {
+    "id": "60d73fe811",
+    "title": "Paolo Rosini e Giulia Spattini",
+    "subtitle": "Aggiornato da Teatro di Bevagna",
+    "source": "Teatro di Bevagna",
+    "venueName": "Teatro Francesco Torti — Bevagna",
+    "date": "2026-12-12T19:00:00Z",
+    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
+  },
+  {
+    "id": "4d11f02e73",
+    "title": "Gaber – Mi fa male il mondo",
+    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
+    "source": "Teatro Nuovo Gian Carlo Menotti",
+    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
+    "date": "2026-12-19T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
+  },
+  {
+    "id": "4a7fa50a1c",
+    "title": "L’Amante",
+    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
+    "source": "Teatro Nuovo Gian Carlo Menotti",
+    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
+    "date": "2026-12-19T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
+  },
+  {
+    "id": "82be0ea943",
+    "title": "Lu Santo Jullàre Françesco",
+    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
+    "source": "Teatro Nuovo Gian Carlo Menotti",
+    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
+    "date": "2026-12-19T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
+  },
+  {
+    "id": "d388d9a348",
+    "title": "Il medico dei pazzi",
+    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
+    "source": "Teatro Nuovo Gian Carlo Menotti",
+    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
+    "date": "2026-12-19T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
+  },
+  {
+    "id": "ee05c4a8b5",
+    "title": "Il sergente nella neve",
+    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
+    "source": "Teatro Nuovo Gian Carlo Menotti",
+    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
+    "date": "2026-12-19T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
+  },
+  {
+    "id": "e328b56f0f",
+    "title": "Gaber – Mi fa male il mondo",
+    "subtitle": "Aggiornato da Teatro Caio Melisso",
+    "source": "Teatro Caio Melisso",
+    "venueName": "Teatro Caio Melisso – Carla Fendi — Spoleto",
+    "date": "2026-12-19T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
+  },
+  {
+    "id": "020e4695bd",
+    "title": "L’Amante",
+    "subtitle": "Aggiornato da Teatro Caio Melisso",
+    "source": "Teatro Caio Melisso",
+    "venueName": "Teatro Caio Melisso – Carla Fendi — Spoleto",
+    "date": "2026-12-19T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
+  },
+  {
+    "id": "900dfd9787",
+    "title": "Lu Santo Jullàre Françesco",
+    "subtitle": "Aggiornato da Teatro Caio Melisso",
+    "source": "Teatro Caio Melisso",
+    "venueName": "Teatro Caio Melisso – Carla Fendi — Spoleto",
+    "date": "2026-12-19T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
+  },
+  {
+    "id": "744d82afd4",
+    "title": "Il medico dei pazzi",
+    "subtitle": "Aggiornato da Teatro Caio Melisso",
+    "source": "Teatro Caio Melisso",
+    "venueName": "Teatro Caio Melisso – Carla Fendi — Spoleto",
+    "date": "2026-12-19T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
+  },
+  {
+    "id": "96f62c9fd0",
+    "title": "Il sergente nella neve",
+    "subtitle": "Aggiornato da Teatro Caio Melisso",
+    "source": "Teatro Caio Melisso",
+    "venueName": "Teatro Caio Melisso – Carla Fendi — Spoleto",
+    "date": "2026-12-19T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
   }
 ]
