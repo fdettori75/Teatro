@@ -329,4 +329,199 @@ def get_card_context(element, page_url: str = "") -> tuple[str, str]:
     parents = element.find_parents(["article", "li", "tr", "div"])
     for container in parents[:4]:
         c_txt = " ".join(container.get_text(" ", strip=True).split())
-        if len(card_
+        if len(card_parts) == 1 and 10 <= len(c_txt) <= 950:
+            card_parts.append(c_txt)
+        if len(c_txt) < 1600:
+            broad_parts.append(c_txt)
+            break
+
+    is_tsu = "teatrostabile.umbria.it" in page_url
+    card_text = " ".join(card_parts)
+    broad_text = " ".join(broad_parts) if not is_tsu else card_text
+    return card_text, broad_text
+
+
+def is_date_only_title(lower: str) -> bool:
+    stripped = re.sub(rf"\b{WEEKDAYS_RE}\b", " ", lower)
+    stripped = re.sub(rf"\b{MONTH_RE}\b", " ", stripped)
+    stripped = re.sub(r"\b(ore|alle|e|ed|al|alla|ai|alle|del|della|delle|il|lo|la|i|gli|le)\b", " ", stripped)
+    stripped = re.sub(r"[\d./:–—|,-]+", " ", stripped)
+    return len(" ".join(stripped.split())) == 0
+
+
+def is_valid_title(title: str) -> bool:
+    if len(title) < 4 or len(title) > 95:
+        return False
+    if "@" in title or "+39" in title or re.fullmatch(r"[\d\s./:-]+", title):
+        return False
+
+    lower = " ".join(title.lower().split())
+    if lower in SKIP_EXACT or is_date_only_title(lower):
+        return False
+    if re.fullmatch(r"[a-zàèéìòù\s]+\s+\d{2}[-/]\d{2}(?:[-/]\d{2,4})?", lower):
+        return False
+    if any(bad in lower for bad in BAD_TITLE_PHRASES):
+        return False
+    if (
+        lower.startswith(("in ", "ore "))
+        or lower.startswith(CREDIT_PREFIXES)
+        or lower.endswith((" in", " di", " del", " della", " con", " per"))
+    ):
+        return False
+    return True
+
+
+def resolve_venue_for_tsu(default_url: str, card_text: str, src: dict) -> tuple[str, str]:
+    lower_card = card_text.lower()
+
+    if "foligno-26-27" in default_url:
+        has_clarici = "clarici" in lower_card
+        has_san_domenico = "san domenico" in lower_card or "auditorium" in lower_card
+        if has_clarici and not has_san_domenico:
+            return "Teatro Politeama Clarici", "Teatro Politeama Clarici — Foligno"
+        if has_san_domenico and not has_clarici:
+            return "Auditorium San Domenico", "Auditorium San Domenico — Foligno"
+        return "", ""
+
+    if "spoleto" in default_url:
+        has_menotti = "menotti" in lower_card
+        has_melisso = "melisso" in lower_card or "fendi" in lower_card
+        if has_menotti and not has_melisso:
+            return "Teatro Nuovo Gian Carlo Menotti", "Teatro Nuovo Gian Carlo Menotti — Spoleto"
+        if has_melisso and not has_menotti:
+            return "Teatro Caio Melisso", "Teatro Caio Melisso – Carla Fendi — Spoleto"
+        return "", ""
+
+    return src["source"], src["venueName"]
+
+
+def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url: str = "") -> list[dict]:
+    soup = BeautifulSoup(html, "html.parser")
+    found: list[dict] = []
+    seen_keys: set[tuple[str, str]] = set()
+    seen_titles: set[tuple[str, str]] = set()
+    seen_nodes: set[tuple[int, str]] = set()
+    per_date_count: dict[tuple[str, str], int] = {}
+
+    default_url = page_url or (src.get("urls")[0] if src.get("urls") else src.get("url", ""))
+
+    for el in soup.find_all(["h1", "h2", "h3", "h4", "a", "strong"]):
+        if el.find_parent(["header", "nav", "footer"]):
+            continue
+
+        if el.name == "a":
+            href = (el.get("href") or "").strip().lower()
+            if href.startswith(("mailto:", "tel:", "#")) or any(
+                s in href for s in ("facebook.com", "instagram.com", "youtube.com", "ticketone.it", "ticketitalia.it")
+            ):
+                continue
+
+        if el.name == "strong" and el.find_parent(["h1", "h2", "h3", "h4", "a"]):
+            continue
+
+        title = clean_title_text(el.get_text(" ", strip=True))
+        if not is_valid_title(title):
+            continue
+
+        lower_title = " ".join(title.lower().split())
+        node_key = (id(el.parent), lower_title)
+        if node_key in seen_nodes:
+            continue
+        seen_nodes.add(node_key)
+
+        card_text, broad_text = get_card_context(el, default_url)
+
+        if "foligno-26-27" in default_url or "spoleto" in default_url:
+            resolved_source, resolved_venue = resolve_venue_for_tsu(default_url, card_text, src)
+            if not resolved_source or resolved_source != src["source"]:
+                continue
+        else:
+            resolved_source, resolved_venue = src["source"], src["venueName"]
+
+        iso_date = extract_future_iso_date(card_text, now_utc) or extract_future_iso_date(broad_text, now_utc)
+        if not iso_date:
+            continue
+
+        date_bucket = (resolved_source, iso_date)
+        if per_date_count.get(date_bucket, 0) >= 1 and title.isupper() and len(title.split()) <= 3:
+            continue
+        if per_date_count.get(date_bucket, 0) >= 5:
+            continue
+
+        norm_title = re.sub(r"[^a-z0-9]+", "", lower_title)
+        title_key = (resolved_source, norm_title)
+        if title_key in seen_titles:
+            continue
+        seen_titles.add(title_key)
+
+        key = (resolved_source, title, iso_date)
+        if key in seen_keys:
+            continue
+        seen_keys.add(key)
+
+        per_date_count[date_bucket] = per_date_count.get(date_bucket, 0) + 1
+
+        found.append(
+            {
+                "id": make_id(resolved_source, title, iso_date),
+                "title": title,
+                "subtitle": f"Aggiornato da {resolved_source}",
+                "source": resolved_source,
+                "venueName": resolved_venue,
+                "date": iso_date,
+                "bookingURL": default_url,
+            }
+        )
+
+    found.sort(key=lambda item: item["date"])
+    return found
+
+
+def main() -> None:
+    now_utc = datetime.now(timezone.utc)
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        )
+    }
+    collected: list[dict] = []
+
+    with httpx.Client(timeout=15.0, follow_redirects=True, headers=headers) as client:
+        for src in SOURCES:
+            target_urls = src.get("urls") or ([src["url"]] if src.get("url") else [])
+            parsed_all: list[dict] = []
+
+            for page_url in target_urls:
+                try:
+                    resp = client.get(page_url)
+                    resp.raise_for_status()
+                    page_items = parse_candidates_from_html(resp.text, src, now_utc, page_url)
+                    for item in page_items:
+                        item["bookingURL"] = page_url
+                    parsed_all.extend(page_items)
+                    print(f"[OK] {src['source']} ({page_url}): {len(page_items)} eventi futuri estratti")
+                except Exception as exc:
+                    print(f"[WARN] {src['source']} errore ({page_url}): {exc}")
+
+            seen_ids: set[str] = set()
+            for item in parsed_all:
+                ev_id = item.get("id", "")
+                if ev_id and ev_id not in seen_ids:
+                    seen_ids.add(ev_id)
+                    collected.append(item)
+
+    if not collected:
+        collected = FALLBACK_EVENTS
+
+    collected.sort(key=lambda item: str(item.get("date", "")))
+
+    OUTPUT_PATH.write_text(
+        json.dumps(collected, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"Scritti {len(collected)} eventi in {OUTPUT_PATH}")
+
+
+if __name__ == "__main__":
+    main()
