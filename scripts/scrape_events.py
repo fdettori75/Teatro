@@ -166,7 +166,9 @@ SKIP_EXACT = {
     "spettacolo teatrale", "teatro caio melisso", "auditorium san domenico",
     "teatro politeama clarici", "teatro nuovo gian carlo menotti",
     "teatro francesco torti", "teatro morlacchi", "teatro bertolt brecht",
-    "teatro san carlo", "teatro lyrick",
+    "teatro san carlo", "teatro lyrick", "politeama clarici",
+    "perugia 26-27", "spoleto 26-27", "foligno 26-27", "bevagna 26-27",
+    "perugia 2026-2027", "spoleto 2026-2027", "foligno 2026-2027", "bevagna 2026-2027",
 }
 
 BAD_TITLE_PHRASES = (
@@ -204,6 +206,14 @@ def make_id(source_name: str, title: str, iso_date: str) -> str:
     return hashlib.sha1(f"{source_name}:{title}:{iso_date}".encode("utf-8")).hexdigest()[:10]
 
 
+def clean_title_text(raw: str) -> str:
+    # Ricompone sillabe spezzate a capo tipo "Fra- nçesco" -> "Françesco"
+    text = re.sub(r"([A-Za-zÀ-ÖØ-öø-ÿ]{2,})-\s+([a-zà-öø-ÿ]{2,})", r"\1\2", raw)
+    # Rimuove trattini isolati seguiti da spazio ("- Titolo" -> "Titolo")
+    text = re.sub(r"^\s*-\s+", "", text)
+    return " ".join(text.split()).strip()
+
+
 def extract_time_hm(text: str, default_hm: tuple[int, int] = (21, 0)) -> tuple[int, int]:
     m_pref = re.search(r"(?:\bore\b|\balle\b|\bh\.?)\s*(\d{1,2})[:.](\d{2})", text, re.IGNORECASE)
     if m_pref:
@@ -214,12 +224,6 @@ def extract_time_hm(text: str, default_hm: tuple[int, int] = (21, 0)) -> tuple[i
     m_colon = re.search(r"\b([01]?\d|2[0-3]):([0-5]\d)\b", text)
     if m_colon:
         return int(m_colon.group(1)), int(m_colon.group(2))
-
-    m_dot = re.search(r"\b([01]?\d|2[0-3])\.([0-5]\d)\b", text)
-    if m_dot:
-        h, m = int(m_dot.group(1)), int(m_dot.group(2))
-        if not (1 <= h <= 31 and 1 <= m <= 12 and "ore" not in text.lower()):
-            return h, m
 
     return default_hm
 
@@ -259,14 +263,15 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     start_of_today_rome = now_rome.replace(hour=0, minute=0, second=0, microsecond=0)
     hour, minute = extract_time_hm(text)
 
-    candidates: list[datetime] = []
+    # Priorità 1: date esplicite complete o testuali ("18/12/2026", "18 dicembre", "gennaio | 22, 23")
+    explicit_candidates: list[datetime] = []
 
     for m_num in re.finditer(r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b", text):
         g, m, a = int(m_num.group(1)), int(m_num.group(2)), int(m_num.group(3))
         if 1 <= m <= 12:
             dt = _resolve_future_rome_dt(g, m, hour, minute, now_rome, start_of_today_rome, explicit_year=a)
             if dt:
-                candidates.append(dt)
+                explicit_candidates.append(dt)
 
     for m_it in re.finditer(
         rf"\b(\d{{1,2}})(?:\s*(?:-|–|—|/|e)\s*\d{{1,2}})?\s+{MONTH_RE}(?:\s+(20\d{{2}}))?\b",
@@ -277,239 +282,51 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
         exp_year = int(m_it.group(3)) if m_it.group(3) else None
         dt = _resolve_future_rome_dt(g, mese, hour, minute, now_rome, start_of_today_rome, explicit_year=exp_year)
         if dt:
-            candidates.append(dt)
+            explicit_candidates.append(dt)
 
-    for m_mf in re.finditer(rf"\b{MONTH_RE}\b\s*\|?\s*([0-9,\s|ore:.-]{{1,45}})", text):
+    for m_mf in re.finditer(rf"\b{MONTH_RE}\b\s*\|?\s*([0-9,\s|ore:.-]{{1,35}})", text):
         mese = MESI_IT[m_mf.group(1)]
         days_part = re.split(r"\bore\b", m_mf.group(2), maxsplit=1)[0]
         for d_str in re.findall(r"\b(\d{1,2})\b", days_part):
             dt = _resolve_future_rome_dt(int(d_str), mese, hour, minute, now_rome, start_of_today_rome)
             if dt:
-                candidates.append(dt)
+                explicit_candidates.append(dt)
 
+    if explicit_candidates:
+        return min(explicit_candidates).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # Priorità 2: formato breve card TSU "GG.MM" o "GG/MM" (es. "09.12")
+    short_candidates: list[datetime] = []
     for m_short in re.finditer(r"\b(\d{1,2})[./](\d{1,2})\b", text):
         g, m = int(m_short.group(1)), int(m_short.group(2))
         if not (1 <= m <= 12 and 1 <= g <= 31):
             continue
-        if g in (25, 26, 27, 28) and m in (26, 27, 28, 29):
+        if (g, m) in {(25, 26), (26, 27), (27, 28), (20, 26), (20, 27)}:
             continue
         dt = _resolve_future_rome_dt(g, m, hour, minute, now_rome, start_of_today_rome)
         if dt:
-            candidates.append(dt)
+            short_candidates.append(dt)
 
-    if not candidates:
-        return None
+    if short_candidates:
+        return min(short_candidates).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    return min(candidates).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return None
 
 
-def get_context_text(element, page_url: str = "") -> str:
-    parts: list[str] = [element.get_text(" ", strip=True)]
-    is_tsu_or_bevagna = "teatrostabile.umbria.it" in page_url or "teatrotortibevagna.it" in page_url
-    max_container_len = 5000 if is_tsu_or_bevagna else 1800
+def get_card_context(element, page_url: str = "") -> tuple[str, str]:
+    """Restituisce (card_text, broad_text) dando priorità alla singola card TSU."""
+    own_text = " ".join(element.get_text(" ", strip=True).split())
+    card_parts: list[str] = [own_text]
+    broad_parts: list[str] = [own_text]
 
     for sib in (element.find_previous_sibling(), element.find_next_sibling()):
         if sib and hasattr(sib, "get_text"):
             txt = " ".join(sib.get_text(" ", strip=True).split())
-            if txt and len(txt) < 700:
-                parts.append(txt)
+            if txt and len(txt) < 350:
+                card_parts.append(txt)
+                broad_parts.append(txt)
 
-    parents = element.find_parents(["article", "li", "tr", "section", "div"])
-    for idx, container in enumerate(parents[:5]):
-        if idx == 0:
-            for sub in container.find_all(["time", "span", "p", "small", "div", "a"], limit=40):
-                s_txt = " ".join(sub.get_text(" ", strip=True).split())
-                if 2 <= len(s_txt) <= 220 and any(ch.isdigit() for ch in s_txt):
-                    parts.append(s_txt)
+    parents = element.find_parents(["article", "li", "tr", "div"])
+    for container in parents[:4]:
         c_txt = " ".join(container.get_text(" ", strip=True).split())
-        if len(c_txt) < max_container_len:
-            parts.append(c_txt)
-            if not is_tsu_or_bevagna:
-                break
-
-    return " ".join(parts)
-
-
-def is_date_only_title(lower: str) -> bool:
-    stripped = re.sub(rf"\b{WEEKDAYS_RE}\b", " ", lower)
-    stripped = re.sub(rf"\b{MONTH_RE}\b", " ", stripped)
-    stripped = re.sub(r"\b(ore|alle|e|ed|al|alla|ai|alle|del|della|delle|il|lo|la|i|gli|le)\b", " ", stripped)
-    stripped = re.sub(r"[\d./:–—|,-]+", " ", stripped)
-    return len(" ".join(stripped.split())) == 0
-
-
-def is_valid_title(title: str) -> bool:
-    if len(title) < 4 or len(title) > 95:
-        return False
-    if "@" in title or "+39" in title or re.fullmatch(r"[\d\s./:-]+", title):
-        return False
-
-    lower = " ".join(title.lower().split())
-    if lower in SKIP_EXACT or is_date_only_title(lower):
-        return False
-    if any(bad in lower for bad in BAD_TITLE_PHRASES):
-        return False
-    if (
-        lower.startswith(("in ", "ore "))
-        or lower.startswith(CREDIT_PREFIXES)
-        or lower.endswith((" in", " di", " del", " della", " con", " per"))
-    ):
-        return False
-    return True
-
-
-def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url: str = "") -> list[dict]:
-    soup = BeautifulSoup(html, "html.parser")
-    found: list[dict] = []
-    seen_keys: set[tuple[str, str]] = set()
-    seen_titles: set[tuple[str, str]] = set()
-    seen_nodes: set[tuple[int, str]] = set()
-    per_date_count: dict[tuple[str, str], int] = {}
-
-    default_url = page_url or (src.get("urls")[0] if src.get("urls") else src.get("url", ""))
-
-    for el in soup.find_all(["h1", "h2", "h3", "h4", "a", "strong"]):
-        if el.find_parent(["header", "nav", "footer"]):
-            continue
-
-        if el.name == "a":
-            href = (el.get("href") or "").strip().lower()
-            if href.startswith(("mailto:", "tel:", "#")) or any(
-                s in href for s in ("facebook.com", "instagram.com", "youtube.com", "ticketone.it", "ticketitalia.it")
-            ):
-                continue
-
-        if el.name == "strong" and el.find_parent(["h1", "h2", "h3", "h4", "a"]):
-            continue
-
-        title = " ".join(el.get_text(" ", strip=True).split())
-        title = re.sub(r"-\s+", "", title).strip()
-
-        if not is_valid_title(title):
-            continue
-
-        lower_title = " ".join(title.lower().split())
-        node_key = (id(el.parent), lower_title)
-        if node_key in seen_nodes:
-            continue
-        seen_nodes.add(node_key)
-
-        context = get_context_text(el, default_url)
-        iso_date = extract_future_iso_date(context, now_utc)
-        if not iso_date:
-            continue
-
-        resolved_source = src["source"]
-        resolved_venue = src["venueName"]
-
-        if "foligno-26-27" in default_url:
-            combined_text = f"{title} {context}".lower()
-            has_clarici = "clarici" in combined_text
-            has_san_domenico = "san domenico" in combined_text or "auditorium" in combined_text
-
-            if has_clarici and not has_san_domenico:
-                resolved_source = "Teatro Politeama Clarici"
-                resolved_venue = "Teatro Politeama Clarici — Foligno"
-            elif has_san_domenico and not has_clarici:
-                resolved_source = "Auditorium San Domenico"
-                resolved_venue = "Auditorium San Domenico — Foligno"
-            elif src["source"] == "Auditorium San Domenico":
-                continue
-
-        elif "spoleto" in default_url:
-            combined_text = f"{title} {context}".lower()
-            has_menotti = "menotti" in combined_text
-            has_melisso = "melisso" in combined_text or "fendi" in combined_text
-
-            if has_menotti and not has_melisso:
-                resolved_source = "Teatro Nuovo Gian Carlo Menotti"
-                resolved_venue = "Teatro Nuovo Gian Carlo Menotti — Spoleto"
-            elif has_melisso and not has_menotti:
-                resolved_source = "Teatro Caio Melisso"
-                resolved_venue = "Teatro Caio Melisso – Carla Fendi — Spoleto"
-            elif src["source"] == "Teatro Caio Melisso":
-                continue
-
-        date_bucket = (resolved_source, iso_date)
-        if per_date_count.get(date_bucket, 0) >= 1 and title.isupper() and len(title.split()) <= 3:
-            continue
-        if per_date_count.get(date_bucket, 0) >= 5:
-            continue
-
-        norm_title = re.sub(r"[^a-z0-9]+", "", lower_title)
-        title_key = (resolved_source, norm_title)
-        if title_key in seen_titles:
-            continue
-        seen_titles.add(title_key)
-
-        key = (resolved_source, title, iso_date)
-        if key in seen_keys:
-            continue
-        seen_keys.add(key)
-
-        per_date_count[date_bucket] = per_date_count.get(date_bucket, 0) + 1
-
-        found.append(
-            {
-                "id": make_id(resolved_source, title, iso_date),
-                "title": title,
-                "subtitle": f"Aggiornato da {resolved_source}",
-                "source": resolved_source,
-                "venueName": resolved_venue,
-                "date": iso_date,
-                "bookingURL": default_url,
-            }
-        )
-
-    found.sort(key=lambda item: item["date"])
-    return found
-
-
-def main() -> None:
-    now_utc = datetime.now(timezone.utc)
-    headers = {
-        "User-Agent": (
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-        )
-    }
-    collected: list[dict] = []
-
-    with httpx.Client(timeout=15.0, follow_redirects=True, headers=headers) as client:
-        for src in SOURCES:
-            target_urls = src.get("urls") or ([src["url"]] if src.get("url") else [])
-            parsed_all: list[dict] = []
-
-            for page_url in target_urls:
-                try:
-                    resp = client.get(page_url)
-                    resp.raise_for_status()
-                    page_items = parse_candidates_from_html(resp.text, src, now_utc, page_url)
-                    for item in page_items:
-                        item["bookingURL"] = page_url
-                    parsed_all.extend(page_items)
-                    print(f"[OK] {src['source']} ({page_url}): {len(page_items)} eventi futuri estratti")
-                except Exception as exc:
-                    print(f"[WARN] {src['source']} errore ({page_url}): {exc}")
-
-            seen_ids: set[str] = set()
-            for item in parsed_all:
-                ev_id = item.get("id", "")
-                if ev_id and ev_id not in seen_ids:
-                    seen_ids.add(ev_id)
-                    collected.append(item)
-
-    if not collected:
-        collected = FALLBACK_EVENTS
-
-    collected.sort(key=lambda item: str(item.get("date", "")))
-
-    OUTPUT_PATH.write_text(
-        json.dumps(collected, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    print(f"Scritti {len(collected)} eventi in {OUTPUT_PATH}")
-
-
-if __name__ == "__main__":
-    main()
+        if len(card_
