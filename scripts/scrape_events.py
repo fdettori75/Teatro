@@ -35,7 +35,7 @@ SOURCES = [
         "city": "Bevagna",
         "venueName": "Teatro Francesco Torti — Bevagna",
         "urls": [
-            "https://teatrotortibevagna.it/stagione",
+            "https://teatrotortibevagna.it",
             "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/",
         ],
     },
@@ -309,7 +309,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
     text = " ".join(context_text.lower().split())
     text = re.sub(rf"\b{MONTH_RE}\.", lambda m: m.group(1), text)
     text = re.sub(rf"\b{WEEKDAYS_RE}\.", lambda m: m.group(1), text)
-    # Compatta solo date spezzate con punto o slash (es. "09. 12" -> "09.12"), non orari come "21.15"
     text = re.sub(r"\b(\d{1,2})\s*([./])\s*(\d{1,2})\b", r"\1\2\3", text)
 
     now_rome = now_utc.astimezone(ROME_TZ)
