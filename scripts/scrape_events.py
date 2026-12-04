@@ -98,7 +98,7 @@ FALLBACK_EVENTS = [
         "source": "Teatro di Bevagna",
         "venueName": "Teatro Francesco Torti — Bevagna",
         "date": "2027-02-07T17:00:00Z",
-        "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/",
+        "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/",
     },
     {
         "id": "morlacchi-stagione-2026",
@@ -149,12 +149,17 @@ WEEKDAYS_RE = (
 SKIP_EXACT = {
     "cookie", "privacy", "menu", "contatti", "biglietteria", "biglietti",
     "cerca", "newsletter", "stagione", "stagione teatrale", "stagione musicale",
-    "la stagione in pdf", "info", "video", "teatro torti",
+    "la stagione in pdf", "info", "video", "il video", "teatro torti",
     "teatro caio melisso – carla fendi", "teatro caio melisso - carla fendi",
     "chi siamo", "what's on", "teatro di domenica", "teatro di classe",
     "acquista", "scopri", "scopri di più", "scopri di piu",
     "scopri le formule di abbonamento", "abbonamenti", "abbonati",
     "informazioni", "altre informazioni", "info per disabili",
+    "informazioni tecniche palco e sala", "vedi schede tecniche",
+    "nuova campagna abbonamenti", "la tua stagione, il tuo modo di viverla",
+    "fai un tour virtuale del teatro brecht", "news", "32 spettacoli",
+    "regala teatro!", "regala un biglietto aperto", "gli spettacoli",
+    "ridotto del teatro", "mentre i grandi sono a teatro", "visite guidate in teatro",
     "eventi fuori stagione", "il programma", "produzioni", "calendario",
     "teatri", "sostienici", "il teatro", "direzione", "professionisti",
     "volontari", "la storia", "l’associazione", "l'associazione",
@@ -206,6 +211,11 @@ BAD_TITLE_PHRASES = (
     "cookie",
     "privacy",
     "in pdf",
+    "schede tecniche",
+    "tour virtuale",
+    "campagna abbonamenti",
+    "biglietto aperto",
+    "visite guidate",
 )
 
 CREDIT_PREFIXES = (
@@ -439,7 +449,7 @@ def is_valid_title(title: str) -> bool:
     return True
 
 
-def resolve_venue_for_tsu(default_url: str, near_text: str, venue_hint_text: str, src: dict) -> tuple[str, str]:
+def resolve_venue_for_tsu(default_url: str, near_text: str, venue_hint_text: str, src: dict) -> tuple[str, str] | None:
     lower_near = near_text.lower()
     lower_broad = venue_hint_text.lower()
 
@@ -447,35 +457,37 @@ def resolve_venue_for_tsu(default_url: str, near_text: str, venue_hint_text: str
         c_near = "clarici" in lower_near
         s_near = "san domenico" in lower_near or "auditorium" in lower_near
         if c_near and not s_near:
-            return "Teatro Politeama Clarici", "Teatro Politeama Clarici — Foligno"
-        if s_near and not c_near:
-            return "Auditorium San Domenico", "Auditorium San Domenico — Foligno"
-
-        c_broad = "clarici" in lower_broad
-        s_broad = "san domenico" in lower_broad or "auditorium" in lower_broad
-        if c_broad and not s_broad:
-            return "Teatro Politeama Clarici", "Teatro Politeama Clarici — Foligno"
-        if s_broad and not c_broad:
-            return "Auditorium San Domenico", "Auditorium San Domenico — Foligno"
-
-        return src["source"], src["venueName"]
+            target = ("Teatro Politeama Clarici", "Teatro Politeama Clarici — Foligno")
+        elif s_near and not c_near:
+            target = ("Auditorium San Domenico", "Auditorium San Domenico — Foligno")
+        else:
+            c_broad = "clarici" in lower_broad
+            s_broad = "san domenico" in lower_broad or "auditorium" in lower_broad
+            if c_broad and not s_broad:
+                target = ("Teatro Politeama Clarici", "Teatro Politeama Clarici — Foligno")
+            elif s_broad and not c_broad:
+                target = ("Auditorium San Domenico", "Auditorium San Domenico — Foligno")
+            else:
+                target = ("Teatro Politeama Clarici", "Teatro Politeama Clarici — Foligno")
+        return target if target[0] == src["source"] else None
 
     if "spoleto" in default_url:
         mn_near = "menotti" in lower_near
         ml_near = "melisso" in lower_near or "fendi" in lower_near
         if mn_near and not ml_near:
-            return "Teatro Nuovo Gian Carlo Menotti", "Teatro Nuovo Gian Carlo Menotti — Spoleto"
-        if ml_near and not mn_near:
-            return "Teatro Caio Melisso", "Teatro Caio Melisso – Carla Fendi — Spoleto"
-
-        mn_broad = "menotti" in lower_broad
-        ml_broad = "melisso" in lower_broad or "fendi" in lower_broad
-        if mn_broad and not ml_broad:
-            return "Teatro Nuovo Gian Carlo Menotti", "Teatro Nuovo Gian Carlo Menotti — Spoleto"
-        if ml_broad and not mn_broad:
-            return "Teatro Caio Melisso", "Teatro Caio Melisso – Carla Fendi — Spoleto"
-
-        return src["source"], src["venueName"]
+            target = ("Teatro Nuovo Gian Carlo Menotti", "Teatro Nuovo Gian Carlo Menotti — Spoleto")
+        elif ml_near and not mn_near:
+            target = ("Teatro Caio Melisso", "Teatro Caio Melisso – Carla Fendi — Spoleto")
+        else:
+            mn_broad = "menotti" in lower_broad
+            ml_broad = "melisso" in lower_broad or "fendi" in lower_broad
+            if mn_broad and not ml_broad:
+                target = ("Teatro Nuovo Gian Carlo Menotti", "Teatro Nuovo Gian Carlo Menotti — Spoleto")
+            elif ml_broad and not mn_broad:
+                target = ("Teatro Caio Melisso", "Teatro Caio Melisso – Carla Fendi — Spoleto")
+            else:
+                target = ("Teatro Nuovo Gian Carlo Menotti", "Teatro Nuovo Gian Carlo Menotti — Spoleto")
+        return target if target[0] == src["source"] else None
 
     return src["source"], src["venueName"]
 
@@ -524,7 +536,10 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
         tiers, venue_hint_text = get_card_context_tiers(el)
 
         if "foligno-26-27" in default_url or "spoleto" in default_url:
-            resolved_source, resolved_venue = resolve_venue_for_tsu(default_url, tiers[0], venue_hint_text, src)
+            resolved = resolve_venue_for_tsu(default_url, tiers[0], venue_hint_text, src)
+            if not resolved:
+                continue
+            resolved_source, resolved_venue = resolved
         else:
             resolved_source, resolved_venue = src["source"], src["venueName"]
 
