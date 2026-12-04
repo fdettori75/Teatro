@@ -1,5 +1,203 @@
 [
   {
+    "id": "8d11532e75",
+    "title": "Abracadabra",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T03:03:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "6a42817328",
+    "title": "Cuore",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T03:04:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "d872b55d8c",
+    "title": "Manifestus",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T03:12:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "bfd1c50486",
+    "title": "Nessuno. Le avventure di Ulisse",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T06:02:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "24cdd1b749",
+    "title": "Lu Santo Jullàre Françesco",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T07:11:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "be6cbc8251",
+    "title": "Dreamers",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T08:04:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "b4486ea502",
+    "title": "Centro Coreografico Nazionale / Aterballetto",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T08:04:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "338edac45a",
+    "title": "CAN CAN",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T11:11:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "3c0e3f7fcc",
+    "title": "Prima del Temporale",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T12:12:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "3d3887883f",
+    "title": "Mine-Haha",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T13:04:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "4d06e88fd3",
+    "title": "Educazione sentimentale",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T16:01:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "918f15f588",
+    "title": "Lo Zar",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T16:12:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "03442a0895",
+    "title": "Uno, nessuno e centomila",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T17:04:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "7949d8688a",
+    "title": "Oscar",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T17:10:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "5b228a2ab8",
+    "title": "Dido and Aeneas",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T17:10:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "76b174dc9f",
+    "title": "Metadietro",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T17:10:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "a839604dd7",
+    "title": "Oltre",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T17:10:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "b0e30b55c3",
+    "title": "Lisistrata",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T17:10:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "de07c84a4c",
+    "title": "Antigone",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T20:01:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "641c82262a",
+    "title": "La Cosmicomica vita di Q",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T20:02:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "94c74b9aff",
+    "title": "La statua del santo",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T20:03:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
+    "id": "f9cedc3d45",
+    "title": "I miei stupidi intenti",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-04T21:11:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
+  },
+  {
     "id": "0b92d9ae14",
     "title": "E Morte non avrà dominio",
     "subtitle": "Aggiornato da Teatro Lyrick",
@@ -79,6 +277,15 @@
     "venueName": "Teatro Lyrick — Assisi",
     "date": "2026-12-29T20:15:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
+    "id": "c2ecce547c",
+    "title": "Perugia 26-27",
+    "subtitle": "Aggiornato da Teatro Morlacchi",
+    "source": "Teatro Morlacchi",
+    "venueName": "Teatro Morlacchi — Perugia",
+    "date": "2026-12-31T19:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/perugia-stagione-26-27/"
   },
   {
     "id": "9d79ac02c7",
@@ -459,6 +666,24 @@
     "bookingURL": "https://www.teatrosancarlofoligno.it/stagioni/2026-27/"
   },
   {
+    "id": "34d10e2cc7",
+    "title": "Spoleto 26-27",
+    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
+    "source": "Teatro Nuovo Gian Carlo Menotti",
+    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
+    "date": "2027-10-21T18:00:00Z",
+    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
+  },
+  {
+    "id": "34d10e2cc7",
+    "title": "Spoleto 26-27",
+    "subtitle": "Aggiornato da Teatro Nuovo Gian Carlo Menotti",
+    "source": "Teatro Nuovo Gian Carlo Menotti",
+    "venueName": "Teatro Nuovo Gian Carlo Menotti — Spoleto",
+    "date": "2027-10-21T18:00:00Z",
+    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/spoleto-26-27/"
+  },
+  {
     "id": "8fe7d0a919",
     "title": "La Chanson Ivre",
     "subtitle": "Aggiornato da Teatro San Carlo",
@@ -504,6 +729,15 @@
     "bookingURL": "https://www.teatrolyrick.com/"
   },
   {
+    "id": "126b2e3625",
+    "title": "Foligno 26-27",
+    "subtitle": "Aggiornato da Teatro Politeama Clarici",
+    "source": "Teatro Politeama Clarici",
+    "venueName": "Teatro Politeama Clarici — Foligno",
+    "date": "2027-11-11T14:00:00Z",
+    "bookingURL": "https://www.teatrostabile.umbria.it/citta-tsu/foligno-26-27/"
+  },
+  {
     "id": "310be6a9b6",
     "title": "Bianco e Nero – Marta e Il Lago dei Cigni",
     "subtitle": "Aggiornato da Teatro San Carlo",
@@ -520,6 +754,15 @@
     "venueName": "Teatro Lyrick — Assisi",
     "date": "2027-11-13T20:15:00Z",
     "bookingURL": "https://www.teatrolyrick.com/"
+  },
+  {
+    "id": "e3e1e4abeb",
+    "title": "Bevagna 26-27",
+    "subtitle": "Aggiornato da Teatro di Bevagna",
+    "source": "Teatro di Bevagna",
+    "venueName": "Teatro Francesco Torti — Bevagna",
+    "date": "2027-11-20T14:00:00Z",
+    "bookingURL": "https://teatrostabile.umbria.it/citta-tsu/bevagna-2026-2027/"
   },
   {
     "id": "94b1caa723",
