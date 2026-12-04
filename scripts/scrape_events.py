@@ -140,7 +140,7 @@ MONTH_RE = (
     r"ottobre|ott|novembre|nov|dicembre|dic)"
 )
 
-WEEKDAYS_RE = r"(luned[iì]|marted[iì]|mercoled[iì]|gioved[iì]|venerd[iì]|sabato|domenica)"
+WEEKDAYS_RE = r"(lunedi|lunedì|martedi|martedì|mercoledi|mercoledì|giovedi|giovedì|venerdi|venerdì|sabato|domenica)"
 
 SKIP_EXACT = {
     "cookie", "privacy", "menu", "contatti", "biglietteria", "biglietti",
@@ -327,11 +327,10 @@ def get_context_text(element) -> str:
 
 
 def is_date_only_title(lower: str) -> bool:
-    # Scarta titoli che sono solo date, giorni della settimana, mesi o orari
     stripped = re.sub(rf"\b{WEEKDAYS_RE}\b", " ", lower)
     stripped = re.sub(rf"\b{MONTH_RE}\b", " ", stripped)
-    stripped = re.sub(r"\b(ore|alle|e|del|della|delle|il|lo|la|i|gli|le)\b", " ", stripped)
-    stripped = re.sub(r"[\d./:,-]+", " ", stripped)
+    stripped = re.sub(r"\b(ore|alle|e|ed|al|alla|ai|alle|del|della|delle|il|lo|la|i|gli|le)\b", " ", stripped)
+    stripped = re.sub(r"[\d./:–—|,-]+", " ", stripped)
     return len(" ".join(stripped.split())) == 0
 
 
@@ -428,8 +427,7 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
                 continue
 
         date_bucket = (resolved_source, iso_date)
-        # Se ci sono già >= 2 voci sulla stessa data ed è un nome tutto maiuscolo corto (es. cast), evita l'invasione
-        if per_date_count.get(date_bucket, 0) >= 2 and title.isupper() and len(title.split()) <= 3:
+        if per_date_count.get(date_bucket, 0) >= 1 and title.isupper() and len(title.split()) <= 3:
             continue
         if per_date_count.get(date_bucket, 0) >= 5:
             continue
