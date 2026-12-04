@@ -149,6 +149,8 @@ WEEKDAYS_RE = (
 SKIP_EXACT = {
     "cookie", "privacy", "menu", "contatti", "biglietteria", "biglietti",
     "cerca", "newsletter", "stagione", "stagione teatrale", "stagione musicale",
+    "la stagione in pdf", "info", "video", "teatro torti",
+    "teatro caio melisso – carla fendi", "teatro caio melisso - carla fendi",
     "chi siamo", "what's on", "teatro di domenica", "teatro di classe",
     "acquista", "scopri", "scopri di più", "scopri di piu",
     "scopri le formule di abbonamento", "abbonamenti", "abbonati",
@@ -203,6 +205,7 @@ BAD_TITLE_PHRASES = (
     "botteghino teatro",
     "cookie",
     "privacy",
+    "in pdf",
 )
 
 CREDIT_PREFIXES = (
@@ -403,34 +406,32 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
 def get_card_context_tiers(element) -> tuple[list[str], str]:
     own_text = " ".join(element.get_text(" ", strip=True).split())
     if hasattr(element, "get"):
-        for attr in ("aria-label", "title", "alt"):
+        for attr in ("aria-label", "title", "alt", "href"):
             val = (element.get(attr) or "").strip()
             if val and val.lower() not in own_text.lower():
                 own_text = f"{own_text} {val}".strip()
 
     near_parts: list[str] = [own_text]
-    broad_parts: list[str] = [own_text]
+    single_card_parts: list[str] = [own_text]
     venue_parts: list[str] = [own_text]
 
     for sib in (element.find_previous_sibling(), element.find_next_sibling()):
         if sib and hasattr(sib, "get_text"):
             txt = " ".join(sib.get_text(" ", strip=True).split())
-            if txt and len(txt) <= 260:
+            if txt and len(txt) <= 300:
                 near_parts.append(txt)
-                broad_parts.append(txt)
+                single_card_parts.append(txt)
                 venue_parts.append(txt)
 
     parents = element.find_parents(["article", "li", "tr", "section", "div"])
     for container in parents[:7]:
         c_txt = " ".join(container.get_text(" ", strip=True).split())
-        if len(c_txt) <= 1200:
-            near_parts.append(c_txt)
-        if len(c_txt) <= 3200:
-            broad_parts.append(c_txt)
+        if len(c_txt) <= 1600:
+            single_card_parts.append(c_txt)
         if len(c_txt) <= 4500:
             venue_parts.append(c_txt)
 
-    tiers = [" ".join(near_parts), " ".join(broad_parts)]
+    tiers = [" ".join(near_parts), " ".join(single_card_parts)]
     return tiers, " ".join(venue_parts)
 
 
@@ -534,6 +535,12 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
         seen_nodes.add(node_key)
 
         tiers, venue_hint_text = get_card_context_tiers(el)
+
+        if "foligno-26-27" in default_url or "spoleto" in default_url:
+            resolved_source, resolved_venue = resolve_venue_for_tsu(default_url, venue_hint_text, src)
+        else:
+            resolved_source, resolved_venue = src["source"], src["venueName"]
+
         iso_date = None
         for ctx in tiers:
             iso_date = extract_future_iso_date(ctx, now_utc)
@@ -541,11 +548,6 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
                 break
         if not iso_date:
             continue
-
-        if "foligno-26-27" in default_url or "spoleto" in default_url:
-            resolved_source, resolved_venue = resolve_venue_for_tsu(default_url, venue_hint_text, src)
-        else:
-            resolved_source, resolved_venue = src["source"], src["venueName"]
 
         day_key = iso_date[:10]
         dedup_key = (resolved_source, canon_title, day_key)
