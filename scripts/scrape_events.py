@@ -112,7 +112,6 @@ FALLBACK_EVENTS = [
         "id": "brecht-stagione-2026",
         "title": "Stagione Teatrale Bertolt Brecht",
         "subtitle": "Teatro Bertolt Brecht",
-        "source": "Teatro Bertolt Brecht",
         "venueName": "Teatro Bertolt Brecht — Perugia",
         "date": "2026-12-12T20:00:00Z",
         "bookingURL": "https://www.teatrobrecht.it/",
@@ -144,26 +143,29 @@ WEEKDAYS_RE = r"(lunedi|lunedì|martedi|martedì|mercoledi|mercoledì|giovedi|gi
 
 SKIP_EXACT = {
     "cookie", "privacy", "menu", "contatti", "biglietteria", "biglietti",
-    "cerca", "newsletter", "stagione", "chi siamo", "what's on",
+    "cerca", "newsletter", "stagione", "stagione teatrale", "chi siamo", "what's on",
     "teatro di domenica", "teatro di classe", "acquista", "scopri",
-    "abbonamenti", "abbonati", "informazioni", "il programma", "produzioni",
-    "calendario", "teatri", "sostienici", "il teatro", "direzione",
-    "professionisti", "volontari", "la storia", "l’associazione",
-    "l'associazione", "associazione", "prenota", "prenota il teatro",
-    "articoli", "musica", "extra", "videomapping", "spettacoli partecipativi",
-    "spettacoli itineranti", "oggi", "botteghino", "orari", "indirizzo",
+    "abbonamenti", "abbonati", "informazioni", "altre informazioni",
+    "il programma", "produzioni", "calendario", "teatri", "sostienici",
+    "il teatro", "direzione", "professionisti", "volontari", "la storia",
+    "l’associazione", "l'associazione", "associazione", "prenota",
+    "prenota il teatro", "articoli", "musica", "extra", "videomapping",
+    "spettacoli partecipativi", "spettacoli itineranti", "oggi",
+    "botteghino", "botteghino teatro lyrick", "orari", "orari botteghino",
+    "orari di apertura estiva", "telefono", "email", "indirizzo",
     "iscriviti", "facebook", "instagram", "youtube", "sketch",
     "ticketone", "ticket italia", "prosa", "musical", "ballad opera",
     "prima della prima", "occasioni culturali", "fuori abbonamento",
     "ribaltamenti", "contro la gravità", "a breve in vendita",
-    "biglietti online", "dove le storie prendono vita",
-    "vivi la magia del teatro", "vuoi rimanere aggiornato",
-    "biglietti in vendita sui circuiti", "prossimi spettacoli",
-    "giochi spettacolo", "photo gallery", "la platea del teatro",
-    "eventi passati", "editoriale", "accessibilità", "accessibilita",
-    "centro coreografico nazionale", "la veronal", "vicoquartomazzini",
-    "video di presentazione", "mm contemporary dance company",
-    "spettacolo teatrale", "teatro caio melisso", "auditorium san domenico",
+    "biglietti online", "acquista ora i tuoi biglietti",
+    "dove le storie prendono vita", "vivi la magia del teatro",
+    "vuoi rimanere aggiornato", "biglietti in vendita sui circuiti",
+    "prossimi spettacoli", "giochi spettacolo", "photo gallery",
+    "la platea del teatro", "eventi passati", "editoriale",
+    "accessibilità", "accessibilita", "centro coreografico nazionale",
+    "la veronal", "vicoquartomazzini", "video di presentazione",
+    "mm contemporary dance company", "spettacolo teatrale",
+    "teatro caio melisso", "auditorium san domenico",
     "teatro politeama clarici", "teatro nuovo gian carlo menotti",
     "teatro francesco torti", "teatro morlacchi", "teatro bertolt brecht",
     "teatro san carlo", "teatro lyrick", "politeama clarici",
@@ -183,6 +185,11 @@ BAD_TITLE_PHRASES = (
     "giochi spettacolo",
     "la platea del teatro",
     "biglietti online",
+    "acquista ora i tuoi biglietti",
+    "altre informazioni",
+    "orari di apertura",
+    "orari botteghino",
+    "botteghino teatro",
     "cookie",
     "privacy",
 )
@@ -271,7 +278,7 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
                 explicit_candidates.append(dt)
 
     for m_it in re.finditer(
-        rf"\b(\d{{1,2}})(?:\s*(?:-|–|—|/|e)\s*\d{{1,2}})?\s+{MONTH_RE}(?:\s+(20\d{{2}}))?\b",
+        rf"\b(\d{{1,2}})(?:\s*(?:-|–|—|>|/|e)\s*\d{{1,2}})?\s+{MONTH_RE}(?:\s+(20\d{{2}}))?\b",
         text,
     ):
         g = int(m_it.group(1))
@@ -281,7 +288,7 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
         if dt:
             explicit_candidates.append(dt)
 
-    for m_mf in re.finditer(rf"\b{MONTH_RE}\b\s*\|?\s*([0-9,\s|ore:.-]{{1,35}})", text):
+    for m_mf in re.finditer(rf"\b{MONTH_RE}\b\s*\|?\s*([0-9,\s|>ore:.-]{{1,40}})", text):
         mese = MESI_IT[m_mf.group(1)]
         days_part = re.split(r"\bore\b", m_mf.group(2), maxsplit=1)[0]
         for d_str in re.findall(r"\b(\d{1,2})\b", days_part):
@@ -310,28 +317,30 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
 
 
 def get_card_context(element, page_url: str = "") -> tuple[str, str, str]:
-    """Restituisce (card_text, broad_text, venue_hint_text)."""
     own_text = " ".join(element.get_text(" ", strip=True).split())
     card_parts: list[str] = [own_text]
     broad_parts: list[str] = [own_text]
     venue_parts: list[str] = [own_text]
 
+    is_bevagna = "teatrotortibevagna.it" in page_url
+    max_broad = 3200 if is_bevagna else 2400
+
     for sib in (element.find_previous_sibling(), element.find_next_sibling()):
         if sib and hasattr(sib, "get_text"):
             txt = " ".join(sib.get_text(" ", strip=True).split())
-            if txt and len(txt) < 400:
+            if txt and len(txt) < 500:
                 card_parts.append(txt)
                 broad_parts.append(txt)
                 venue_parts.append(txt)
 
     parents = element.find_parents(["article", "li", "tr", "div"])
-    for container in parents[:5]:
+    for container in parents[:7]:
         c_txt = " ".join(container.get_text(" ", strip=True).split())
-        if len(card_parts) == 1 and 10 <= len(c_txt) <= 1400:
+        if len(card_parts) == 1 and 10 <= len(c_txt) <= 1500:
             card_parts.append(c_txt)
-        if len(c_txt) < 2200:
+        if len(c_txt) < max_broad:
             broad_parts.append(c_txt)
-        if len(c_txt) < 2600:
+        if len(c_txt) < 4500:
             venue_parts.append(c_txt)
 
     return " ".join(card_parts), " ".join(broad_parts), " ".join(venue_parts)
@@ -377,7 +386,7 @@ def resolve_venue_for_tsu(default_url: str, venue_hint_text: str, src: dict) -> 
             return "Teatro Politeama Clarici", "Teatro Politeama Clarici — Foligno"
         if has_san_domenico and not has_clarici:
             return "Auditorium San Domenico", "Auditorium San Domenico — Foligno"
-        return "", ""
+        return src["source"], src["venueName"]
 
     if "spoleto" in default_url:
         has_menotti = "menotti" in lower_text
@@ -386,7 +395,7 @@ def resolve_venue_for_tsu(default_url: str, venue_hint_text: str, src: dict) -> 
             return "Teatro Nuovo Gian Carlo Menotti", "Teatro Nuovo Gian Carlo Menotti — Spoleto"
         if has_melisso and not has_menotti:
             return "Teatro Caio Melisso", "Teatro Caio Melisso – Carla Fendi — Spoleto"
-        return "", ""
+        return src["source"], src["venueName"]
 
     return src["source"], src["venueName"]
 
@@ -429,8 +438,6 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
 
         if "foligno-26-27" in default_url or "spoleto" in default_url:
             resolved_source, resolved_venue = resolve_venue_for_tsu(default_url, venue_hint_text, src)
-            if not resolved_source or resolved_source != src["source"]:
-                continue
         else:
             resolved_source, resolved_venue = src["source"], src["venueName"]
 
