@@ -140,6 +140,8 @@ MONTH_RE = (
     r"ottobre|ott|novembre|nov|dicembre|dic)"
 )
 
+WEEKDAYS_RE = r"(luned[iì]|marted[iì]|mercoled[iì]|gioved[iì]|venerd[iì]|sabato|domenica)"
+
 SKIP_EXACT = {
     "cookie", "privacy", "menu", "contatti", "biglietteria", "biglietti",
     "cerca", "newsletter", "stagione", "chi siamo", "what's on",
@@ -259,7 +261,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
 
     candidates: list[datetime] = []
 
-    # 1. gg/mm/aaaa, gg-mm-aaaa, gg.mm.aaaa
     for m_num in re.finditer(r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b", text):
         g, m, a = int(m_num.group(1)), int(m_num.group(2)), int(m_num.group(3))
         if 1 <= m <= 12:
@@ -267,7 +268,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
             if dt:
                 candidates.append(dt)
 
-    # 2. "18 dicembre 2026", "15-17 gennaio", "29 novembre"
     for m_it in re.finditer(
         rf"\b(\d{{1,2}})(?:\s*(?:-|–|/|e)\s*\d{{1,2}})?\s+{MONTH_RE}(?:\s+(20\d{{2}}))?\b",
         text,
@@ -279,7 +279,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
         if dt:
             candidates.append(dt)
 
-    # 3. "gennaio | 22, 23 ore 21:00"
     for m_mf in re.finditer(rf"\b{MONTH_RE}\b\s*\|?\s*([0-9,\s|ore:.-]{{1,35}})", text):
         mese = MESI_IT[m_mf.group(1)]
         days_part = re.split(r"\bore\b", m_mf.group(2), maxsplit=1)[0]
@@ -288,7 +287,6 @@ def extract_future_iso_date(context_text: str, now_utc: datetime) -> str | None:
             if dt:
                 candidates.append(dt)
 
-    # 4. Formato breve gg.mm o gg/mm (es. "09.12", evitando "26-27" / "26/27")
     for m_short in re.finditer(r"\b(\d{1,2})[./](\d{1,2})\b", text):
         g, m = int(m_short.group(1)), int(m_short.group(2))
         if not (1 <= m <= 12 and 1 <= g <= 31):
@@ -328,6 +326,15 @@ def get_context_text(element) -> str:
     return " ".join(parts)
 
 
+def is_date_only_title(lower: str) -> bool:
+    # Scarta titoli che sono solo date, giorni della settimana, mesi o orari
+    stripped = re.sub(rf"\b{WEEKDAYS_RE}\b", " ", lower)
+    stripped = re.sub(rf"\b{MONTH_RE}\b", " ", stripped)
+    stripped = re.sub(r"\b(ore|alle|e|del|della|delle|il|lo|la|i|gli|le)\b", " ", stripped)
+    stripped = re.sub(r"[\d./:,-]+", " ", stripped)
+    return len(" ".join(stripped.split())) == 0
+
+
 def is_valid_title(title: str) -> bool:
     if len(title) < 4 or len(title) > 95:
         return False
@@ -335,7 +342,7 @@ def is_valid_title(title: str) -> bool:
         return False
 
     lower = " ".join(title.lower().split())
-    if lower in SKIP_EXACT:
+    if lower in SKIP_EXACT or is_date_only_title(lower):
         return False
     if any(bad in lower for bad in BAD_TITLE_PHRASES):
         return False
@@ -421,6 +428,9 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
                 continue
 
         date_bucket = (resolved_source, iso_date)
+        # Se ci sono già >= 2 voci sulla stessa data ed è un nome tutto maiuscolo corto (es. cast), evita l'invasione
+        if per_date_count.get(date_bucket, 0) >= 2 and title.isupper() and len(title.split()) <= 3:
+            continue
         if per_date_count.get(date_bucket, 0) >= 5:
             continue
 
