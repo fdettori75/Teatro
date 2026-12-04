@@ -473,14 +473,7 @@ def main() -> None:
                     seen_ids.add(ev_id)
                     deduped.append(item)
 
-            if deduped:
-                collected.extend(deduped)
-            else:
-                kept_existing = [
-                    ev for ev in by_source_existing.get(src["source"], [])
-                    if str(ev.get("date", "")) >= now_utc.strftime("%Y-%m-%dT00:00:00Z")
-                ]
-                collected.extend(kept_existing)
+            collected.extend(deduped)
 
     if not collected:
         collected = FALLBACK_EVENTS
