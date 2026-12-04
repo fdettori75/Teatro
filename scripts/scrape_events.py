@@ -144,21 +144,23 @@ WEEKDAYS_RE = r"(lunedi|lunedì|martedi|martedì|mercoledi|mercoledì|giovedi|gi
 
 SKIP_EXACT = {
     "cookie", "privacy", "menu", "contatti", "biglietteria", "biglietti",
-    "cerca", "newsletter", "stagione", "stagione teatrale", "chi siamo", "what's on",
-    "teatro di domenica", "teatro di classe", "acquista", "scopri",
-    "abbonamenti", "abbonati", "informazioni", "altre informazioni",
-    "il programma", "produzioni", "calendario", "teatri", "sostienici",
-    "il teatro", "direzione", "professionisti", "volontari", "la storia",
-    "l’associazione", "l'associazione", "associazione", "prenota",
-    "prenota il teatro", "articoli", "musica", "extra", "videomapping",
-    "spettacoli partecipativi", "spettacoli itineranti", "oggi",
-    "botteghino", "botteghino teatro lyrick", "orari", "orari botteghino",
-    "orari di apertura estiva", "telefono", "email", "indirizzo",
-    "iscriviti", "facebook", "instagram", "youtube", "sketch",
-    "ticketone", "ticket italia", "prosa", "musical", "ballad opera",
-    "prima della prima", "occasioni culturali", "fuori abbonamento",
-    "ribaltamenti", "contro la gravità", "a breve in vendita",
-    "biglietti online", "acquista ora i tuoi biglietti",
+    "cerca", "newsletter", "stagione", "stagione teatrale", "stagione musicale",
+    "chi siamo", "what's on", "teatro di domenica", "teatro di classe",
+    "acquista", "scopri", "scopri di più", "scopri di piu",
+    "scopri le formule di abbonamento", "abbonamenti", "abbonati",
+    "informazioni", "altre informazioni", "info per disabili",
+    "eventi fuori stagione", "il programma", "produzioni", "calendario",
+    "teatri", "sostienici", "il teatro", "direzione", "professionisti",
+    "volontari", "la storia", "l’associazione", "l'associazione",
+    "associazione", "prenota", "prenota il teatro", "articoli",
+    "musica", "extra", "videomapping", "spettacoli partecipativi",
+    "spettacoli itineranti", "oggi", "botteghino", "botteghino teatro lyrick",
+    "orari", "orari botteghino", "orari di apertura estiva", "telefono",
+    "email", "indirizzo", "iscriviti", "facebook", "instagram", "youtube",
+    "sketch", "ticketone", "ticket italia", "prosa", "musical",
+    "ballad opera", "prima della prima", "occasioni culturali",
+    "fuori abbonamento", "ribaltamenti", "contro la gravità",
+    "a breve in vendita", "biglietti online", "acquista ora i tuoi biglietti",
     "dove le storie prendono vita", "vivi la magia del teatro",
     "vuoi rimanere aggiornato", "biglietti in vendita sui circuiti",
     "prossimi spettacoli", "giochi spettacolo", "photo gallery",
@@ -188,6 +190,10 @@ BAD_TITLE_PHRASES = (
     "biglietti online",
     "acquista ora i tuoi biglietti",
     "altre informazioni",
+    "info per disabili",
+    "formule di abbonamento",
+    "eventi fuori stagione",
+    "stagione musicale",
     "orari di apertura",
     "orari botteghino",
     "botteghino teatro",
@@ -341,25 +347,27 @@ def get_card_context(element, page_url: str = "") -> tuple[str, str, str]:
     broad_parts: list[str] = [own_text]
     venue_parts: list[str] = [own_text]
 
+    is_tsu = "teatrostabile.umbria.it" in page_url
     is_bevagna = "teatrotortibevagna.it" in page_url
-    max_broad = 3200 if is_bevagna else 2400
+    max_parents = 10 if is_tsu else 7
+    max_broad = 5500 if is_tsu else (3200 if is_bevagna else 2400)
 
     for sib in (element.find_previous_sibling(), element.find_next_sibling()):
         if sib and hasattr(sib, "get_text"):
             txt = " ".join(sib.get_text(" ", strip=True).split())
-            if txt and len(txt) < 500:
+            if txt and len(txt) < 600:
                 card_parts.append(txt)
                 broad_parts.append(txt)
                 venue_parts.append(txt)
 
-    parents = element.find_parents(["article", "li", "tr", "div"])
-    for container in parents[:7]:
+    parents = element.find_parents(["article", "li", "tr", "section", "div"])
+    for container in parents[:max_parents]:
         c_txt = " ".join(container.get_text(" ", strip=True).split())
-        if len(card_parts) == 1 and 10 <= len(c_txt) <= 1500:
+        if len(card_parts) == 1 and 10 <= len(c_txt) <= 1600:
             card_parts.append(c_txt)
         if len(c_txt) < max_broad:
             broad_parts.append(c_txt)
-        if len(c_txt) < 4500:
+        if len(c_txt) < 6500:
             venue_parts.append(c_txt)
 
     return " ".join(card_parts), " ".join(broad_parts), " ".join(venue_parts)
@@ -378,9 +386,13 @@ def is_valid_title(title: str) -> bool:
         return False
     if "@" in title or "+39" in title or re.fullmatch(r"[\d\s./:-]+", title):
         return False
+    if any(arrow in title for arrow in ("⟶", "→", "»", "«")):
+        return False
 
     lower = " ".join(title.lower().split())
     if lower in SKIP_EXACT or is_date_only_title(lower):
+        return False
+    if lower.startswith("scopri "):
         return False
     if re.fullmatch(r"[a-zàèéìòù\s]+\s+\d{2}[-/]\d{2}(?:[-/]\d{2,4})?", lower):
         return False
@@ -460,7 +472,11 @@ def parse_candidates_from_html(html: str, src: dict, now_utc: datetime, page_url
         else:
             resolved_source, resolved_venue = src["source"], src["venueName"]
 
-        iso_date = extract_future_iso_date(card_text, now_utc) or extract_future_iso_date(broad_text, now_utc)
+        iso_date = (
+            extract_future_iso_date(card_text, now_utc)
+            or extract_future_iso_date(broad_text, now_utc)
+            or (extract_future_iso_date(venue_hint_text, now_utc) if "teatrostabile.umbria.it" in default_url else None)
+        )
         if not iso_date:
             continue
 
